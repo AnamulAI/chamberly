@@ -12,6 +12,25 @@
         "chatSessionId": "sess_42fa1c16-9c72-4695-a25d-b8ba8172896d",
         "timestamp": 1796316129949
       }
+    ],
+    "2.2 Typed data functions in `src/lib/db/queue.ts`: `bookAppointment`, `listPublicQueue`, `setStatus`, `moveAppointment`": [
+      {
+        "executionId": "24650555-39c8-4284-b38a-e217b68f1c34",
+        "chatSessionId": "sess_d9931584-8659-4e7b-9eb8-38875c97d258",
+        "timestamp": 1796316716174
+      },
+      {
+        "executionId": "24650555-39c8-4284-b38a-e217b68f1c34",
+        "chatSessionId": "sess_d9931584-8659-4e7b-9eb8-38875c97d258",
+        "timestamp": 1796316922627
+      }
+    ],
+    "2. Database": [
+      {
+        "executionId": "24650555-39c8-4284-b38a-e217b68f1c34",
+        "chatSessionId": "sess_d9931584-8659-4e7b-9eb8-38875c97d258",
+        "timestamp": 1796316922661
+      }
     ]
   }
 }

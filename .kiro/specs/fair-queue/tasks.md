@@ -8,10 +8,10 @@
   - [x] 1.3 Write fast-check property tests P1 to P7 in `tests/domain/queue.test.ts`
     - _Requirements: R1, R2, R4, R5_
 
-- [ ] 2. Database
+- [x] 2. Database
   - [x] 2.1 Apply `supabase/migrations/001_schema.sql` and `supabase/seed.sql` (fictional data) _(applied manually in the Supabase SQL Editor)_
     - _Requirements: R1, R2, R6_
-  - [ ] 2.2 Typed data functions in `src/lib/db/queue.ts`: `bookAppointment`, `listPublicQueue`, `setStatus`, `moveAppointment`
+  - [x] 2.2 Typed data functions in `src/lib/db/queue.ts`: `bookAppointment`, `listPublicQueue`, `setStatus`, `moveAppointment`
     - _Requirements: R1.1, R2.4, R3.1_
 
 - [ ] 3. SMS
