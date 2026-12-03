@@ -37,6 +37,8 @@ export interface PublicQueueEntry {
   token: number;
   maskedName: string;
   status: Status;
+  /** The reason given when this patient was moved ahead, or null. */
+  moveReason: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -87,7 +89,7 @@ export async function bookAppointment(
 export async function listPublicQueue(sessionId: string): Promise<PublicQueueEntry[]> {
   const { data, error } = await supabase
     .from('public_queue')
-    .select('token, masked_name, status, queue_order')
+    .select('token, masked_name, status, queue_order, move_reason')
     .eq('session_id', sessionId)
     .order('queue_order', { ascending: true });
 
@@ -97,6 +99,7 @@ export async function listPublicQueue(sessionId: string): Promise<PublicQueueEnt
     token: row.token as number,
     maskedName: row.masked_name as string,
     status: row.status as Status,
+    moveReason: (row.move_reason as string | null) ?? null,
   }));
 }
 

@@ -91,14 +91,26 @@ export default function QueuePage() {
               {waiting.map((entry) => (
                 <li
                   key={entry.token}
-                  className="flex items-center justify-between px-5 py-3"
+                  className="px-5 py-3"
                 >
-                  <span className="text-lg font-semibold text-gray-700 w-10">
-                    #{entry.token}
-                  </span>
-                  <span className="text-gray-600 flex-1 ml-4">
-                    {entry.maskedName}
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-lg font-semibold text-gray-700 w-10">
+                      #{entry.token}
+                    </span>
+                    <span className="text-gray-600 flex-1 ml-4">
+                      {entry.maskedName}
+                    </span>
+                    {entry.moveReason !== null && (
+                      <span className="ml-2 text-xs bg-purple-100 text-purple-700 font-medium rounded-full px-2 py-0.5 shrink-0">
+                        Moved ahead
+                      </span>
+                    )}
+                  </div>
+                  {entry.moveReason !== null && (
+                    <p className="text-xs text-purple-600 mt-1 ml-14 leading-snug">
+                      {entry.moveReason}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

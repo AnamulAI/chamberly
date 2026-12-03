@@ -4,6 +4,7 @@ import { supabase } from "../../lib/supabase";
 import { setStatus, moveAppointment } from "../../lib/db/queue";
 import { orderedWaiting } from "../../domain/queue";
 import { queueApproachingSms, notifySessionDelayed } from "../../lib/sms/queue";
+import { signOut } from "../../lib/auth";
 import type { AppointmentRow } from "../../lib/db/queue";
 import type { Status } from "../../domain/queue";
 
@@ -138,10 +139,26 @@ export default function AssistantPage() {
 
   const inRoomRow = rows.find((r) => r.status === "in_room");
 
+  async function handleSignOut() {
+    try {
+      await signOut();
+    } catch {
+      // Navigation will happen via the RequireAuth redirect; swallow the error.
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 px-3 py-6">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-xl font-bold text-gray-800 mb-4">Assistant View</h1>
+        <div className="flex items-center justify-between mb-4">
+          <h1 className="text-xl font-bold text-gray-800">Assistant View</h1>
+          <button
+            onClick={handleSignOut}
+            className="text-sm text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1.5 transition-colors"
+          >
+            Sign out
+          </button>
+        </div>
 
         {/* Notify delay */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-4 mb-4">
