@@ -39,3 +39,11 @@ doctors, chambers, chamber_schedules, chamber_staff, sessions, appointments, que
 
 ## Testing
 Vitest unit tests for examples, fast-check for P1 to P7, one SQL test that two concurrent bookings never share a token (run against local Supabase if time allows).
+
+## Persisting a move (used by task 2.2)
+`moveAppointment` in `src/lib/db/queue.ts` must change only the moved row:
+1. Insert the `moved` event first, with the reason. The database rejects a blank reason, so a bad request changes nothing.
+2. Then update only the moved row's `queue_order` to the midpoint between the previous waiting neighbour's `queue_order` and the target's `queue_order` (use target minus 1 when there is no previous neighbour).
+3. Do not renumber other rows.
+
+`moveBefore` is the in-memory rule used for previews and tests. Moving a patient before themselves is an error and must throw.
