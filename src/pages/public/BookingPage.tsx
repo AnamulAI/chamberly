@@ -1,41 +1,93 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { bookAppointment } from "../../lib/db/queue";
+import { getOpenSessionForChamber } from "../../lib/db/sessions";
 import type { BookingResult } from "../../lib/db/queue";
+import type { SessionWithChamber } from "../../lib/db/sessions";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
 export default function BookingPage() {
   const { chamberId } = useParams<{ chamberId: string }>();
 
+  // ?session= is an optional override for demos / deep links
+  const sessionOverride =
+    new URLSearchParams(window.location.search).get("session") ?? null;
+
+  const [session, setSession] = useState<SessionWithChamber | null>(null);
+  const [sessionLoading, setSessionLoading] = useState(true);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!chamberId) {
+      setSessionLoading(false);
+      return;
+    }
+
+    if (sessionOverride) {
+      // When a ?session= override is provided we still want the chamber name,
+      // so we fetch the open session and then replace its id with the override.
+      getOpenSessionForChamber(chamberId)
+        .then((s) => {
+          if (s) {
+            setSession({ ...s, id: sessionOverride });
+          } else {
+            // No real open session — create a minimal placeholder so the form
+            // can still be used with the override id.
+            setSession({
+              id: sessionOverride,
+              chamber_id: chamberId,
+              chamber_name: chamberId,
+              session_date: "",
+              start_time: "",
+              status: "open",
+            });
+          }
+        })
+        .catch((err) =>
+          setSessionError(
+            err instanceof Error ? err.message : "Failed to load session."
+          )
+        )
+        .finally(() => setSessionLoading(false));
+    } else {
+      getOpenSessionForChamber(chamberId)
+        .then(setSession)
+        .catch((err) =>
+          setSessionError(
+            err instanceof Error ? err.message : "Failed to load session."
+          )
+        )
+        .finally(() => setSessionLoading(false));
+    }
+  }, [chamberId, sessionOverride]);
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  // sessionId is derived from the chamberId in a real app via a session-lookup
-  // call; for now we accept it as a URL search param for the MVP.
-  const sessionId =
-    new URLSearchParams(window.location.search).get("session") ?? "";
-
   const [formState, setFormState] = useState<FormState>("idle");
   const [result, setResult] = useState<BookingResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!sessionId) {
-      setError("No session selected. Please use a valid booking link.");
-      setFormState("error");
-      return;
-    }
+    if (!session) return;
 
     setFormState("submitting");
     setError(null);
 
     try {
-      const booking = await bookAppointment(sessionId, name.trim(), phone.trim(), "online");
+      const booking = await bookAppointment(
+        session.id,
+        name.trim(),
+        phone.trim(),
+        "online"
+      );
       setResult(booking);
       setFormState("success");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Booking failed. Please try again.");
+      setError(
+        err instanceof Error ? err.message : "Booking failed. Please try again."
+      );
       setFormState("error");
     }
   }
@@ -60,19 +112,49 @@ export default function BookingPage() {
     );
   }
 
+  if (sessionLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <p className="text-gray-400">Loading…</p>
+      </div>
+    );
+  }
+
+  if (sessionError) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm text-center max-w-sm">
+          {sessionError}
+        </div>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
+        <div className="bg-white rounded-2xl shadow p-8 w-full max-w-sm text-center">
+          <p className="text-gray-500 text-lg font-medium">
+            No open session today
+          </p>
+          <p className="text-gray-400 text-sm mt-2">
+            There is no active session for this chamber right now. Please check
+            back later or visit{" "}
+            <a href="/" className="text-green-600 underline">
+              the home page
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
       <div className="bg-white rounded-2xl shadow p-8 w-full max-w-sm">
         <h1 className="text-2xl font-bold text-gray-800 mb-1">Book your slot</h1>
-        {chamberId && (
-          <p className="text-sm text-gray-400 mb-6">Chamber: {chamberId}</p>
-        )}
-
-        {!sessionId && (
-          <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg px-4 py-3 text-sm mb-4">
-            No session ID found in the URL. Please use a valid booking link.
-          </div>
-        )}
+        <p className="text-sm text-gray-400 mb-6">{session.chamber_name}</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -119,7 +201,7 @@ export default function BookingPage() {
 
           <button
             type="submit"
-            disabled={formState === "submitting" || !sessionId}
+            disabled={formState === "submitting"}
             className="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white font-semibold py-2.5 rounded-lg transition-colors"
           >
             {formState === "submitting" ? "Booking…" : "Book slot"}

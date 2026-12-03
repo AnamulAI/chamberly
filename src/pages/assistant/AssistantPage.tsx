@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { setStatus, moveAppointment } from "../../lib/db/queue";
 import { orderedWaiting } from "../../domain/queue";
-import { queueApproachingSms } from "../../lib/sms/queue";
+import { queueApproachingSms, notifySessionDelayed } from "../../lib/sms/queue";
 import type { AppointmentRow } from "../../lib/db/queue";
 import type { Status } from "../../domain/queue";
 
@@ -32,6 +32,11 @@ export default function AssistantPage() {
   const [moveBeforeId, setMoveBeforeId] = useState<string>("");
   const [moveReason, setMoveReason] = useState("");
   const [moving, setMoving] = useState(false);
+
+  // Notify-delay state
+  const [delayNote, setDelayNote] = useState("");
+  const [delaySending, setDelaySending] = useState(false);
+  const [delayResult, setDelayResult] = useState<{ ok: boolean; message: string } | null>(null);
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -78,6 +83,25 @@ export default function AssistantPage() {
     }
   }
 
+  async function handleNotifyDelay(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sessionId) return;
+    setDelaySending(true);
+    setDelayResult(null);
+    try {
+      await notifySessionDelayed(sessionId, delayNote.trim());
+      setDelayResult({ ok: true, message: "Delay notification sent to all waiting patients." });
+      setDelayNote("");
+    } catch (err) {
+      setDelayResult({
+        ok: false,
+        message: err instanceof Error ? err.message : "Failed to send delay notification.",
+      });
+    } finally {
+      setDelaySending(false);
+    }
+  }
+
   function openMoveDialog(id: string) {
     setMoveTargetId(id);
     setMoveBeforeId("");
@@ -118,6 +142,36 @@ export default function AssistantPage() {
     <div className="min-h-screen bg-gray-100 px-3 py-6">
       <div className="max-w-2xl mx-auto">
         <h1 className="text-xl font-bold text-gray-800 mb-4">Assistant View</h1>
+
+        {/* Notify delay */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-4 mb-4">
+          <h2 className="text-sm font-semibold text-gray-700 mb-3">Notify delay</h2>
+          <form onSubmit={handleNotifyDelay} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+            <input
+              type="text"
+              value={delayNote}
+              onChange={(e) => setDelayNote(e.target.value)}
+              placeholder="Short note for patients (optional)"
+              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+            />
+            <button
+              type="submit"
+              disabled={delaySending}
+              className="sm:shrink-0 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-200 text-white text-sm font-medium rounded-lg px-4 py-2 transition-colors"
+            >
+              {delaySending ? "Sending…" : "Send delay notice"}
+            </button>
+          </form>
+          {delayResult && (
+            <p
+              className={`mt-2 text-sm ${
+                delayResult.ok ? "text-green-700" : "text-red-600"
+              }`}
+            >
+              {delayResult.message}
+            </p>
+          )}
+        </div>
 
         {/* Currently in room */}
         {inRoomRow && (
