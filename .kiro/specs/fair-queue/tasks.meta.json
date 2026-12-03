@@ -50,6 +50,81 @@
         "chatSessionId": "sess_fb1b3268-43bc-4c61-9ecd-1f81d336c05f",
         "timestamp": 1796318320826
       }
+    ],
+    "4.1 Public live queue page `/q/:sessionId` refreshing `public_queue` every 5 seconds (polling)": [
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319072550
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319083112
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319238133
+      }
+    ],
+    "4.2 Booking page `/book/:chamberId`": [
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319072592
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319244910
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319249370
+      }
+    ],
+    "4.3 Assistant mobile queue view with status buttons and move-with-reason dialog": [
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319072618
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319253544
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319265116
+      }
+    ],
+    "4.4 Demo phone panel that shows the simulated SMS messages": [
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319072635
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319270663
+      },
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319275892
+      }
+    ],
+    "4. Screens": [
+      {
+        "executionId": "01d74b42-dbcd-477b-9432-2c41aee51f1e",
+        "chatSessionId": "sess_402f3325-8575-47f4-94f6-ad0ae1ef5652",
+        "timestamp": 1796319275947
+      }
     ]
   }
 }

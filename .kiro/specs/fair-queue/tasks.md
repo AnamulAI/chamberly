@@ -20,12 +20,12 @@
   - [x] 3.2 `queueApproachingSms` and delayed notice
     - _Requirements: R5.3, R5.4_
 
-- [ ] 4. Screens
-  - [ ] 4.1 Public live queue page `/q/:sessionId` refreshing `public_queue` every 5 seconds (polling)
+- [x] 4. Screens
+  - [x] 4.1 Public live queue page `/q/:sessionId` refreshing `public_queue` every 5 seconds (polling)
     - _Requirements: R4_
-  - [ ] 4.2 Booking page `/book/:chamberId`
+  - [x] 4.2 Booking page `/book/:chamberId`
     - _Requirements: R1_
-  - [ ] 4.3 Assistant mobile queue view with status buttons and move-with-reason dialog
+  - [x] 4.3 Assistant mobile queue view with status buttons and move-with-reason dialog
     - _Requirements: R2, R3_
-  - [ ] 4.4 Demo phone panel that shows the simulated SMS messages
+  - [x] 4.4 Demo phone panel that shows the simulated SMS messages
     - _Requirements: R5.5_
