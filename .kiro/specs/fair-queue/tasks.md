@@ -1,11 +1,11 @@
 # Tasks: Fair Queue
 
-- [ ] 1. Domain logic and property tests
+- [x] 1. Domain logic and property tests
   - [ ] 1.1 Implement `nextToken`, `canBook`, `maskName`, `approaching` in `src/domain/queue/`
     - _Requirements: R1.1, R1.3, R4.3, R5.3_
   - [ ] 1.2 Implement `orderedWaiting`, `moveBefore` (reason required) and `estimateEta`
     - _Requirements: R2.2, R2.3, R5.1, R5.2_
-  - [ ]* 1.3 Write fast-check property tests P1 to P7 in `tests/domain/queue.test.ts`
+  - [ ] 1.3 Write fast-check property tests P1 to P7 in `tests/domain/queue.test.ts`
     - _Requirements: R1, R2, R4, R5_
 
 - [ ] 2. Database
