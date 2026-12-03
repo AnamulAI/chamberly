@@ -366,3 +366,26 @@ describe('P7 – Approaching once', () => {
     );
   });
 });
+
+// ---------------------------------------------------------------------------
+// Edge-case tests added in the fix pass
+// ---------------------------------------------------------------------------
+
+describe('moveBefore – id === beforeId', () => {
+  const list: Appt[] = [
+    { id: '1', token: 1, order: 1, status: 'waiting', name: 'A' },
+    { id: '2', token: 2, order: 2, status: 'waiting', name: 'B' },
+  ];
+
+  it('throws when id === beforeId', () => {
+    expect(() => moveBefore(list, '1', '1', 'urgent')).toThrow(
+      /id === beforeId/,
+    );
+  });
+});
+
+describe('maskName – Unicode / outside BMP', () => {
+  it('handles Bengali names correctly', () => {
+    expect(maskName('রহিম উদ্দিন')).toBe('র*** উ***');
+  });
+});

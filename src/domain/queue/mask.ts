@@ -1,13 +1,14 @@
 /**
- * Masks a patient name so only the first letter of each word is shown.
- * "Rahim Khan" → "R*** K***"
+ * Masks a patient name so only the first Unicode character of each word is shown.
+ * "Rahim Khan"   → "R*** K***"
+ * "রহিম উদ্দিন" → "র*** উ***"
  * Empty strings and whitespace-only strings return an empty string.
  */
 export function maskName(name: string): string {
   return name
     .split(' ')
     .filter((word) => word.length > 0)
-    .map((word) => `${word[0]}***`)
+    .map((word) => `${Array.from(word)[0]}***`)
     .join(' ');
 }
 

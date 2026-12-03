@@ -1,15 +1,15 @@
 # Tasks: Fair Queue
 
 - [x] 1. Domain logic and property tests
-  - [ ] 1.1 Implement `nextToken`, `canBook`, `maskName`, `approaching` in `src/domain/queue/`
+  - [x] 1.1 Implement `nextToken`, `canBook`, `maskName`, `approaching` in `src/domain/queue/`
     - _Requirements: R1.1, R1.3, R4.3, R5.3_
-  - [ ] 1.2 Implement `orderedWaiting`, `moveBefore` (reason required) and `estimateEta`
+  - [x] 1.2 Implement `orderedWaiting`, `moveBefore` (reason required) and `estimateEta`
     - _Requirements: R2.2, R2.3, R5.1, R5.2_
-  - [ ] 1.3 Write fast-check property tests P1 to P7 in `tests/domain/queue.test.ts`
+  - [x] 1.3 Write fast-check property tests P1 to P7 in `tests/domain/queue.test.ts`
     - _Requirements: R1, R2, R4, R5_
 
 - [ ] 2. Database
-  - [ ] 2.1 Apply `supabase/migrations/001_schema.sql` and `supabase/seed.sql` (fictional data)
+  - [x] 2.1 Apply `supabase/migrations/001_schema.sql` and `supabase/seed.sql` (fictional data) _(applied manually in the Supabase SQL Editor)_
     - _Requirements: R1, R2, R6_
   - [ ] 2.2 Typed data functions in `src/lib/db/queue.ts`: `bookAppointment`, `listPublicQueue`, `setStatus`, `moveAppointment`
     - _Requirements: R1.1, R2.4, R3.1_

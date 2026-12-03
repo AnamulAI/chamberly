@@ -21,7 +21,9 @@ export function orderedWaiting(appts: Appt[]): Appt[] {
  * Moves the appointment with `id` to just before the appointment with `beforeId`
  * in queue order. All other appointments' relative order is unchanged.
  *
- * Throws when reason is blank or whitespace.
+ * Throws when:
+ *  - reason is blank or whitespace
+ *  - id === beforeId (a patient cannot be moved before themselves)
  *
  * The function reassigns `order` values so that the moved item sits immediately
  * before `beforeId` without disturbing the relative order of anything else.
@@ -34,6 +36,10 @@ export function moveBefore(
 ): Appt[] {
   if (!reason || reason.trim() === '') {
     throw new Error('A non-empty reason is required to move a patient.');
+  }
+
+  if (id === beforeId) {
+    throw new Error('Cannot move a patient before themselves (id === beforeId).');
   }
 
   // Sort by current order to work with stable positions
