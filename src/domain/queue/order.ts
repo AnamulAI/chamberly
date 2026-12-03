@@ -52,6 +52,7 @@ export function moveBefore(
   if (beforeIdx === -1) throw new Error(`Appointment ${beforeId} not found.`);
 
   const moved = sorted[movedIdx];
+  if (moved === undefined) throw new Error(`Appointment ${id} not found after sort.`);
 
   // Build the list without the moved item, then insert it before `beforeId`
   const without = sorted.filter((a) => a.id !== id);

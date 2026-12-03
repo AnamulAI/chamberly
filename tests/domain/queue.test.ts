@@ -208,8 +208,9 @@ describe('P2 – Move preserves others', () => {
           // Ensure we pick a different item as target
           if (beforeIdx === fromIdx) beforeIdx = (beforeIdx + 1) % appts.length;
 
-          const movedId = appts[fromIdx].id;
-          const beforeId = appts[beforeIdx].id;
+          const movedId = appts[fromIdx]?.id;
+          const beforeId = appts[beforeIdx]?.id;
+          if (movedId === undefined || beforeId === undefined) return;
 
           const result = moveBefore(appts, movedId, beforeId, 'valid reason');
 
@@ -242,6 +243,7 @@ describe('P3 – Move needs a reason', () => {
         (appts, blankReason) => {
           fc.pre(appts.length >= 2);
           const [a, b] = appts;
+          if (a === undefined || b === undefined) return;
           expect(() => moveBefore(appts, a.id, b.id, blankReason)).toThrow();
         },
       ),
@@ -275,9 +277,10 @@ describe('P4 – ETA monotonic', () => {
 
           // Non-decreasing
           for (let i = 1; i < etas.length; i++) {
-            expect(etas[i].getTime()).toBeGreaterThanOrEqual(
-              etas[i - 1].getTime(),
-            );
+            const curr = etas[i];
+            const prev = etas[i - 1];
+            if (curr === undefined || prev === undefined) continue;
+            expect(curr.getTime()).toBeGreaterThanOrEqual(prev.getTime());
           }
         },
       ),

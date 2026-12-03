@@ -28,8 +28,8 @@ export interface AppointmentRow {
 export interface BookingResult {
   id: string;
   token: number;
-  /** ISO-8601 string of the estimated arrival time, derived from the booking SMS body. */
-  estimatedTime: string | null;
+  /** ISO-8601 creation timestamp of the appointment row. */
+  createdAt: string | null;
 }
 
 /** One row from the `public_queue` view. */
@@ -70,9 +70,7 @@ export async function bookAppointment(
   return {
     id: row.id,
     token: row.token,
-    // ETA calculation lives in the domain layer; we surface created_at as a
-    // fallback so callers can compute it from session start if needed.
-    estimatedTime: row.created_at ?? null,
+    createdAt: row.created_at ?? null,
   };
 }
 
@@ -120,43 +118,30 @@ export async function listPublicQueue(sessionId: string): Promise<PublicQueueEnt
 export async function setStatus(
   appointmentId: string,
   status: Status,
-  actorId: string,
 ): Promise<AppointmentRow> {
-  // Fetch session_id so we can write the queue event.
-  const { data: existing, error: fetchError } = await supabase
-    .from('appointments')
-    .select('session_id')
-    .eq('id', appointmentId)
-    .single();
-
-  if (fetchError) throw new Error(fetchError.message);
-
-  const sessionId = (existing as { session_id: string }).session_id;
-
-  // Insert audit event first. If the DB rejects the status update later, the
-  // event and update are independent — but in practice the event is a record of
-  // intent and the status update is the authoritative change, so we follow the
-  // same "event first" convention used by moveAppointment.
-  const { error: eventError } = await supabase.from('queue_events').insert({
-    session_id: sessionId,
-    appointment_id: appointmentId,
-    kind: 'status',
-    actor: actorId,
-  });
-
-  if (eventError) throw new Error(eventError.message);
-
-  // Update the row. The DB partial index will reject a second `in_room` row.
+  // Update the row first. The DB partial index will reject a second `in_room` row.
   const { data: updated, error: updateError } = await supabase
     .from('appointments')
     .update({ status })
     .eq('id', appointmentId)
-    .select()
+    .select('id, session_id, token, queue_order, patient_name, patient_phone, source, status, approaching_sent, created_at')
     .single();
 
   if (updateError) throw new Error(updateError.message);
 
-  return updated as AppointmentRow;
+  const row = updated as AppointmentRow;
+
+  // Insert audit event after the update succeeds. Actor is filled in by the DB.
+  const { error: eventError } = await supabase.from('queue_events').insert({
+    session_id: row.session_id,
+    appointment_id: appointmentId,
+    kind: 'status',
+    reason: status,
+  });
+
+  if (eventError) throw new Error(eventError.message);
+
+  return row;
 }
 
 // ---------------------------------------------------------------------------
@@ -179,7 +164,6 @@ export async function moveAppointment(
   appointmentId: string,
   beforeAppointmentId: string,
   reason: string,
-  actorId: string,
 ): Promise<AppointmentRow> {
   if (appointmentId === beforeAppointmentId) {
     throw new Error('Cannot move an appointment before itself.');
@@ -211,7 +195,6 @@ export async function moveAppointment(
     appointment_id: appointmentId,
     kind: 'moved',
     reason: reason.trim(),
-    actor: actorId,
   });
 
   if (eventError) throw new Error(eventError.message);
