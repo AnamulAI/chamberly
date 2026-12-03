@@ -26,3 +26,8 @@ inclusion: always
 - Do not create one-off validation scripts. Use the existing test setup.
 - Ask before adding any new npm dependency.
 - When a task is done, stop. Do not suggest or start follow-up work.
+
+## Environment variables
+- The app reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from `.env.local` (never committed; `.env*` is in `.gitignore`).
+- Only the publishable key is used in the app. Never use or mention a Supabase secret or service_role key in code, specs or commits.
+- Provide `.env.example` with the two names and empty values.
