@@ -31,6 +31,25 @@
         "chatSessionId": "sess_d9931584-8659-4e7b-9eb8-38875c97d258",
         "timestamp": 1796316922661
       }
+    ],
+    "3.1 `SmsProvider` interface and `SimulatedSmsProvider` writing to `sms_outbox`": [
+      {
+        "executionId": "4755d4d0-5135-4ec4-ab4f-fed9441a2d32",
+        "chatSessionId": "sess_fb1b3268-43bc-4c61-9ecd-1f81d336c05f",
+        "timestamp": 1796318257476
+      },
+      {
+        "executionId": "4755d4d0-5135-4ec4-ab4f-fed9441a2d32",
+        "chatSessionId": "sess_fb1b3268-43bc-4c61-9ecd-1f81d336c05f",
+        "timestamp": 1796318315080
+      }
+    ],
+    "3.2 `queueApproachingSms` and delayed notice": [
+      {
+        "executionId": "4755d4d0-5135-4ec4-ab4f-fed9441a2d32",
+        "chatSessionId": "sess_fb1b3268-43bc-4c61-9ecd-1f81d336c05f",
+        "timestamp": 1796318320826
+      }
     ]
   }
 }

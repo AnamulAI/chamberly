@@ -14,10 +14,10 @@
   - [x] 2.2 Typed data functions in `src/lib/db/queue.ts`: `bookAppointment`, `listPublicQueue`, `setStatus`, `moveAppointment`
     - _Requirements: R1.1, R2.4, R3.1_
 
-- [ ] 3. SMS
-  - [ ] 3.1 `SmsProvider` interface and `SimulatedSmsProvider` writing to `sms_outbox`
+- [~] 3. SMS
+  - [x] 3.1 `SmsProvider` interface and `SimulatedSmsProvider` writing to `sms_outbox`
     - _Requirements: R5.5_
-  - [ ] 3.2 `queueApproachingSms` and delayed notice
+  - [x] 3.2 `queueApproachingSms` and delayed notice
     - _Requirements: R5.3, R5.4_
 
 - [ ] 4. Screens
