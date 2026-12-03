@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Medical safety check",
+  "description": "Manual check before submission against medical-safety.md.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read .kiro/steering/medical-safety.md and review src/domain/dose, src/print and src/pages. Confirm: dose text is produced only by deterministic code; unrecognised input is shown, not guessed; every printout shows patient, date, doctor name and registration number; the public queue shows only token and masked names; there are no reviews and no real patient data. List violations only."
+  }
+}

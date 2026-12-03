@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run domain tests on save",
+  "description": "When pure domain logic or its tests change, run the test suite. Costs no credits.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/domain/**/*.ts", "tests/**/*.ts"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npx vitest run"
+  }
+}

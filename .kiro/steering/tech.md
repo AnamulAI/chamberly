@@ -7,7 +7,7 @@ inclusion: always
 ## Stack (do not change without asking)
 - React 18 + Vite + TypeScript (strict mode), React Router
 - Tailwind CSS
-- Supabase: Postgres, Row Level Security, Auth (email magic link), Realtime for the live queue
+- Supabase: Postgres, Row Level Security, Auth (email magic link), polling every 5 seconds for the public live queue (anonymous visitors cannot use Realtime on RLS-protected data)
 - Tests: Vitest; fast-check for property-based tests
 - Deploy: Cloudflare Pages (static build, SPA fallback)
 - Fonts: Hind Siliguri (UI, Bengali), Noto Sans Bengali (print), Inter (English)

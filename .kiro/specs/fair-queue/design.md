@@ -1,7 +1,7 @@
 # Design: Fair Queue
 
 ## Overview
-Pure TypeScript functions in `src/domain/queue/` hold all rules. Supabase stores data; a SQL function `book_appointment` assigns tokens atomically; a view `public_queue` exposes only masked data. Realtime on `appointments` updates the public page.
+Pure TypeScript functions in `src/domain/queue/` hold all rules. Supabase stores data; a SQL function `book_appointment` assigns tokens atomically; a view `public_queue` exposes only masked data. The public page polls it every 5 seconds.
 
 ## Domain functions (pure, no React, no Supabase)
 ```ts
@@ -26,7 +26,7 @@ doctors, chambers, chamber_schedules, chamber_staff, sessions, appointments, que
 2. Client calls `book_appointment(session, name, phone)`. The function locks the session row, checks capacity, assigns the next token, writes the "booked" event and the confirmation SMS row.
 3. Assistant uses `/assistant`: changes status, moves a patient (reason required, written to queue_events).
 4. After each status change, the client calls `queueApproachingSms(sessionId)` which inserts one "approaching" row per patient who newly has 3 or fewer ahead.
-5. `/q/:sessionId` reads `public_queue` and subscribes to realtime.
+5. `/q/:sessionId` reads `public_queue` and polls it every 5 seconds. Polling is used because a view and RLS-protected tables cannot stream to anonymous visitors.
 
 ## Correctness properties (fast-check)
 - P1 Token uniqueness: for any sequence of bookings, all tokens in a session are distinct and equal 1..n.

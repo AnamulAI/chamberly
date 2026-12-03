@@ -38,4 +38,4 @@ inclusion: always
 
 ## Naming
 - Files: kebab-case. React components: PascalCase. Database: snake_case.
-- One feature spec folder per route group: `doctor-page`, `fair-queue`, `assistant-view`, `prescription`.
+- One feature spec folder per route group: `doctor-page`, `fair-queue` (includes the assistant mobile view), `prescription`.

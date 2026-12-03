@@ -29,6 +29,8 @@ The `.kiro/` folder at the root of this repository holds the Kiro work:
 
 `supabase/migrations/001_schema.sql` creates the schema, row level security and the booking function.
 
+`supabase/seed.sql` adds fictional demo data. Before running it, create two users in Supabase Authentication: `demo.doctor@chamberly.example` and `demo.assistant@chamberly.example`.
+
 ## Testing instructions for judges
 
 To be added before submission: live URL, demo login, and steps to try the queue (in English).

@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Review migration safety",
+  "description": "When a SQL migration changes, check row level security and privacy rules.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["supabase/migrations/*.sql"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A migration changed. Check only these: every table has row level security enabled and a policy; public views expose no phone numbers or full patient names; queue_events stays append-only and a 'moved' event still requires a reason. If columns changed, update the matching types in src/lib/db/. Report only problems, in a few lines."
+  }
+}

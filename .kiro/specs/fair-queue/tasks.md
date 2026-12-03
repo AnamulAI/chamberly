@@ -21,7 +21,7 @@
     - _Requirements: R5.3, R5.4_
 
 - [ ] 4. Screens
-  - [ ] 4.1 Public live queue page `/q/:sessionId` with realtime
+  - [ ] 4.1 Public live queue page `/q/:sessionId` refreshing `public_queue` every 5 seconds (polling)
     - _Requirements: R4_
   - [ ] 4.2 Booking page `/book/:chamberId`
     - _Requirements: R1_
