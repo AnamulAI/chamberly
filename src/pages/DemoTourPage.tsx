@@ -135,15 +135,7 @@ export default function DemoTourPage() {
     <PageShell
       bare
       header={<StaffHeader variant="demo" />}
-      footer={
-        <footer className="border-t border-ink-100 bg-surface-card">
-          <div className="max-w-content mx-auto px-4 py-3 text-center text-small text-ink-400">
-            {bn
-              ? "কাল্পনিক তথ্য দিয়ে ডেমো। SMS বার্তা সিমুলেটেড।"
-              : "Demo with fictional data. SMS messages are simulated."}
-          </div>
-        </footer>
-      }
+      showJudgeTour={false}
       showLangToggle
     >
       {/* Demo banner */}
@@ -252,15 +244,6 @@ export default function DemoTourPage() {
           </div>
         </Card>
 
-        {/* Back to doctor page */}
-        <div className="text-center">
-          <Link
-            to="/"
-            className="text-small text-ink-400 hover:text-brand-600 underline underline-offset-2 transition-colors"
-          >
-            ← {bn ? "ডাক্তারের পাতায় যান" : "Doctor public page"}
-          </Link>
-        </div>
       </div>
     </PageShell>
   );

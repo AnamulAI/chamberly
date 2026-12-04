@@ -39,7 +39,7 @@ export default function SiteFooter({ doctor = null, chambers = [] }: Props) {
   if (isEmbedded) return null;
 
   return (
-    <footer className="relative mt-16 overflow-hidden" aria-label="Site footer">
+    <footer className="relative overflow-hidden" aria-label="Site footer">
       {/* Thin gradient separator line */}
       <div
         aria-hidden="true"

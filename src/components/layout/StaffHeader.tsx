@@ -61,18 +61,16 @@ export default function StaffHeader({ variant, right }: Props) {
           <span className="text-body font-bold text-brand-700 group-hover:text-brand-900 transition-colors tracking-tight leading-none">
             Chamberly
           </span>
-        </Link>
-
-        {/* Right: Staff / Demo pill, then the optional custom slot */}
-        <div className="justify-self-end flex items-center gap-3">
           <span
-            className={`text-small font-semibold rounded-full px-2.5 py-0.5 leading-none ${pillClass}`}
+            className={`ml-1 text-small font-semibold rounded-full px-2.5 py-0.5 leading-none ${pillClass}`}
             aria-label={pillLabel}
           >
             {pillLabel}
           </span>
-          {right}
-        </div>
+        </Link>
+
+        {/* Right: optional custom slot (for example Sign out) */}
+        <div className="justify-self-end flex items-center gap-3">{right}</div>
       </div>
     </header>
   );
