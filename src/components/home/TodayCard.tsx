@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listPublicQueue } from "../../lib/db/queue";
-import { getOpenSessionForChamber } from "../../lib/db/sessions";
+import { getOpenSessionForChamber, getSessionStatus } from "../../lib/db/sessions";
 import { useI18n } from "../../i18n";
 import { toBengaliDigits } from "../../domain/format";
 import LiveDot from "../ui/LiveDot";
-import type { SessionWithChamber } from "../../lib/db/sessions";
+import SessionStatusBanner from "../ui/SessionStatusBanner";
+import type { SessionWithChamber, SessionStatus } from "../../lib/db/sessions";
 
 interface Props {
   /** Array of chamber IDs to scan for a live session. */
@@ -38,6 +39,7 @@ export default function TodayCard({ chamberIds }: Props) {
 
   const [live, setLive] = useState<LiveState | null>(null);
   const [session, setSession] = useState<SessionWithChamber | null>(null);
+  const [sessionStatus, setSessionStatus] = useState<SessionStatus | null>(null);
   const [loading, setLoading] = useState(true);
 
   async function fetchAll() {
@@ -51,12 +53,18 @@ export default function TodayCard({ chamberIds }: Props) {
 
     if (!found) {
       setLive(null);
+      setSessionStatus(null);
       setLoading(false);
       reset();
       return;
     }
 
-    const entries = await listPublicQueue(found.id);
+    const [entries, status] = await Promise.all([
+      listPublicQueue(found.id),
+      getSessionStatus(found.id),
+    ]);
+    setSessionStatus(status);
+
     const inRoom = entries.find((e) => e.status === "in_room");
     const waiting = entries.filter((e) => e.status === "waiting").length;
 
@@ -96,6 +104,14 @@ export default function TodayCard({ chamberIds }: Props) {
       ) : (
         <>
           <p className="text-small text-ink-500 mb-2 truncate">{live.chamberName}</p>
+
+          {/* Session status banner inside the card */}
+          {sessionStatus && (
+            <div className="mb-3">
+              <SessionStatusBanner sessionStatus={sessionStatus} secondsAgo={secs} />
+            </div>
+          )}
+
           <div className="flex items-baseline gap-3 mb-3">
             <div>
               <p className="text-[10px] font-semibold text-ink-400 uppercase tracking-wide leading-none mb-0.5">

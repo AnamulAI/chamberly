@@ -57,7 +57,64 @@ export async function listOpenSessions(): Promise<SessionWithChamber[]> {
 }
 
 // ---------------------------------------------------------------------------
-// 2. getOpenSessionForChamber
+// 2. getSessionStatus
+// ---------------------------------------------------------------------------
+
+/** Lightweight row returned by getSessionStatus — always publicly readable. */
+export interface SessionStatus {
+  status: 'scheduled' | 'open' | 'closed' | 'cancelled';
+  note: string | null;
+  session_date: string;
+  start_time: string;
+}
+
+/**
+ * Fetches only the status, note, session_date and start_time for a given
+ * session. Sessions are publicly readable (RLS: using true), so this works
+ * for anonymous visitors.
+ */
+export async function getSessionStatus(
+  sessionId: string,
+): Promise<SessionStatus | null> {
+  const { data, error } = await supabase
+    .from('sessions')
+    .select('status, note, session_date, start_time')
+    .eq('id', sessionId)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!data) return null;
+
+  return {
+    status: data.status as SessionStatus['status'],
+    note: (data.note as string | null) ?? null,
+    session_date: data.session_date as string,
+    start_time: data.start_time as string,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 3. updateSessionNote
+// ---------------------------------------------------------------------------
+
+/**
+ * Sets the note on a session. Pass null to clear it.
+ * Requires the caller to be authenticated and to be a chamber member (RLS).
+ */
+export async function updateSessionNote(
+  sessionId: string,
+  note: string | null,
+): Promise<void> {
+  const { error } = await supabase
+    .from('sessions')
+    .update({ note })
+    .eq('id', sessionId);
+
+  if (error) throw new Error(error.message);
+}
+
+// ---------------------------------------------------------------------------
+// 4. getOpenSessionForChamber
 // ---------------------------------------------------------------------------
 
 /**

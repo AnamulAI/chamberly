@@ -5,6 +5,7 @@ import { setStatus, moveAppointment, bookAppointment } from "../../lib/db/queue"
 import { resetDemoQueue } from "../../lib/db/demo";
 import { orderedWaiting } from "../../domain/queue";
 import { queueApproachingSms, notifySessionDelayed } from "../../lib/sms/queue";
+import { getSessionStatus, updateSessionNote } from "../../lib/db/sessions";
 import { signOut } from "../../lib/auth";
 import { useI18n } from "../../i18n";
 import { toBengaliDigits } from "../../domain/format";
@@ -59,6 +60,20 @@ export default function AssistantPage() {
     ok: boolean;
     message: string;
   } | null>(null);
+
+  // Current note saved on the session (fetched separately)
+  const [currentSessionNote, setCurrentSessionNote] = useState<string | null>(null);
+  const [clearingNote, setClearingNote] = useState(false);
+
+  async function fetchSessionNote() {
+    if (!sessionId) return;
+    try {
+      const status = await getSessionStatus(sessionId);
+      setCurrentSessionNote(status?.note ?? null);
+    } catch {
+      // non-critical — ignore
+    }
+  }
 
   // Add patient state
   const [addPatientOpen, setAddPatientOpen] = useState(false);
@@ -134,6 +149,7 @@ export default function AssistantPage() {
 
   useEffect(() => {
     fetchRows();
+    fetchSessionNote();
     intervalRef.current = setInterval(fetchRows, POLL_INTERVAL_MS);
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
@@ -162,7 +178,12 @@ export default function AssistantPage() {
     setDelaySending(true);
     setDelayResult(null);
     try {
-      await notifySessionDelayed(sessionId, delayNote.trim());
+      const noteText = delayNote.trim();
+      // Save note to the session so patients can see it on the queue page
+      await updateSessionNote(sessionId, noteText || null);
+      setCurrentSessionNote(noteText || null);
+      // Send SMS to all waiting patients
+      await notifySessionDelayed(sessionId, noteText);
       setDelayResult({ ok: true, message: t.assistantDelaySent });
       setDelayNote("");
     } catch (err) {
@@ -173,6 +194,24 @@ export default function AssistantPage() {
       });
     } finally {
       setDelaySending(false);
+    }
+  }
+
+  async function handleClearNote() {
+    if (!sessionId) return;
+    setClearingNote(true);
+    setDelayResult(null);
+    try {
+      await updateSessionNote(sessionId, null);
+      setCurrentSessionNote(null);
+      setDelayResult({ ok: true, message: t.assistantNoteCleared });
+    } catch (err) {
+      setDelayResult({
+        ok: false,
+        message: err instanceof Error ? err.message : "Failed to clear note.",
+      });
+    } finally {
+      setClearingNote(false);
     }
   }
 
@@ -339,27 +378,52 @@ export default function AssistantPage() {
           <h2 className="text-small font-semibold text-ink-700 mb-3">
             {t.assistantNotifyDelay}
           </h2>
+
+          {/* Current saved note */}
+          {currentSessionNote && (
+            <div className="flex items-start gap-2 bg-warn-50 border border-warn-200 rounded-btn px-3 py-2 mb-3">
+              <p className="text-small text-warn-700 flex-1 leading-snug">
+                <span className="font-semibold">{t.assistantCurrentNote}: </span>
+                {currentSessionNote}
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                loading={clearingNote}
+                onClick={handleClearNote}
+                className="shrink-0 text-warn-700 border-warn-300 hover:bg-warn-100"
+              >
+                {clearingNote ? t.assistantClearing : t.assistantClearNote}
+              </Button>
+            </div>
+          )}
+
           <form
             onSubmit={handleNotifyDelay}
-            className="flex flex-col gap-2 sm:flex-row sm:items-start"
+            className="flex flex-col gap-2"
           >
-            <input
-              type="text"
-              value={delayNote}
-              onChange={(e) => setDelayNote(e.target.value)}
-              placeholder={t.assistantDelayPlaceholder}
-              className="flex-1 border border-ink-200 rounded-btn px-3 h-10 text-small text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition"
-            />
-            <Button
-              type="submit"
-              variant="ghost"
-              size="sm"
-              loading={delaySending}
-              className="sm:shrink-0"
-            >
-              {delaySending ? t.assistantSending : t.assistantSendDelay}
-            </Button>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+              <input
+                type="text"
+                value={delayNote}
+                onChange={(e) => setDelayNote(e.target.value)}
+                placeholder={t.assistantDelayPlaceholder}
+                className="flex-1 border border-ink-200 rounded-btn px-3 h-10 text-small text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition"
+              />
+              <Button
+                type="submit"
+                variant="ghost"
+                size="sm"
+                loading={delaySending}
+                className="sm:shrink-0"
+              >
+                {delaySending ? t.assistantSending : t.assistantSendDelay}
+              </Button>
+            </div>
+            <p className="text-small text-ink-400">{t.assistantNotePrivacyHint}</p>
           </form>
+
           {delayResult && (
             <p
               className={`mt-2 text-small ${

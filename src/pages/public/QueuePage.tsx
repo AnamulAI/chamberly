@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CalendarDays, Users } from "lucide-react";
 import { listPublicQueue } from "../../lib/db/queue";
-import { listOpenSessions } from "../../lib/db/sessions";
+import { listOpenSessions, getSessionStatus } from "../../lib/db/sessions";
 import { getChamberById, getSchedulesByChamberId } from "../../lib/db/doctors";
 import { estimateEta } from "../../domain/queue/eta";
 import { useI18n } from "../../i18n";
@@ -14,9 +14,10 @@ import LiveDot from "../../components/ui/LiveDot";
 import Badge from "../../components/ui/Badge";
 import PageHeader from "../../components/layout/PageHeader";
 import Button from "../../components/ui/Button";
+import SessionStatusBanner from "../../components/ui/SessionStatusBanner";
 import type { PublicQueueEntry } from "../../lib/db/queue";
 import type { Chamber } from "../../lib/db/doctors";
-import type { SessionWithChamber } from "../../lib/db/sessions";
+import type { SessionWithChamber, SessionStatus } from "../../lib/db/sessions";
 
 const POLL_INTERVAL_MS = 5_000;
 const AVG_MIN_FALLBACK = 15;
@@ -214,6 +215,7 @@ export default function QueuePage() {
   // Session metadata
   const [session, setSession] = useState<SessionWithChamber | null>(null);
   const [chamber, setChamber] = useState<Chamber | null>(null);
+  const [sessionStatus, setSessionStatus] = useState<SessionStatus | null>(null);
 
   // FLIP refs
   const positionsRef = useRef<Map<number, number>>(new Map());
@@ -290,9 +292,13 @@ export default function QueuePage() {
 
     async function fetchQueue() {
       try {
-        const data = await listPublicQueue(sessionId!);
+        const [data, status] = await Promise.all([
+          listPublicQueue(sessionId!),
+          getSessionStatus(sessionId!),
+        ]);
         if (!cancelled) {
           updateEntries(data);
+          setSessionStatus(status);
           setError(null);
           reset();
         }
@@ -384,6 +390,16 @@ export default function QueuePage() {
               secondsAgo={secs}
               label={bn ? "লাইভ" : "Live"}
               agoSuffix={bn ? "আগে আপডেট" : "ago"}
+            />
+          </div>
+        )}
+
+        {/* Session status banner */}
+        {!loading && sessionStatus && (
+          <div className="mb-5">
+            <SessionStatusBanner
+              sessionStatus={sessionStatus}
+              secondsAgo={secs}
             />
           </div>
         )}
