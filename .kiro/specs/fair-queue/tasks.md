@@ -29,3 +29,5 @@
     - _Requirements: R2, R3_
   - [x] 4.4 Demo phone panel that shows the simulated SMS messages
     - _Requirements: R5.5_
+  - [ ] 4.5 Privacy note in the move-with-reason dialog: the reason is shown publicly on the live queue, so tell the assistant not to write medical details or full names (e.g. "Everyone in the queue can see this reason. Do not write medical details.")
+    - _Requirements: R2.3, R4_
