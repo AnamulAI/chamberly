@@ -20,7 +20,7 @@ import Card from "../components/ui/Card";
 import Badge from "../components/ui/Badge";
 import { useReveal } from "../components/motion/useReveal";
 import { useI18n } from "../i18n";
-import { FOUNDER_LINKEDIN_URL } from "../config/founder";
+import { FOUNDER_LINKEDIN_URL, COMPANY_URL } from "../config/founder";
 
 /* ------------------------------------------------------------------ */
 /* Sub-components                                                       */
@@ -686,8 +686,19 @@ export default function ForDoctorsPage() {
                   >
                     {t.fdFounderTitle}
                   </h2>
-                  <p className="text-small text-ink-500 mb-4">
+                  <p className="text-small text-ink-500 mb-3">
                     {t.fdFounderSubtitle}
+                  </p>
+                  <p className="text-small text-ink-600 mb-4 max-w-prose">
+                    {t.fdCompanyLine}{" "}
+                    <a
+                      href={COMPANY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand-600 hover:text-brand-800 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
+                    >
+                      {t.fdCompanyLink}
+                    </a>
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <a

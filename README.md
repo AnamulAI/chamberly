@@ -4,7 +4,9 @@ A doctor's own website plus a **fair, transparent patient queue** for specialist
 
 Built with [Kiro](https://kiro.dev) for the Kiroween 2026 hackathon (Frankenstein category). MIT licensed. All data in this project is fictional.
 
-**Live demo:** https://chamberly.ahdev.workers.dev (start at `/demo`)
+**Live demo:** https://chamberly.lcino.com (judge tour at `/demo`, product page at `/for-doctors`). Backup URL: https://chamberly.ahdev.workers.dev
+
+Chamberly is a product of [Lcino](https://lcino.com/), founded by Mohammad Anamul Hoque.
 
 ## The problem
 
@@ -23,7 +25,7 @@ In a doctor's chamber a patient takes a paper serial and waits, not knowing thei
 
 Everything is fictional. No sign-up is needed for steps 1 to 3.
 
-1. Open https://chamberly.ahdev.workers.dev. This is the doctor's page. Try the English / Bengali toggle.
+1. Open https://chamberly.lcino.com. This is the doctor's page. Try the English / Bengali toggle.
 2. Open the **Demo hub** link at the bottom (or go to `/demo`). It lists the open demo session with four buttons.
 3. Click **Book a slot**, enter any fictional name and a phone like `01700000999`, confirm. You get a token number.
 4. Click **Live queue**. You see the token, masked names, and the patient who was moved ahead with the public reason.
@@ -47,11 +49,11 @@ The `.kiro/` folder is part of this repository.
 - **Hooks** (`.kiro/hooks/`): run the domain tests on every save, review database migrations, check medical-safety rules, and check that every translation key exists in both Bengali and English. The last hook was added after a real bug: the demo phone once showed raw keys like `smsKindBooked`.
 - **Property-based tests** (fast-check): the queue rules (ordering, masking, reasoned moves, ETA) and the formatting helpers have properties that hold for any input. 39 tests pass.
 
-Honesty note: the steering files and specs were drafted with help from Claude (Anthropic's assistant) and then used in Kiro. The application code was written and tested inside Kiro. After the Kiro credits ran out on the last evening, a few small fixes (judge-tour links, the embedded mode of the demo studio panes, the staff header layout) were made with Claude's help; they are in the final commits and marked as such. The database schema and seed SQL were drafted outside Kiro and run in Supabase.
+Honesty note: the steering files and specs were drafted with help from Claude (Anthropic's assistant) and then used in Kiro. The application code was written and tested inside Kiro. After the Kiro credits ran out on the last evening, a few small fixes (judge-tour and navigation links, the embedded mode of the demo studio panes, the staff header layout, footer spacing, and factual corrections on the product page) were made with Claude's help; they are in the final commits and marked as such. The database schema and seed SQL were drafted outside Kiro and run in Supabase.
 
 ## Tech
 
-React 18, Vite, TypeScript (strict), Tailwind CSS. Supabase (Postgres, row level security, Auth). Deployed on Cloudflare Workers (static assets).
+React 18, Vite, TypeScript (strict), Tailwind CSS. Supabase (Postgres, row level security, Auth). Deployed on Cloudflare Workers (static assets) at chamberly.lcino.com.
 
 - Domain rules are pure functions in `src/domain/` with tests in `tests/`.
 - All database access is in `src/lib/db/`. The browser uses only the **publishable** key. No secret key is used anywhere.
