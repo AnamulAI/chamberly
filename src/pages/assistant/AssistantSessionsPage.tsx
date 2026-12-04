@@ -8,6 +8,7 @@ import PageShell from "../../components/ui/PageShell";
 import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import StaffHeader from "../../components/layout/StaffHeader";
 import type { SessionWithChamber } from "../../lib/db/sessions";
 
 function formatTime(time: string): string {
@@ -54,53 +55,17 @@ export default function AssistantSessionsPage() {
     <PageShell
       bare
       header={
-        <header className="sticky top-0 z-30 bg-surface-card/90 backdrop-blur-sm border-b border-ink-100">
-          <div className="max-w-2xl mx-auto px-3 h-12 flex items-center justify-between gap-2">
-            {/* Brand */}
-            <span className="text-body font-bold text-brand-600 tracking-tight shrink-0">
-              Chamberly
-            </span>
-
-            {/* Quick links — hidden on xs, shown from sm */}
-            <nav
-              aria-label={bn ? "সহকারী নেভিগেশন" : "Assistant navigation"}
-              className="hidden sm:flex items-center gap-1 text-small"
-            >
-              <Link
-                to="/q"
-                className="px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "লাইভ কিউ" : "Public queue"}
-              </Link>
-              <Link
-                to="/demo"
-                className="px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "ডেমো ফোন" : "Demo phone"}
-              </Link>
-              <Link
-                to="/demo/studio"
-                className="px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "ডেমো স্টুডিও" : "Demo studio"}
-              </Link>
-              <Link
-                to="/demo"
-                className="px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "বিচারক ট্যুর" : "Judge tour"}
-              </Link>
-            </nav>
-
-            {/* Sign out */}
+        <StaffHeader
+          variant="staff"
+          right={
             <button
               onClick={handleSignOut}
               className="text-small text-ink-500 hover:text-ink-700 border border-ink-200 rounded-btn px-3 h-8 min-h-[32px] transition-colors bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 shrink-0"
             >
               {t.assistantSignOut}
             </button>
-          </div>
-        </header>
+          }
+        />
       }
       footer={
         <footer className="border-t border-ink-100 bg-surface-card">

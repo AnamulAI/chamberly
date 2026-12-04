@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n';
 import PageShell from '../../components/ui/PageShell';
 import DocumentHead from '../../components/DocumentHead';
@@ -11,7 +10,7 @@ import HowItWorks from '../../components/home/HowItWorks';
 import ServicesGrid from '../../components/home/ServicesGrid';
 import ChamberSection from '../../components/home/ChamberSection';
 import FaqAccordion from '../../components/home/FaqAccordion';
-import AboutTeaser from '../../components/home/AboutTeaser';
+import AboutSection from '../../components/home/AboutSection';
 import {
   getDoctorBySlug,
   getChambersByDoctor,
@@ -102,7 +101,7 @@ export default function DoctorPage() {
 
   const navItems = [
     { label: lang === 'bn' ? 'মূল পাতা' : 'Home', to: '/' },
-    { label: lang === 'bn' ? 'পরিচিতি' : 'About', to: '/about' },
+    { label: lang === 'bn' ? 'পরিচিতি' : 'About', to: '/#about' },
     { label: lang === 'bn' ? 'চেম্বার' : 'Chambers', to: '/#chambers' },
     { label: lang === 'bn' ? 'লাইভ কিউ' : 'Live Queue', to: '/demo' },
   ];
@@ -121,7 +120,10 @@ export default function DoctorPage() {
   );
 
   const siteFooter = (
-    <SiteFooter chambers={chambers.map(({ chamber }) => chamber)} />
+    <SiteFooter
+      doctor={doctor}
+      chambers={chambers.map(({ chamber }) => chamber)}
+    />
   );
 
   return (
@@ -153,17 +155,7 @@ export default function DoctorPage() {
           <ServicesGrid services={doctor.profile.services} />
           <ChamberSection chambers={chambers} />
           <FaqAccordion items={doctor.profile.faq} />
-          <AboutTeaser doctor={doctor} />
-
-          {/* Demo hub link – small, unobtrusive */}
-          <div className="bg-surface py-6 text-center border-t border-ink-100">
-            <Link
-              to="/demo"
-              className="text-small text-ink-400 hover:text-brand-600 underline underline-offset-2 transition-colors"
-            >
-              {t.demoHubLink}
-            </Link>
-          </div>
+          <AboutSection doctor={doctor} firstChamberId={firstChamberId} />
         </>
       ) : null}
     </PageShell>

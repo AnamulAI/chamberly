@@ -204,5 +204,27 @@
 
   "tourStep7Title": "ডেমো স্টুডিও",
   "tourStep7Desc": "পাশাপাশি তিনটি লাইভ পেনেল: সহকারী ভিউ, লাইভ কিউ ও ডেমো ফোন।",
-  "tourStep7Link": "ডেমো স্টুডিও খুলুন"
+  "tourStep7Link": "ডেমো স্টুডিও খুলুন",
+
+  "staffDoctorWebsite": "ডাক্তারের ওয়েবসাইট",
+
+  "footerQuickLinks": "দ্রুত লিঙ্ক",
+  "footerForJudges": "বিচারকদের জন্য",
+  "footerJudgeTour": "জাজ ট্যুর",
+  "footerDemoStudio": "ডেমো স্টুডিও",
+  "footerGitHub": "গিটহাব রিপোজিটরি",
+  "footerLiveQueue": "লাইভ কিউ",
+  "footerPoweredBy": "Chamberly দ্বারা পরিচালিত",
+  "footerDemoDisclaimer": "কাল্পনিক তথ্য দিয়ে ডেমো। SMS বার্তা সিমুলেটেড।",
+  "footerChambers": "চেম্বার",
+  "footerTaglineDefault": "স্বচ্ছ সিরিয়াল, সততার সেবা",
+
+  "aboutSectionEyebrow": "পরিচিতি",
+  "aboutSectionTitle": "ডাক্তার সম্পর্কে",
+  "aboutSectionBadgeExperience": "বছরের অভিজ্ঞতা",
+  "aboutSectionBadgeBmdc": "বিএমডিসি নিবন্ধিত",
+  "aboutSectionBadgeLang": "ভাষা",
+  "aboutSectionEducation": "শিক্ষাগত যোগ্যতা",
+  "aboutSectionLanguages": "ভাষা",
+  "aboutSectionBook": "সিরিয়াল নিন"
 }

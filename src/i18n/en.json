@@ -204,5 +204,27 @@
 
   "tourStep7Title": "Demo studio",
   "tourStep7Desc": "Three live panes side by side: assistant view, live queue, and demo phone.",
-  "tourStep7Link": "Open demo studio"
+  "tourStep7Link": "Open demo studio",
+
+  "staffDoctorWebsite": "Doctor's website",
+
+  "footerQuickLinks": "Quick links",
+  "footerForJudges": "For judges",
+  "footerJudgeTour": "Judge tour",
+  "footerDemoStudio": "Demo studio",
+  "footerGitHub": "GitHub repository",
+  "footerLiveQueue": "Live queue",
+  "footerPoweredBy": "Powered by Chamberly",
+  "footerDemoDisclaimer": "Demo with fictional data. SMS messages are simulated.",
+  "footerChambers": "Chambers",
+  "footerTaglineDefault": "Transparent queue, honest care",
+
+  "aboutSectionEyebrow": "About",
+  "aboutSectionTitle": "About the doctor",
+  "aboutSectionBadgeExperience": "years of experience",
+  "aboutSectionBadgeBmdc": "BMDC registered",
+  "aboutSectionBadgeLang": "Languages",
+  "aboutSectionEducation": "Education",
+  "aboutSectionLanguages": "Languages",
+  "aboutSectionBook": "Book a serial"
 }

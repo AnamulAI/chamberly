@@ -5,8 +5,8 @@ import { useI18n } from "../i18n";
 import PageShell from "../components/ui/PageShell";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
-import BackLink from "../components/layout/BackLink";
-import Breadcrumbs from "../components/layout/Breadcrumbs";
+import StaffHeader from "../components/layout/StaffHeader";
+import PageHeader from "../components/layout/PageHeader";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -36,27 +36,32 @@ export default function LoginPage() {
   }
 
   return (
-    <PageShell>
-      <div className="max-w-sm mx-auto px-4 py-16 animate-fade-in">
-        <div className="flex flex-col gap-1 mb-5">
-          <BackLink to="/" label={bn ? "মূল পাতায় ফিরুন" : "Back to home"} />
-          <Breadcrumbs
-            crumbs={[
-              { label: bn ? "মূল পাতা" : "Home", to: "/" },
-              { label: bn ? "লগইন" : "Sign in" },
-            ]}
-          />
-        </div>
-
-        <Card padding="lg">
-          {/* Wordmark */}
-          <div className="text-center mb-7">
-            <span className="text-h2 font-bold text-brand-600 tracking-tight">
-              Chamberly
-            </span>
-            <p className="text-small text-ink-500 mt-1">{t.loginTitle}</p>
+    <PageShell
+      bare
+      header={<StaffHeader variant="staff" />}
+      footer={
+        <footer className="border-t border-ink-100 bg-surface-card">
+          <div className="max-w-content mx-auto px-4 py-3 text-center text-small text-ink-400">
+            {bn
+              ? "কাল্পনিক তথ্য দিয়ে ডেমো। SMS বার্তা সিমুলেটেড।"
+              : "Demo with fictional data. SMS messages are simulated."}
           </div>
+        </footer>
+      }
+    >
+      <PageHeader
+        backTo="/"
+        backLabel={bn ? "মূল পাতায় ফিরুন" : "Back to home"}
+        title={t.loginTitle}
+        subtitle={bn ? "Chamberly স্টাফ পোর্টাল" : "Chamberly staff portal"}
+        crumbs={[
+          { label: bn ? "মূল পাতা" : "Home", to: "/" },
+          { label: bn ? "লগইন" : "Sign in" },
+        ]}
+      />
 
+      <div className="max-w-sm mx-auto px-4 py-10 animate-fade-in">
+        <Card padding="lg">
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div>
               <label

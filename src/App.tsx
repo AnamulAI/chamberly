@@ -1,6 +1,5 @@
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import DoctorPage from "./pages/public/DoctorPage";
-import AboutPage from "./pages/public/AboutPage";
 import DemoTourPage from "./pages/DemoTourPage";
 import LoginPage from "./pages/LoginPage";
 import QueuePage from "./pages/public/QueuePage";
@@ -11,16 +10,18 @@ import SmsOutboxPage from "./pages/assistant/SmsOutboxPage";
 import DemoStudioPage from "./pages/DemoStudioPage";
 import RequireAuth from "./components/RequireAuth";
 import PageShell from "./components/ui/PageShell";
+import ScrollToTop from "./components/layout/ScrollToTop";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         {/* Doctor public page */}
         <Route path="/" element={<DoctorPage />} />
 
-        {/* About page */}
-        <Route path="/about" element={<AboutPage />} />
+        {/* /about redirects to the about section on the home page */}
+        <Route path="/about" element={<Navigate to="/#about" replace />} />
 
         {/* Judge tour / demo hub */}
         <Route path="/demo" element={<DemoTourPage />} />

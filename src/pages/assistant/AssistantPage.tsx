@@ -11,7 +11,7 @@ import { toBengaliDigits } from "../../domain/format";
 import StatusPill from "../../components/ui/StatusPill";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import BackLink from "../../components/layout/BackLink";
+import StaffHeader from "../../components/layout/StaffHeader";
 import JudgeTourButton from "../../components/layout/JudgeTourButton";
 import type { AppointmentRow } from "../../lib/db/queue";
 import type { Status } from "../../domain/queue";
@@ -293,68 +293,28 @@ export default function AssistantPage() {
 
   return (
     <div className="min-h-screen bg-surface flex flex-col">
-      {/* ── Assistant header with quick links ── */}
-      <header className="sticky top-0 z-30 bg-surface-card/90 backdrop-blur-sm border-b border-ink-100">
-        <div className="max-w-2xl mx-auto px-3 h-12 flex items-center justify-between gap-2">
-          {/* Brand */}
-          <span className="text-body font-bold text-brand-600 tracking-tight shrink-0">
-            Chamberly
-          </span>
-
-          {/* Quick links — hidden on xs, visible from sm */}
-          <nav
-            aria-label={bn ? "সহকারী নেভিগেশন" : "Assistant navigation"}
-            className="hidden sm:flex items-center gap-1 text-small overflow-x-auto"
-          >
-            {sessionId && (
-              <Link
-                to={`/q/${sessionId}`}
-                className="whitespace-nowrap px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "লাইভ কিউ" : "Public queue"}
-              </Link>
-            )}
-            {sessionId && (
-              <Link
-                to={`/demo/sms/${sessionId}`}
-                className="whitespace-nowrap px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "ডেমো ফোন" : "Demo phone"}
-              </Link>
-            )}
-            {sessionId && (
-              <Link
-                to={`/demo/studio/${sessionId}`}
-                className="whitespace-nowrap px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                {bn ? "ডেমো স্টুডিও" : "Demo studio"}
-              </Link>
-            )}
-            <Link
-              to="/demo"
-              className="whitespace-nowrap px-2 py-1 rounded text-ink-600 hover:text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-            >
-              {bn ? "বিচারক ট্যুর" : "Judge tour"}
-            </Link>
-          </nav>
-
-          {/* Sign out */}
+      {/* ── Staff header ── */}
+      <StaffHeader
+        variant="staff"
+        right={
           <button
             onClick={handleSignOut}
             className="text-small text-ink-500 hover:text-ink-700 border border-ink-200 rounded-btn px-3 h-8 min-h-[32px] transition-colors bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 shrink-0"
           >
             {t.assistantSignOut}
           </button>
-        </div>
-      </header>
+        }
+      />
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 py-4">
         {/* Back + session title */}
         <div className="mb-3 flex items-center justify-between gap-2 flex-wrap">
-          <BackLink
+          <Link
             to="/assistant"
-            label={bn ? "সেশন তালিকায় ফিরুন" : "Back to sessions"}
-          />
+            className="inline-flex items-center gap-1.5 text-small font-medium text-ink-500 hover:text-brand-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded py-0.5"
+          >
+            ← {bn ? "সেশন তালিকায় ফিরুন" : "Back to sessions"}
+          </Link>
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"

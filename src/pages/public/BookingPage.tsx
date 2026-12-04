@@ -15,8 +15,7 @@ import SiteHeader from "../../components/layout/SiteHeader";
 import SiteFooter from "../../components/layout/SiteFooter";
 import Card from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
-import BackLink from "../../components/layout/BackLink";
-import Breadcrumbs from "../../components/layout/Breadcrumbs";
+import PageHeader from "../../components/layout/PageHeader";
 import type { BookingResult } from "../../lib/db/queue";
 import type { SessionWithChamber } from "../../lib/db/sessions";
 import type { Chamber, ChamberSchedule } from "../../lib/db/doctors";
@@ -216,7 +215,7 @@ export default function BookingPage() {
 
   const navItems = [
     { label: bn ? "মূল পাতা" : "Home", to: "/" },
-    { label: bn ? "পরিচিতি" : "About", to: "/about" },
+    { label: bn ? "পরিচিতি" : "About", to: "/#about" },
     { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
   ];
 
@@ -230,8 +229,6 @@ export default function BookingPage() {
   );
 
   const siteFooter = <SiteFooter chambers={chamber ? [chamber] : []} />;
-
-  // ── Success screen ──────────────────────────────────────────────────────
 
   if (formState === "success" && result) {
     const tokenStr = bn
@@ -367,30 +364,25 @@ export default function BookingPage() {
 
   return (
     <PageShell header={siteHeader} footer={siteFooter}>
-      <div className="max-w-content mx-auto px-4 py-10 animate-fade-in">
-        {/* Breadcrumb + back */}
-        <div className="flex flex-col gap-1 mb-6">
-          <BackLink
-            to="/#chambers"
-            label={bn ? "চেম্বারে ফিরুন" : "Back to chambers"}
-          />
-          <Breadcrumbs
-            crumbs={[
-              { label: bn ? "মূল পাতা" : "Home", to: "/" },
-              { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
-              { label: bn ? "সিরিয়াল নিন" : "Book" },
-            ]}
-          />
-        </div>
+      {/* Premium page header – full width */}
+      <PageHeader
+        backTo="/#chambers"
+        backLabel={bn ? "চেম্বারে ফিরুন" : "Back to chambers"}
+        title={t.bookingTitle}
+        subtitle={session.chamber_name}
+        crumbs={[
+          { label: bn ? "মূল পাতা" : "Home", to: "/" },
+          { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
+          { label: bn ? "সিরিয়াল নিন" : "Book" },
+        ]}
+      />
 
+      <div className="max-w-content mx-auto px-4 pt-8 pb-10 animate-fade-in">
         {/* Two-column on desktop, stacked on phone */}
         <div className="grid md:grid-cols-[1fr_380px] gap-8 items-start">
 
           {/* Booking form */}
           <Card padding="lg">
-            <h1 className="text-h1 font-bold text-ink-900 mb-1">
-              {t.bookingTitle}
-            </h1>
             <p className="text-small text-ink-500 mb-6">{session.chamber_name}</p>
 
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>

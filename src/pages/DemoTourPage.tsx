@@ -16,6 +16,7 @@ import { useI18n } from "../i18n";
 import PageShell from "../components/ui/PageShell";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
+import StaffHeader from "../components/layout/StaffHeader";
 
 const DEMO_EMAIL = "demo.assistant@chamberly.example";
 const DEMO_PASSWORD = "ChamberlyDemo-7Qk4x";
@@ -122,7 +123,20 @@ export default function DemoTourPage() {
   ];
 
   return (
-    <PageShell showLangToggle>
+    <PageShell
+      bare
+      header={<StaffHeader variant="demo" />}
+      footer={
+        <footer className="border-t border-ink-100 bg-surface-card">
+          <div className="max-w-content mx-auto px-4 py-3 text-center text-small text-ink-400">
+            {bn
+              ? "কাল্পনিক তথ্য দিয়ে ডেমো। SMS বার্তা সিমুলেটেড।"
+              : "Demo with fictional data. SMS messages are simulated."}
+          </div>
+        </footer>
+      }
+      showLangToggle
+    >
       {/* Demo banner */}
       <div className="bg-warn-50 border-b border-warn-200 px-4 py-2.5 text-center text-small text-warn-700 font-medium">
         {bn

@@ -12,8 +12,7 @@ import SiteHeader from "../../components/layout/SiteHeader";
 import SiteFooter from "../../components/layout/SiteFooter";
 import LiveDot from "../../components/ui/LiveDot";
 import Badge from "../../components/ui/Badge";
-import BackLink from "../../components/layout/BackLink";
-import Breadcrumbs from "../../components/layout/Breadcrumbs";
+import PageHeader from "../../components/layout/PageHeader";
 import Button from "../../components/ui/Button";
 import type { PublicQueueEntry } from "../../lib/db/queue";
 import type { Chamber } from "../../lib/db/doctors";
@@ -337,7 +336,7 @@ export default function QueuePage() {
 
   const navItems = [
     { label: bn ? "মূল পাতা" : "Home", to: "/" },
-    { label: bn ? "পরিচিতি" : "About", to: "/about" },
+    { label: bn ? "পরিচিতি" : "About", to: "/#about" },
     { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
   ];
 
@@ -354,26 +353,26 @@ export default function QueuePage() {
 
   return (
     <PageShell header={siteHeader} footer={siteFooter}>
-      <div className="max-w-md mx-auto px-4 py-8 animate-fade-in">
-        {/* Breadcrumb + back */}
-        <div className="flex flex-col gap-1 mb-5">
-          <BackLink to="/" label={bn ? "মূল পাতায় ফিরুন" : "Back to home"} />
-          <Breadcrumbs
-            crumbs={[
-              { label: bn ? "মূল পাতা" : "Home", to: "/" },
-              { label: bn ? "লাইভ কিউ" : "Live Queue" },
-            ]}
-          />
-        </div>
+      {/* Premium page header – full width */}
+      <PageHeader
+        backTo="/"
+        backLabel={bn ? "মূল পাতায় ফিরুন" : "Back to home"}
+        title={session?.chamber_name ?? t.liveQueueTitle}
+        subtitle={
+          session?.session_date
+            ? new Date(session.session_date).toLocaleDateString(
+                bn ? "bn-BD" : "en-GB",
+                { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Dhaka" }
+              )
+            : undefined
+        }
+        crumbs={[
+          { label: bn ? "মূল পাতা" : "Home", to: "/" },
+          { label: bn ? "লাইভ কিউ" : "Live Queue" },
+        ]}
+      />
 
-        {/* Chamber header */}
-        {session ? (
-          <ChamberHeader session={session} chamber={chamber} lang={lang} />
-        ) : (
-          <div className="flex items-center justify-between mb-5 gap-3">
-            <h1 className="text-h1 font-bold text-ink-900">{t.liveQueueTitle}</h1>
-          </div>
-        )}
+      <div className="max-w-md mx-auto px-4 py-8 animate-fade-in">
 
         {/* Live dot */}
         {!loading && (

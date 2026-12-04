@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { MonitorPlay } from "lucide-react";
 import { listOpenSessions } from "../lib/db/sessions";
 import { useI18n } from "../i18n";
-import BackLink from "../components/layout/BackLink";
+import ChamberlyMark from "../components/brand/ChamberlyMark";
 import JudgeTourButton from "../components/layout/JudgeTourButton";
 import type { SessionWithChamber } from "../lib/db/sessions";
 
@@ -57,7 +57,7 @@ function IframePane({
 
 export default function DemoStudioPage() {
   const { sessionId: paramSessionId } = useParams<{ sessionId?: string }>();
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
   const bn = lang === "bn";
 
   // If no sessionId in URL, resolve the first open session
@@ -113,25 +113,36 @@ export default function DemoStudioPage() {
 
   return (
     <div className="min-h-screen bg-ink-900 flex flex-col">
-      {/* Studio header */}
+      {/* Studio header – stays dark to match the studio chrome */}
       <header className="shrink-0 bg-ink-900 border-b border-ink-700 px-4 h-12 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <MonitorPlay
-            size={20}
-            strokeWidth={1.75}
-            className="text-brand-400"
-            aria-hidden="true"
-          />
-          <span className="text-body font-bold text-white tracking-tight">
+        {/* Left: Chamberly mark + "Demo studio" + "Demo" pill */}
+        <Link
+          to="/"
+          className="flex items-center gap-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded"
+          aria-label={bn ? "মূল পাতায় যান" : "Go to doctor website"}
+        >
+          <ChamberlyMark size={20} />
+          <span className="text-body font-bold text-white group-hover:text-brand-200 transition-colors tracking-tight">
+            Chamberly
+          </span>
+          <span className="ml-1 text-small font-semibold rounded-full px-2.5 py-0.5 leading-none bg-warn-900/60 text-warn-300 border border-warn-700">
+            {bn ? "ডেমো" : "Demo"}
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-4">
+          <span className="hidden sm:flex items-center gap-1.5 text-small font-semibold text-ink-400">
+            <MonitorPlay size={15} strokeWidth={1.75} className="text-brand-400" aria-hidden="true" />
             {bn ? "ডেমো স্টুডিও" : "Demo studio"}
           </span>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <BackLink
-            to="/demo"
-            label={bn ? "ট্যুরে ফিরুন" : "Back to judge tour"}
-          />
+          {/* Doctor's website link */}
+          <Link
+            to="/"
+            className="text-small font-medium text-ink-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded"
+          >
+            {t.staffDoctorWebsite}
+          </Link>
         </div>
       </header>
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { useI18n } from "../../i18n";
-import BackLink from "../../components/layout/BackLink";
+import StaffHeader from "../../components/layout/StaffHeader";
 import JudgeTourButton from "../../components/layout/JudgeTourButton";
 import type { SmsKind } from "../../lib/sms/index";
 
@@ -108,10 +108,12 @@ export default function SmsOutboxPage() {
 
   return (
     <div className="min-h-screen bg-ink-900 flex flex-col items-center justify-center px-4 py-8">
-      {/* Back link */}
-      <div className="w-full max-w-[360px] mb-3">
-        <BackLink to="/demo" label="Back to demo" />
+      {/* Staff header at top */}
+      <div className="fixed top-0 left-0 right-0 z-30">
+        <StaffHeader variant="demo" />
       </div>
+
+      <div className="pt-14 w-full flex flex-col items-center">
 
       {/* Phone chrome */}
       <div className="w-full max-w-[360px] bg-ink-800 rounded-[2.5rem] shadow-[0_0_80px_-10px_rgba(0,0,0,0.6)] overflow-hidden border border-ink-700 flex flex-col">
@@ -216,6 +218,7 @@ export default function SmsOutboxPage() {
         </div>
       </div>
       <JudgeTourButton />
+      </div>
     </div>
   );
 }
