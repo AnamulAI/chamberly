@@ -10,6 +10,8 @@ import { toBengaliDigits } from "../../domain/format";
 import StatusPill from "../../components/ui/StatusPill";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import BackLink from "../../components/layout/BackLink";
+import JudgeTourButton from "../../components/layout/JudgeTourButton";
 import type { AppointmentRow } from "../../lib/db/queue";
 import type { Status } from "../../domain/queue";
 
@@ -236,11 +238,15 @@ export default function AssistantPage() {
             >
               {t.assistantSignOut}
             </button>
-          </div>
-        </div>
+          </div>        </div>
       </header>
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-3 py-4">
+        {/* Back link */}
+        <div className="mb-3">
+          <BackLink to="/assistant" label={bn ? "সেশন তালিকায় ফিরুন" : "Back to sessions"} />
+        </div>
+
         {/* Notify delay */}
         <div className="bg-surface-card rounded-card border border-ink-100 shadow-card px-4 py-4 mb-3">
           <h2 className="text-small font-semibold text-ink-700 mb-3">
@@ -387,6 +393,7 @@ export default function AssistantPage() {
           Demo with fictional data. SMS messages are simulated.
         </div>
       </footer>
+      <JudgeTourButton />
 
       {/* Move-with-reason dialog */}
       {moveDialogOpen && (

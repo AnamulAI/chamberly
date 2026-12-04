@@ -7,6 +7,8 @@ import { toBengaliDigits } from "../../domain/format";
 import PageShell from "../../components/ui/PageShell";
 import Card from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
+import BackLink from "../../components/layout/BackLink";
+import Breadcrumbs from "../../components/layout/Breadcrumbs";
 import type { BookingResult } from "../../lib/db/queue";
 import type { SessionWithChamber } from "../../lib/db/sessions";
 
@@ -185,6 +187,21 @@ export default function BookingPage() {
   return (
     <PageShell showLangToggle>
       <div className="max-w-sm mx-auto px-4 py-10 animate-fade-in">
+        {/* Breadcrumb + back */}
+        <div className="flex flex-col gap-1 mb-5">
+          <BackLink
+            to={`/#chambers`}
+            label={bn ? "চেম্বারে ফিরুন" : "Back to chambers"}
+          />
+          <Breadcrumbs
+            crumbs={[
+              { label: bn ? "মূল পাতা" : "Home", to: "/" },
+              { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
+              { label: bn ? "সিরিয়াল নিন" : "Book" },
+            ]}
+          />
+        </div>
+
         <Card padding="lg">
           <h1 className="text-h1 font-bold text-ink-900 mb-1">
             {t.bookingTitle}

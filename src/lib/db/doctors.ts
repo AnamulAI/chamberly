@@ -6,6 +6,78 @@
 import { supabase } from '../supabase';
 
 // ---------------------------------------------------------------------------
+// DoctorProfile – typed shape for the `profile` JSONB column on `doctors`.
+// All fields use safe defaults when missing.
+// ---------------------------------------------------------------------------
+
+export interface ServiceItem {
+  /** lucide-react icon name, e.g. "ear", "wind", "mic", "file-text", "stethoscope" */
+  icon: string;
+  bn: string;
+  en: string;
+}
+
+export interface FaqItem {
+  q: { bn: string; en: string };
+  a: { bn: string; en: string };
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  year?: number | string;
+}
+
+export interface DoctorProfile {
+  brand: {
+    monogram: string;
+    tagline: { bn: string; en: string };
+  };
+  title: { bn: string; en: string };
+  about: { bn: string; en: string };
+  education: EducationItem[];
+  services: ServiceItem[];
+  languages: string[];
+  faq: FaqItem[];
+}
+
+/** Returns a DoctorProfile with safe defaults for every field. */
+export function parseDoctorProfile(raw: unknown): DoctorProfile {
+  const p = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
+  const brand = (typeof p.brand === "object" && p.brand !== null
+    ? p.brand
+    : {}) as Record<string, unknown>;
+  const tagline =
+    typeof brand.tagline === "object" && brand.tagline !== null
+      ? (brand.tagline as Record<string, string>)
+      : {};
+
+  const titleRaw = (typeof p.title === "object" && p.title !== null
+    ? p.title
+    : {}) as Record<string, string>;
+
+  const aboutRaw = (typeof p.about === "object" && p.about !== null
+    ? p.about
+    : {}) as Record<string, string>;
+
+  return {
+    brand: {
+      monogram: typeof brand.monogram === "string" ? brand.monogram : "DR",
+      tagline: {
+        bn: tagline.bn ?? "",
+        en: tagline.en ?? "",
+      },
+    },
+    title: { bn: titleRaw.bn ?? "", en: titleRaw.en ?? "" },
+    about: { bn: aboutRaw.bn ?? "", en: aboutRaw.en ?? "" },
+    education: Array.isArray(p.education) ? (p.education as EducationItem[]) : [],
+    services: Array.isArray(p.services) ? (p.services as ServiceItem[]) : [],
+    languages: Array.isArray(p.languages) ? (p.languages as string[]) : [],
+    faq: Array.isArray(p.faq) ? (p.faq as FaqItem[]) : [],
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Row shapes
 // ---------------------------------------------------------------------------
 
@@ -22,6 +94,8 @@ export interface Doctor {
   experience_years: number | null;
   photo_url: string | null;
   assistant_phone: string | null;
+  /** Parsed profile jsonb – always present, fields fall back to safe defaults */
+  profile: DoctorProfile;
 }
 
 export interface Chamber {
@@ -55,7 +129,7 @@ export async function getDoctorBySlug(slug: string): Promise<Doctor | null> {
   const { data, error } = await supabase
     .from('doctors')
     .select(
-      'id, slug, name_bn, name_en, title, bmdc_no, bio, degrees, expertise, experience_years, photo_url, assistant_phone',
+      'id, slug, name_bn, name_en, title, bmdc_no, bio, degrees, expertise, experience_years, photo_url, assistant_phone, profile',
     )
     .eq('slug', slug)
     .maybeSingle();
@@ -76,6 +150,7 @@ export async function getDoctorBySlug(slug: string): Promise<Doctor | null> {
     experience_years: (data.experience_years as number | null) ?? null,
     photo_url: (data.photo_url as string | null) ?? null,
     assistant_phone: (data.assistant_phone as string | null) ?? null,
+    profile: parseDoctorProfile(data.profile),
   };
 }
 

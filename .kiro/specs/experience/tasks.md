@@ -1,13 +1,13 @@
 # Tasks: Experience
 
 - [ ] 1. Foundations
-  - [ ] 1.1 Add `lucide-react`; build `DoctorMark`, `ChamberlyMark`, `DoctorAvatar` SVG components; `useReveal` and `useFlip` hooks with reduced-motion support
+  - [x] 1.1 Add `lucide-react`; build `DoctorMark`, `ChamberlyMark`, `DoctorAvatar` SVG components; `useReveal` and `useFlip` hooks with reduced-motion support
     - _Requirements: R1.1, R2.1, R7.1_
-  - [ ] 1.2 Typed `DoctorProfile` in `src/lib/db/doctors.ts` reading `doctors.profile` with safe defaults; `src/lib/db/demo.ts` with `resetDemoQueue()`
+  - [x] 1.2 Typed `DoctorProfile` in `src/lib/db/doctors.ts` reading `doctors.profile` with safe defaults; `src/lib/db/demo.ts` with `resetDemoQueue()`
     - _Requirements: R2, R3, R5.4_
-  - [ ] 1.3 `SiteHeader` (sticky, brand mark, links, Book button, language toggle), `MobileMenu`, `SiteFooter`, `Breadcrumbs`, `BackLink`, `JudgeTourButton`; use them on every page through `PageShell`
+  - [x] 1.3 `SiteHeader` (sticky, brand mark, links, Book button, language toggle), `MobileMenu`, `SiteFooter`, `Breadcrumbs`, `BackLink`, `JudgeTourButton`; use them on every page through `PageShell`
     - _Requirements: R1, R6.3_
-  - [ ] 1.4 `scripts/check-i18n.mjs`, `check:i18n` script and the `check-i18n` Kiro hook; fix any missing keys it finds
+  - [x] 1.4 `scripts/check-i18n.mjs`, `check:i18n` script and the `check-i18n` Kiro hook; fix any missing keys it finds
     - _Requirements: R7.3_
 
 - [ ] 2. Doctor website

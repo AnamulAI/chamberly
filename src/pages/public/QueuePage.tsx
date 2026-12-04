@@ -6,6 +6,8 @@ import { toBengaliDigits } from "../../domain/format";
 import PageShell from "../../components/ui/PageShell";
 import LiveDot from "../../components/ui/LiveDot";
 import Badge from "../../components/ui/Badge";
+import BackLink from "../../components/layout/BackLink";
+import Breadcrumbs from "../../components/layout/Breadcrumbs";
 import type { PublicQueueEntry } from "../../lib/db/queue";
 
 const POLL_INTERVAL_MS = 5_000;
@@ -230,6 +232,17 @@ export default function QueuePage() {
   return (
     <PageShell showLangToggle>
       <div className="max-w-md mx-auto px-4 py-8 animate-fade-in">
+        {/* Breadcrumb + back */}
+        <div className="flex flex-col gap-1 mb-5">
+          <BackLink to="/" label={bn ? "মূল পাতায় ফিরুন" : "Back to home"} />
+          <Breadcrumbs
+            crumbs={[
+              { label: bn ? "মূল পাতা" : "Home", to: "/" },
+              { label: bn ? "লাইভ কিউ" : "Live Queue" },
+            ]}
+          />
+        </div>
+
         {/* Title row */}
         <div className="flex items-center justify-between mb-5 gap-3">
           <h1 className="text-h1 font-bold text-ink-900">

@@ -5,6 +5,8 @@ import PageShell from '../../components/ui/PageShell';
 import DoctorHero from '../../components/DoctorHero';
 import ChamberCard from '../../components/ChamberCard';
 import DocumentHead from '../../components/DocumentHead';
+import SiteHeader from '../../components/layout/SiteHeader';
+import SiteFooter from '../../components/layout/SiteFooter';
 import {
   getDoctorBySlug,
   getChambersByDoctor,
@@ -93,8 +95,31 @@ export default function DoctorPage() {
     ? expertise ? `${doctorName} | ${expertise}` : doctorName
     : 'Chamberly';
 
+  const navItems = [
+    { label: lang === 'bn' ? 'মূল পাতা' : 'Home', to: '/' },
+    { label: lang === 'bn' ? 'পরিচিতি' : 'About', to: '/about' },
+    { label: lang === 'bn' ? 'চেম্বার' : 'Chambers', to: '/#chambers' },
+    { label: lang === 'bn' ? 'লাইভ কিউ' : 'Live Queue', to: '/demo' },
+  ];
+
+  const firstChamberId = chambers[0]?.chamber.id;
+  const monogram = doctor?.profile?.brand?.monogram ?? 'DR';
+
+  const siteHeader = doctor ? (
+    <SiteHeader
+      doctorName={doctorName}
+      monogram={monogram}
+      navItems={navItems}
+      firstChamberId={firstChamberId}
+    />
+  ) : undefined;
+
+  const siteFooter = (
+    <SiteFooter chambers={chambers.map(({ chamber }) => chamber)} />
+  );
+
   return (
-    <PageShell showLangToggle>
+    <PageShell bare header={siteHeader} footer={siteFooter}>
       <DocumentHead title={pageTitle} description={pageDescription} />
 
       <div className="max-w-2xl mx-auto px-4 py-8">
@@ -111,7 +136,7 @@ export default function DoctorPage() {
           <div>
             <DoctorHero doctor={doctor} isDemo={doctor.slug === DEMO_SLUG} />
 
-            <h2 className="text-h2 font-bold text-ink-800 mb-4 mt-2">
+            <h2 id="chambers" className="text-h2 font-bold text-ink-800 mb-4 mt-2">
               {t.chamberSectionTitle}
             </h2>
 
