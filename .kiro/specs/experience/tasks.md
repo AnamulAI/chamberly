@@ -23,13 +23,13 @@
     - _Requirements: R4.3_
 
 - [ ] 4. Staff and judge journeys
-  - [ ] 4.1 `/assistant` sessions list and post-login redirect; assistant header quick links; compact rows on phones
+  - [x] 4.1 `/assistant` sessions list and post-login redirect; assistant header quick links; compact rows on phones
     - _Requirements: R5.1, R5.3_
-  - [ ] 4.2 "Add patient" form (Phone booking / Walk-in) and "Reset demo queue" button with confirm
+  - [x] 4.2 "Add patient" form (Phone booking / Walk-in) and "Reset demo queue" button with confirm
     - _Requirements: R5.2, R5.4_
-  - [ ] 4.3 Judge tour `/demo` with steps, deep links, credentials with copy buttons and "Sign in as demo assistant"
+  - [x] 4.3 Judge tour `/demo` with steps, deep links, credentials with copy buttons and "Sign in as demo assistant"
     - _Requirements: R6.1_
-  - [ ] 4.4 Demo studio `/demo/studio/:sessionId` with three panes (iframes), stacked on phones; link it from the tour and the assistant header
+  - [x] 4.4 Demo studio `/demo/studio/:sessionId` with three panes (iframes), stacked on phones; link it from the tour and the assistant header
     - _Requirements: R6.2_
 
 - [ ] 5. Quality pass

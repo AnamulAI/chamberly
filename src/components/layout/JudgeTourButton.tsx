@@ -5,9 +5,6 @@ import { Map, X, ArrowRight } from "lucide-react";
 /**
  * JudgeTourButton – a floating button that opens a small panel with judge-tour
  * step links. Appears on every page via PageShell.
- *
- * On phones (< 640 px) it renders as a 48 px round icon button to avoid
- * covering content. On larger screens it shows the full "Judge tour" label.
  */
 export default function JudgeTourButton() {
   const [open, setOpen] = useState(false);
@@ -16,13 +13,15 @@ export default function JudgeTourButton() {
     { label: "Doctor website", to: "/" },
     { label: "Book a serial", to: "/demo" },
     { label: "Live queue", to: "/demo" },
-    { label: "Staff login", to: "/login" },
-    { label: "Demo hub", to: "/demo" },
+    { label: "Staff login", to: "/login?next=/assistant" },
+    { label: "Move with reason", to: "/assistant" },
+    { label: "Demo phone", to: "/demo/studio" },
+    { label: "Demo studio", to: "/demo/studio" },
   ];
 
   return (
     <>
-      {/* Floating trigger — icon-only on phones, labelled on desktop */}
+      {/* Floating trigger */}
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Judge tour"

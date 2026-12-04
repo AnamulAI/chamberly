@@ -13,10 +13,11 @@ export default function LoginPage() {
   const { lang, t } = useI18n();
   const bn = lang === "bn";
   const nextPath =
-    new URLSearchParams(window.location.search).get("next") ?? "/";
+    new URLSearchParams(window.location.search).get("next") ?? "/assistant";
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const searchParams = new URLSearchParams(window.location.search);
+  const [email, setEmail] = useState(searchParams.get("email") ?? "");
+  const [password, setPassword] = useState(searchParams.get("password") ?? "");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

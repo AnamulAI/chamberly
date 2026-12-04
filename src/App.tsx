@@ -1,12 +1,14 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import DoctorPage from "./pages/public/DoctorPage";
 import AboutPage from "./pages/public/AboutPage";
-import HomePage from "./pages/HomePage";
+import DemoTourPage from "./pages/DemoTourPage";
 import LoginPage from "./pages/LoginPage";
 import QueuePage from "./pages/public/QueuePage";
 import BookingPage from "./pages/public/BookingPage";
+import AssistantSessionsPage from "./pages/assistant/AssistantSessionsPage";
 import AssistantPage from "./pages/assistant/AssistantPage";
 import SmsOutboxPage from "./pages/assistant/SmsOutboxPage";
+import DemoStudioPage from "./pages/DemoStudioPage";
 import RequireAuth from "./components/RequireAuth";
 import PageShell from "./components/ui/PageShell";
 
@@ -20,8 +22,18 @@ export default function App() {
         {/* About page */}
         <Route path="/about" element={<AboutPage />} />
 
-        {/* Demo hub */}
-        <Route path="/demo" element={<HomePage />} />
+        {/* Judge tour / demo hub */}
+        <Route path="/demo" element={<DemoTourPage />} />
+
+        {/* Demo studio (optional sessionId) */}
+        <Route
+          path="/demo/studio/:sessionId"
+          element={<DemoStudioPage />}
+        />
+        <Route
+          path="/demo/studio"
+          element={<DemoStudioPage />}
+        />
 
         {/* Staff sign-in */}
         <Route path="/login" element={<LoginPage />} />
@@ -32,7 +44,17 @@ export default function App() {
         {/* Booking */}
         <Route path="/book/:chamberId" element={<BookingPage />} />
 
-        {/* Assistant: queue management (requires auth) */}
+        {/* Assistant: sessions list (requires auth) */}
+        <Route
+          path="/assistant"
+          element={
+            <RequireAuth>
+              <AssistantSessionsPage />
+            </RequireAuth>
+          }
+        />
+
+        {/* Assistant: queue management for a session (requires auth) */}
         <Route
           path="/assistant/:sessionId"
           element={
@@ -48,6 +70,16 @@ export default function App() {
           element={
             <RequireAuth>
               <SmsOutboxPage />
+            </RequireAuth>
+          }
+        />
+
+        {/* Demo SMS outbox without sessionId — redirect to sessions */}
+        <Route
+          path="/demo/sms"
+          element={
+            <RequireAuth>
+              <AssistantSessionsPage />
             </RequireAuth>
           }
         />

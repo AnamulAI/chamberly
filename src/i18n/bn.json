@@ -158,5 +158,51 @@
   "educationTitle": "শিক্ষাগত যোগ্যতা",
   "languagesLabel": "ভাষা",
   "aboutBookCta": "সিরিয়াল নিন",
-  "aboutBackLink": "মূল পাতায় ফিরুন"
+  "aboutBackLink": "মূল পাতায় ফিরুন",
+
+  "assistantAddPatient": "+ রোগী যোগ করুন",
+  "assistantAddPatientTitle": "রোগী যোগ করুন",
+  "assistantAddPatientBtn": "যোগ করুন",
+  "assistantAddingPatient": "যোগ করা হচ্ছে…",
+  "assistantBookingSource": "বুকিংয়ের ধরন",
+  "assistantSourcePhone": "ফোন বুকিং",
+  "assistantSourceWalkIn": "ওয়াক-ইন",
+  "assistantResetDemo": "ডেমো রিসেট",
+  "assistantResetConfirmTitle": "ডেমো কিউ রিসেট করবেন?",
+  "assistantResetConfirmBody": "সব অ্যাপয়েন্টমেন্ট মুছে নতুন ডেমো ডেটা তৈরি হবে।",
+  "assistantResetConfirmBtn": "রিসেট করুন",
+  "assistantResetting": "রিসেট হচ্ছে…",
+
+  "tourTitle": "Chamberly ডেমো",
+  "tourSubtitle": "নিচের ধাপগুলো ধরে সম্পূর্ণ প্রোডাক্ট দেখুন।",
+  "tourCredentialsTitle": "ডেমো লগইন তথ্য",
+  "tourSignInBtn": "ডেমো সহকারী হিসেবে লগইন করুন",
+
+  "tourStep1Title": "ডাক্তারের ওয়েবসাইট",
+  "tourStep1Desc": "ডাক্তারের পাবলিক পেজে প্রোফাইল, চেম্বার, সময়সূচি ও ফি আছে।",
+  "tourStep1Link": "ডাক্তারের পাতা দেখুন",
+
+  "tourStep2Title": "সিরিয়াল নিন",
+  "tourStep2Desc": "রোগী অনলাইনে সিরিয়াল নেয় এবং টোকেন নম্বর ও আনুমানিক সময় পায়।",
+  "tourStep2Link": "বুকিং করে দেখুন",
+
+  "tourStep3Title": "লাইভ কিউ",
+  "tourStep3Desc": "পাবলিক কিউ পেজে টোকেন নম্বর ও মাস্ক করা নাম প্রতি ৫ সেকেন্ডে আপডেট হয়।",
+  "tourStep3Link": "লাইভ কিউ দেখুন",
+
+  "tourStep4Title": "স্টাফ লগইন",
+  "tourStep4Desc": "নিচের ডেমো তথ্য দিয়ে লগইন করে সহকারী ভিউতে যান।",
+  "tourStep4Link": "লগইনে যান",
+
+  "tourStep5Title": "কারণ সহ রোগী সরানো",
+  "tourStep5Desc": "সহকারী কারণ লিখে রোগীকে কিউতে এগিয়ে দিতে পারেন — কারণ সবাই দেখতে পায়।",
+  "tourStep5Link": "সহকারী ভিউ খুলুন",
+
+  "tourStep6Title": "ডেমো ফোন",
+  "tourStep6Desc": "রোগীদের পাঠানো সিমুলেটেড SMS এখানে ফোন স্ক্রিনে দেখা যায়।",
+  "tourStep6Link": "ডেমো ফোন খুলুন",
+
+  "tourStep7Title": "ডেমো স্টুডিও",
+  "tourStep7Desc": "পাশাপাশি তিনটি লাইভ পেনেল: সহকারী ভিউ, লাইভ কিউ ও ডেমো ফোন।",
+  "tourStep7Link": "ডেমো স্টুডিও খুলুন"
 }
