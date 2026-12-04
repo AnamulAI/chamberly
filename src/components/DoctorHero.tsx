@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n';
+import { toBengaliDigits } from '../domain/format';
 import type { Doctor } from '../lib/db/doctors';
 
 interface Props {
@@ -6,66 +7,88 @@ interface Props {
   isDemo: boolean;
 }
 
+function InitialsAvatar({ name }: { name: string }) {
+  const initials = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => [...w][0] ?? '')
+    .join('');
+
+  return (
+    <div
+      className="w-24 h-24 rounded-full bg-brand-600 text-white flex items-center justify-center text-2xl font-bold flex-shrink-0 select-none"
+      aria-hidden="true"
+    >
+      {initials}
+    </div>
+  );
+}
+
 export default function DoctorHero({ doctor, isDemo }: Props) {
   const { lang, t } = useI18n();
 
   const name = lang === 'bn' ? doctor.name_bn : doctor.name_en;
+  const experienceDisplay =
+    doctor.experience_years !== null
+      ? lang === 'bn'
+        ? `${toBengaliDigits(String(doctor.experience_years))} ${t.experienceYears}`
+        : `${doctor.experience_years} ${t.experienceYears}`
+      : null;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-8 mb-6">
+    <div className="bg-surface-card rounded-card border border-ink-100 shadow-card px-6 py-8 mb-6 animate-fade-in">
       {isDemo && (
-        <div className="mb-4 inline-block bg-amber-100 text-amber-800 text-xs font-semibold rounded-full px-3 py-1">
-          {t.sampleBanner}
+        <div className="mb-5">
+          <span className="inline-flex items-center gap-1.5 bg-warn-50 text-warn-700 border border-warn-200 text-small font-semibold rounded-full px-3 py-1">
+            {t.sampleBanner}
+          </span>
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row gap-5 items-start">
-        {doctor.photo_url && (
-          <img
-            src={doctor.photo_url}
-            alt={name}
-            className="w-24 h-24 rounded-full object-cover border-2 border-green-100 flex-shrink-0"
-          />
-        )}
+      <div className="flex flex-col sm:flex-row gap-6 items-start">
+        <InitialsAvatar name={name} />
+
         <div className="flex-1 min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
-            {name}
-          </h1>
+          <h1 className="text-h1 font-bold text-ink-900 leading-tight">{name}</h1>
+
           {doctor.title && (
-            <p className="text-green-700 font-medium mt-1">{doctor.title}</p>
-          )}
-          {doctor.bmdc_no && (
-            <p className="text-gray-500 text-sm mt-1">
-              {t.bmdcLabel}: {doctor.bmdc_no}
-            </p>
-          )}
-          {doctor.experience_years !== null && (
-            <p className="text-gray-500 text-sm mt-1">
-              {doctor.experience_years} {t.experienceYears}
-            </p>
+            <p className="text-brand-600 font-semibold mt-1 text-body">{doctor.title}</p>
           )}
 
+          <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
+            {doctor.bmdc_no && (
+              <p className="text-small text-ink-500">
+                {t.bmdcLabel}: <span className="text-ink-700 font-medium">{doctor.bmdc_no}</span>
+              </p>
+            )}
+            {experienceDisplay && (
+              <p className="text-small text-ink-500">
+                <span className="text-ink-700 font-medium">{experienceDisplay}</span>
+              </p>
+            )}
+          </div>
+
           {doctor.degrees.length > 0 && (
-            <div className="mt-3">
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+            <div className="mt-4">
+              <p className="text-small font-semibold text-ink-400 uppercase tracking-wide mb-1">
                 {t.degreesLabel}
-              </span>
-              <p className="text-gray-700 text-sm mt-0.5">
+              </p>
+              <p className="text-small text-ink-700 leading-relaxed">
                 {doctor.degrees.join(', ')}
               </p>
             </div>
           )}
 
           {doctor.expertise.length > 0 && (
-            <div className="mt-3">
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+            <div className="mt-4">
+              <p className="text-small font-semibold text-ink-400 uppercase tracking-wide mb-2">
                 {t.expertiseLabel}
-              </span>
-              <div className="flex flex-wrap gap-1.5 mt-1">
+              </p>
+              <div className="flex flex-wrap gap-2">
                 {doctor.expertise.map((item) => (
                   <span
                     key={item}
-                    className="bg-green-50 text-green-800 text-xs font-medium rounded-full px-2.5 py-0.5"
+                    className="bg-brand-50 text-brand-700 border border-brand-200 text-small font-medium rounded-full px-3 py-1"
                   >
                     {item}
                   </span>

@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { bookAppointment } from "../../lib/db/queue";
 import { getOpenSessionForChamber } from "../../lib/db/sessions";
+import { useI18n } from "../../i18n";
+import { toBengaliDigits } from "../../domain/format";
+import PageShell from "../../components/ui/PageShell";
+import Card from "../../components/ui/Card";
+import Button from "../../components/ui/Button";
 import type { BookingResult } from "../../lib/db/queue";
 import type { SessionWithChamber } from "../../lib/db/sessions";
 
@@ -9,8 +14,9 @@ type FormState = "idle" | "submitting" | "success" | "error";
 
 export default function BookingPage() {
   const { chamberId } = useParams<{ chamberId: string }>();
+  const { lang, t } = useI18n();
+  const bn = lang === "bn";
 
-  // ?session= is an optional override for demos / deep links
   const sessionOverride =
     new URLSearchParams(window.location.search).get("session") ?? null;
 
@@ -25,15 +31,11 @@ export default function BookingPage() {
     }
 
     if (sessionOverride) {
-      // When a ?session= override is provided we still want the chamber name,
-      // so we fetch the open session and then replace its id with the override.
       getOpenSessionForChamber(chamberId)
         .then((s) => {
           if (s) {
             setSession({ ...s, id: sessionOverride });
           } else {
-            // No real open session — create a minimal placeholder so the form
-            // can still be used with the override id.
             setSession({
               id: sessionOverride,
               chamber_id: chamberId,
@@ -46,8 +48,8 @@ export default function BookingPage() {
         })
         .catch((err) =>
           setSessionError(
-            err instanceof Error ? err.message : "Failed to load session."
-          )
+            err instanceof Error ? err.message : "Failed to load session.",
+          ),
         )
         .finally(() => setSessionLoading(false));
     } else {
@@ -55,8 +57,8 @@ export default function BookingPage() {
         .then(setSession)
         .catch((err) =>
           setSessionError(
-            err instanceof Error ? err.message : "Failed to load session."
-          )
+            err instanceof Error ? err.message : "Failed to load session.",
+          ),
         )
         .finally(() => setSessionLoading(false));
     }
@@ -80,134 +82,173 @@ export default function BookingPage() {
         session.id,
         name.trim(),
         phone.trim(),
-        "online"
+        "online",
       );
       setResult(booking);
       setFormState("success");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Booking failed. Please try again."
+        err instanceof Error ? err.message : "Booking failed. Please try again.",
       );
       setFormState("error");
     }
   }
 
+  // ── Success screen ────────────────────────────────────────────────────────
   if (formState === "success" && result) {
+    const tokenStr = bn
+      ? `#${toBengaliDigits(String(result.token))}`
+      : `#${result.token}`;
+
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
-        <div className="bg-white rounded-2xl shadow p-8 w-full max-w-sm text-center">
-          <div className="text-green-500 text-5xl mb-4">✓</div>
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">
-            Booking confirmed
-          </h1>
-          <p className="text-gray-500 mb-6">Your token number is</p>
-          <p className="text-6xl font-extrabold text-green-600 mb-6">
-            #{result.token}
-          </p>
-          <p className="text-sm text-gray-400">
-            You'll receive an SMS when your turn is near.
-          </p>
+      <PageShell showLangToggle>
+        <div className="max-w-sm mx-auto px-4 py-16 flex flex-col items-center animate-fade-in">
+          <Card padding="lg" className="w-full text-center">
+            {/* Checkmark */}
+            <div className="w-16 h-16 rounded-full bg-brand-50 border border-brand-200 flex items-center justify-center mx-auto mb-5">
+              <svg
+                className="w-8 h-8 text-brand-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h1 className="text-h1 font-bold text-ink-900 mb-1">
+              {t.bookingConfirmedTitle}
+            </h1>
+            <p className="text-small text-ink-500 mb-5">{t.bookingConfirmedToken}</p>
+            <p className="text-[64px] leading-none font-extrabold text-brand-600 tabular mb-5">
+              {tokenStr}
+            </p>
+            <p className="text-small text-ink-500">{t.bookingConfirmedSms}</p>
+          </Card>
         </div>
-      </div>
+      </PageShell>
     );
   }
 
+  // ── Loading ───────────────────────────────────────────────────────────────
   if (sessionLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-400">Loading…</p>
-      </div>
+      <PageShell showLangToggle>
+        <div className="max-w-sm mx-auto px-4 py-16 flex items-center justify-center">
+          <span className="inline-block w-6 h-6 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
+        </div>
+      </PageShell>
     );
   }
 
+  // ── Session error ─────────────────────────────────────────────────────────
   if (sessionError) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm text-center max-w-sm">
-          {sessionError}
+      <PageShell showLangToggle>
+        <div className="max-w-sm mx-auto px-4 py-16">
+          <div
+            role="alert"
+            className="bg-red-50 border border-red-200 text-red-700 rounded-card px-5 py-4 text-small text-center"
+          >
+            {sessionError}
+          </div>
         </div>
-      </div>
+      </PageShell>
     );
   }
 
+  // ── No session ────────────────────────────────────────────────────────────
   if (!session) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
-        <div className="bg-white rounded-2xl shadow p-8 w-full max-w-sm text-center">
-          <p className="text-gray-500 text-lg font-medium">
-            No open session today
-          </p>
-          <p className="text-gray-400 text-sm mt-2">
-            There is no active session for this chamber right now. Please check
-            back later or visit{" "}
-            <a href="/" className="text-green-600 underline">
-              the home page
-            </a>
-            .
-          </p>
+      <PageShell showLangToggle>
+        <div className="max-w-sm mx-auto px-4 py-16">
+          <Card padding="lg" className="text-center">
+            <p className="text-body font-semibold text-ink-700 mb-2">
+              {t.noSessionTitle}
+            </p>
+            <p className="text-small text-ink-500 mb-5">{t.noSessionBody}</p>
+            <Link to="/" className="text-brand-600 hover:underline text-small font-medium">
+              {t.homePageLink}
+            </Link>
+          </Card>
         </div>
-      </div>
+      </PageShell>
     );
   }
 
+  // ── Booking form ──────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow p-8 w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-gray-800 mb-1">Book your slot</h1>
-        <p className="text-sm text-gray-400 mb-6">{session.chamber_name}</p>
+    <PageShell showLangToggle>
+      <div className="max-w-sm mx-auto px-4 py-10 animate-fade-in">
+        <Card padding="lg">
+          <h1 className="text-h1 font-bold text-ink-900 mb-1">
+            {t.bookingTitle}
+          </h1>
+          <p className="text-small text-ink-500 mb-6">{session.chamber_name}</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Full name
-            </label>
-            <input
-              id="name"
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Rahim Khan"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="phone"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Phone number
-            </label>
-            <input
-              id="phone"
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="e.g. 01712345678"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
-            />
-          </div>
-
-          {formState === "error" && error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
-              {error}
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+            <div>
+              <label
+                htmlFor="booking-name"
+                className="block text-small font-semibold text-ink-700 mb-1.5"
+              >
+                {t.bookingNameLabel}
+              </label>
+              <input
+                id="booking-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t.bookingNamePlaceholder}
+                className="w-full border border-ink-200 rounded-btn px-3 h-11 text-body text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition"
+              />
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={formState === "submitting"}
-            className="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white font-semibold py-2.5 rounded-lg transition-colors"
-          >
-            {formState === "submitting" ? "Booking…" : "Book slot"}
-          </button>
-        </form>
+            <div>
+              <label
+                htmlFor="booking-phone"
+                className="block text-small font-semibold text-ink-700 mb-1.5"
+              >
+                {t.bookingPhoneLabel}
+              </label>
+              <input
+                id="booking-phone"
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder={t.bookingPhonePlaceholder}
+                className="w-full border border-ink-200 rounded-btn px-3 h-11 text-body text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition"
+              />
+            </div>
+
+            {formState === "error" && error && (
+              <div
+                role="alert"
+                className="bg-red-50 border border-red-200 text-red-700 rounded-btn px-4 py-3 text-small"
+              >
+                {error}
+              </div>
+            )}
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              loading={formState === "submitting"}
+              className="w-full"
+            >
+              {formState === "submitting" ? t.bookingSubmitting : t.bookingSubmit}
+            </Button>
+          </form>
+        </Card>
       </div>
-    </div>
+    </PageShell>
   );
 }

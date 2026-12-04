@@ -1,3 +1,60 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base typography                                                      */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    font-family: "Hind Siliguri", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-ink-700;
+  }
+
+  /* Tabular numerals for tokens and numbers */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bengali text gets tighter line-height from Hind Siliguri — override */
+  :lang(bn) {
+    line-height: 1.6;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Focus ring — visible keyboard navigation                            */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion — turn all animations / transitions into instant     */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* FLIP animation helpers (used by QueuePage / AssistantPage)          */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .row-moving {
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listOpenSessions } from "../lib/db/sessions";
+import { useI18n } from "../i18n";
+import PageShell from "../components/ui/PageShell";
+import Card from "../components/ui/Card";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
 import type { SessionWithChamber } from "../lib/db/sessions";
 
 function formatTime(time: string): string {
-  // time is "HH:MM:SS" from Postgres — display as "HH:MM"
   return time.slice(0, 5);
 }
 
 export default function HomePage() {
+  const { t } = useI18n();
   const [sessions, setSessions] = useState<SessionWithChamber[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -17,98 +22,112 @@ export default function HomePage() {
     listOpenSessions()
       .then(setSessions)
       .catch((err) =>
-        setError(err instanceof Error ? err.message : "Failed to load sessions.")
+        setError(err instanceof Error ? err.message : "Failed to load sessions."),
       )
       .finally(() => setLoading(false));
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <PageShell showLangToggle>
       {/* Demo banner */}
-      <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-800">
+      <div className="bg-warn-50 border-b border-warn-200 px-4 py-2.5 text-center text-small text-warn-700 font-medium">
         Demo with fictional data. SMS messages are simulated.
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-10">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+        <div className="text-center mb-10 animate-fade-in">
+          <h1 className="text-hero font-bold text-ink-900 tracking-tight mb-3">
             Chamberly
           </h1>
-          <p className="text-gray-500 text-lg">
-            A doctor's own website with a fair, transparent patient queue.
+          <p className="text-body text-ink-500 max-w-sm mx-auto leading-relaxed">
+            {t.demoHubSubtitle}
           </p>
         </div>
 
-        {/* Session cards */}
         {loading ? (
-          <p className="text-center text-gray-400 py-12">Loading sessions…</p>
+          <div className="space-y-4 animate-pulse">
+            <div className="bg-surface-card rounded-card border border-ink-100 h-48" />
+            <div className="bg-surface-card rounded-card border border-ink-100 h-48" />
+          </div>
         ) : error ? (
-          <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm text-center">
+          <div
+            role="alert"
+            className="bg-red-50 border border-red-200 text-red-700 rounded-card px-5 py-4 text-small text-center"
+          >
             {error}
           </div>
         ) : sessions.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-10 text-center">
-            <p className="text-gray-400 text-lg">No sessions are open right now.</p>
-            <p className="text-gray-400 text-sm mt-2">
-              Check back when a doctor opens their chamber for the day.
+          <Card padding="lg" className="text-center animate-fade-in">
+            <p className="text-body font-semibold text-ink-600 mb-2">
+              {t.demoNoSessions}
             </p>
-          </div>
+            <p className="text-small text-ink-400">{t.demoNoSessionsBody}</p>
+          </Card>
         ) : (
           <div className="space-y-4">
-            {sessions.map((session) => (
-              <div
+            {sessions.map((session, i) => (
+              <Card
                 key={session.id}
-                className="bg-white rounded-2xl shadow-sm border border-gray-100 px-5 py-5"
+                padding="md"
+                className="animate-fade-in"
+                style={{ animationDelay: `${i * 60}ms` } as React.CSSProperties}
               >
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex items-start justify-between mb-5">
                   <div>
-                    <h2 className="text-lg font-semibold text-gray-800">
+                    <h2 className="text-h2 font-bold text-ink-900">
                       {session.chamber_name}
                     </h2>
-                    <p className="text-sm text-gray-400 mt-0.5">
-                      {session.session_date} · starts {formatTime(session.start_time)}
+                    <p className="text-small text-ink-400 mt-1">
+                      {session.session_date} · {t.demoStarts}{" "}
+                      {formatTime(session.start_time)}
                     </p>
                   </div>
-                  <span className="text-xs bg-green-100 text-green-700 font-semibold rounded-full px-2.5 py-0.5 mt-1">
-                    Open
-                  </span>
+                  <Badge variant="success" className="mt-0.5 shrink-0">
+                    {t.demoSessionOpen}
+                  </Badge>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <Link
-                    to={`/book/${session.chamber_id}`}
-                    className="flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg py-2 transition-colors"
-                  >
-                    Book a slot
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Link to={`/book/${session.chamber_id}`} className="contents">
+                    <Button variant="primary" size="md" className="w-full">
+                      {t.demoBookSlot}
+                    </Button>
                   </Link>
 
-                  <Link
-                    to={`/q/${session.id}`}
-                    className="flex items-center justify-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-lg py-2 transition-colors border border-blue-200"
-                  >
-                    Live queue
+                  <Link to={`/q/${session.id}`} className="contents">
+                    <Button variant="secondary" size="md" className="w-full">
+                      {t.demoLiveQueue}
+                    </Button>
                   </Link>
 
-                  <Link
-                    to={`/assistant/${session.id}`}
-                    className="flex items-center justify-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 text-sm font-medium rounded-lg py-2 transition-colors border border-orange-200"
-                  >
-                    Staff login
+                  <Link to={`/assistant/${session.id}`} className="contents">
+                    <Button variant="ghost" size="md" className="w-full">
+                      {t.demoStaffLogin}
+                    </Button>
                   </Link>
 
-                  <Link
-                    to={`/demo/sms/${session.id}`}
-                    className="flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 text-sm font-medium rounded-lg py-2 transition-colors"
-                  >
-                    Demo phone
+                  <Link to={`/demo/sms/${session.id}`} className="contents">
+                    <Button variant="ghost" size="md" className="w-full">
+                      {t.demoDemoPhone}
+                    </Button>
                   </Link>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         )}
+
+        {/* Doctor page link */}
+        <div className="mt-8 text-center animate-fade-in" style={{ animationDelay: "200ms" }}>
+          <Link
+            to="/"
+            className="text-small text-ink-400 hover:text-brand-600 underline underline-offset-2 transition-colors"
+          >
+            ← Doctor public page
+          </Link>
+        </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

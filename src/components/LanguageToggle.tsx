@@ -7,7 +7,7 @@ export default function LanguageToggle() {
     <button
       type="button"
       onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-      className="text-sm font-medium text-green-700 hover:text-green-900 border border-green-300 hover:border-green-500 rounded-md px-3 py-1 transition-colors bg-white"
+      className="text-small font-semibold text-brand-600 hover:text-brand-800 border border-brand-200 hover:border-brand-400 rounded-btn px-3 h-9 min-h-[36px] transition-colors bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
       aria-label={t.langToggleLabel}
     >
       {t.langToggleLabel}

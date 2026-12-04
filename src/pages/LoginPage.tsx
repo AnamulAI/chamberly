@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signIn } from "../lib/auth";
+import { useI18n } from "../i18n";
+import PageShell from "../components/ui/PageShell";
+import Card from "../components/ui/Card";
+import Button from "../components/ui/Button";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const nextPath =
     new URLSearchParams(window.location.search).get("next") ?? "/";
 
@@ -27,67 +32,79 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow p-8 w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-gray-800 mb-1">Staff sign in</h1>
-        <p className="text-sm text-gray-400 mb-6">Chamberly</p>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
-            />
+    <PageShell>
+      <div className="max-w-sm mx-auto px-4 py-16 animate-fade-in">
+        <Card padding="lg">
+          {/* Wordmark */}
+          <div className="text-center mb-7">
+            <span className="text-h2 font-bold text-brand-600 tracking-tight">
+              Chamberly
+            </span>
+            <p className="text-small text-ink-500 mt-1">{t.loginTitle}</p>
           </div>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
-            />
-          </div>
-
-          {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
-              {error}
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+            <div>
+              <label
+                htmlFor="login-email"
+                className="block text-small font-semibold text-ink-700 mb-1.5"
+              >
+                {t.loginEmailLabel}
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border border-ink-200 rounded-btn px-3 h-11 text-body text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition"
+              />
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white font-semibold py-2.5 rounded-lg transition-colors"
-          >
-            {submitting ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
+            <div>
+              <label
+                htmlFor="login-password"
+                className="block text-small font-semibold text-ink-700 mb-1.5"
+              >
+                {t.loginPasswordLabel}
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full border border-ink-200 rounded-btn px-3 h-11 text-body text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition"
+              />
+            </div>
 
-        <p className="text-xs text-gray-400 mt-6 text-center">
-          Demo accounts are listed in the README.
-        </p>
+            {error && (
+              <div
+                role="alert"
+                className="bg-red-50 border border-red-200 text-red-700 rounded-btn px-4 py-3 text-small"
+              >
+                {error}
+              </div>
+            )}
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              loading={submitting}
+              className="w-full"
+            >
+              {submitting ? t.loginSubmitting : t.loginSubmit}
+            </Button>
+          </form>
+
+          <p className="text-small text-ink-400 mt-6 text-center">
+            {t.loginDemoNote}
+          </p>
+        </Card>
       </div>
-    </div>
+    </PageShell>
   );
 }

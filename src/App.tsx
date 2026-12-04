@@ -7,6 +7,7 @@ import BookingPage from "./pages/public/BookingPage";
 import AssistantPage from "./pages/assistant/AssistantPage";
 import SmsOutboxPage from "./pages/assistant/SmsOutboxPage";
 import RequireAuth from "./components/RequireAuth";
+import PageShell from "./components/ui/PageShell";
 
 export default function App() {
   return (
@@ -15,7 +16,7 @@ export default function App() {
         {/* Doctor public page */}
         <Route path="/" element={<DoctorPage />} />
 
-        {/* Demo hub (moved from /) */}
+        {/* Demo hub */}
         <Route path="/demo" element={<HomePage />} />
 
         {/* Staff sign-in */}
@@ -50,12 +51,17 @@ export default function App() {
         <Route
           path="*"
           element={
-            <div className="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-500">
-              <p className="text-xl font-semibold">Page not found</p>
-              <Link to="/" className="text-green-600 underline text-sm">
-                Go to home page
-              </Link>
-            </div>
+            <PageShell>
+              <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 px-4 text-center animate-fade-in">
+                <p className="text-h1 font-bold text-ink-700">Page not found</p>
+                <Link
+                  to="/"
+                  className="text-brand-600 hover:text-brand-800 underline underline-offset-2 text-small font-medium"
+                >
+                  Go to home page
+                </Link>
+              </div>
+            </PageShell>
           }
         />
       </Routes>

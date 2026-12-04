@@ -47,27 +47,66 @@ export function formatWeekdays(weekdays: number[], lang: 'bn' | 'en'): string {
 }
 
 // ---------------------------------------------------------------------------
+// Bengali time-of-day period words
+// ---------------------------------------------------------------------------
+
+/**
+ * Returns the Bengali period word for a 24-hour hour value.
+ *
+ * ভোর  4–5  (04:00–05:59)
+ * সকাল 6–11 (06:00–11:59)
+ * দুপুর 12–14 (12:00–14:59)
+ * বিকেল 15–16 (15:00–16:59)
+ * সন্ধ্যা 17–18 (17:00–18:59)
+ * রাত  19–3  (19:00–03:59)
+ */
+export function bengaliPeriod(hour: number): string {
+  const h = ((hour % 24) + 24) % 24;
+  if (h >= 4 && h <= 5) return 'ভোর';
+  if (h >= 6 && h <= 11) return 'সকাল';
+  if (h >= 12 && h <= 14) return 'দুপুর';
+  if (h >= 15 && h <= 16) return 'বিকেল';
+  if (h >= 17 && h <= 18) return 'সন্ধ্যা';
+  return 'রাত';
+}
+
+// ---------------------------------------------------------------------------
 // Time range formatter
 // ---------------------------------------------------------------------------
 
 /**
- * Converts a 24-hour "HH:MM" string to a 12-hour display string.
- * When `lang = 'bn'`, digits are replaced with Bengali digits.
- * Example: "17:00" → "5:00 PM" (en) or "৫:০০ PM" (bn)
+ * Formats a single "HH:MM" 24-hour time token.
+ *
+ * English: "5:00 PM"
+ * Bengali: "সন্ধ্যা ৫:০০"  (period word + Bengali digits, no AM/PM)
+ */
+function formatSingleTime(hhmm: string, lang: 'bn' | 'en'): string {
+  const [hStr, mStr] = hhmm.split(':');
+  const h = parseInt(hStr ?? '0', 10);
+  const m = mStr ?? '00';
+
+  if (lang === 'bn') {
+    const period = bengaliPeriod(h);
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${period} ${toBengaliDigits(String(h12))}:${toBengaliDigits(m)}`;
+  }
+
+  // English 12-hour
+  const period = h < 12 ? 'AM' : 'PM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${m} ${period}`;
+}
+
+/**
+ * Converts a 24-hour "HH:MM" range to a display string.
+ *
+ * English: "5:00 PM – 9:00 PM"
+ * Bengali: "সন্ধ্যা ৫:০০ – রাত ৯:০০"
  */
 export function formatTimeRange(
   start: string,
   end: string,
   lang: 'bn' | 'en',
 ): string {
-  function to12h(hhmm: string): string {
-    const [hStr, mStr] = hhmm.split(':');
-    const h = parseInt(hStr ?? '0', 10);
-    const m = mStr ?? '00';
-    const period = h < 12 ? 'AM' : 'PM';
-    const h12 = h % 12 === 0 ? 12 : h % 12;
-    const result = `${h12}:${m} ${period}`;
-    return lang === 'bn' ? toBengaliDigits(result) : result;
-  }
-  return `${to12h(start)} – ${to12h(end)}`;
+  return `${formatSingleTime(start, lang)} – ${formatSingleTime(end, lang)}`;
 }

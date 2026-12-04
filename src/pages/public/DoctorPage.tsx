@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n';
-import LanguageToggle from '../../components/LanguageToggle';
+import PageShell from '../../components/ui/PageShell';
 import DoctorHero from '../../components/DoctorHero';
 import ChamberCard from '../../components/ChamberCard';
 import DocumentHead from '../../components/DocumentHead';
@@ -19,6 +19,16 @@ interface ChamberData {
   chamber: Chamber;
   schedules: ChamberSchedule[];
   openSessionId: string | null;
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading">
+      <div className="bg-surface-card rounded-card border border-ink-100 h-48" />
+      <div className="bg-surface-card rounded-card border border-ink-100 h-64" />
+      <div className="bg-surface-card rounded-card border border-ink-100 h-64" />
+    </div>
+  );
 }
 
 export default function DoctorPage() {
@@ -74,66 +84,64 @@ export default function DoctorPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Build page title and description from doctor data
   const doctorName = doctor
-    ? lang === 'bn'
-      ? doctor.name_bn
-      : doctor.name_en
+    ? lang === 'bn' ? doctor.name_bn : doctor.name_en
     : 'Chamberly';
-
   const expertise = doctor?.expertise.join(', ') ?? '';
   const pageTitle = doctor ? `${doctorName} – Chamberly` : 'Chamberly';
   const pageDescription = doctor
-    ? expertise
-      ? `${doctorName} | ${expertise}`
-      : doctorName
+    ? expertise ? `${doctorName} | ${expertise}` : doctorName
     : 'Chamberly';
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <PageShell showLangToggle>
       <DocumentHead title={pageTitle} description={pageDescription} />
 
-      {/* Top bar */}
-      <div className="max-w-2xl mx-auto px-4 pt-4 flex justify-end">
-        <LanguageToggle />
-      </div>
-
-      <div className="max-w-2xl mx-auto px-4 py-6">
+      <div className="max-w-2xl mx-auto px-4 py-8">
         {loading ? (
-          <p className="text-center text-gray-400 py-16">{t.loadingDoctor}</p>
+          <LoadingSkeleton />
         ) : error ? (
-          <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm text-center">
+          <div
+            role="alert"
+            className="bg-red-50 border border-red-200 text-red-700 rounded-card px-5 py-4 text-small text-center"
+          >
             {error}
           </div>
         ) : doctor ? (
-          <>
+          <div>
             <DoctorHero doctor={doctor} isDemo={doctor.slug === DEMO_SLUG} />
 
-            <h2 className="text-lg font-bold text-gray-700 mb-3">
+            <h2 className="text-h2 font-bold text-ink-800 mb-4 mt-2">
               {t.chamberSectionTitle}
             </h2>
 
             <div className="space-y-4">
-              {chambers.map(({ chamber, schedules, openSessionId }) => (
-                <ChamberCard
+              {chambers.map(({ chamber, schedules, openSessionId }, i) => (
+                <div
                   key={chamber.id}
-                  chamber={chamber}
-                  schedules={schedules}
-                  openSessionId={openSessionId}
-                />
+                  style={{ animationDelay: `${i * 60}ms` }}
+                >
+                  <ChamberCard
+                    chamber={chamber}
+                    schedules={schedules}
+                    openSessionId={openSessionId}
+                  />
+                </div>
               ))}
             </div>
-          </>
+
+            {/* Demo hub link */}
+            <div className="mt-8 text-center">
+              <Link
+                to="/demo"
+                className="text-small text-ink-400 hover:text-brand-600 underline underline-offset-2 transition-colors"
+              >
+                {t.demoHubLink}
+              </Link>
+            </div>
+          </div>
         ) : null}
       </div>
-
-      {/* Footer */}
-      <footer className="max-w-2xl mx-auto px-4 pb-8 mt-6 text-center text-xs text-gray-400 space-y-1">
-        <p>{t.pageFooterNote}</p>
-        <Link to="/demo" className="text-green-600 hover:underline">
-          {t.demoHubLink}
-        </Link>
-      </footer>
-    </div>
+    </PageShell>
   );
 }

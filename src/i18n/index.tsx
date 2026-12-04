@@ -23,7 +23,26 @@ function loadLang(): Lang {
   return 'bn';
 }
 
-const strings: Record<Lang, Strings> = { bn, en };
+/**
+ * Returns a Strings proxy that falls back to the English string when a key is
+ * missing from the active language, and falls back to the key name itself only
+ * as a last resort (so raw key names never reach the UI in normal operation).
+ */
+function withFallback(primary: Strings, fallback: Strings): Strings {
+  return new Proxy(primary, {
+    get(target, prop: string) {
+      const val = target[prop as keyof Strings];
+      if (val !== undefined && val !== '') return val;
+      const fb = fallback[prop as keyof Strings];
+      return fb !== undefined ? fb : prop;
+    },
+  }) as Strings;
+}
+
+const strings: Record<Lang, Strings> = {
+  bn: withFallback(bn, en),
+  en: withFallback(en, bn),
+};
 
 interface I18nContextValue {
   lang: Lang;
