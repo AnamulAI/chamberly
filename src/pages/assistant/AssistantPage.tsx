@@ -537,6 +537,14 @@ export default function AssistantPage() {
                         {t.assistantMoveUp}
                       </button>
                     )}
+                    {(row.status === "in_room" || row.status === "done") && (
+                      <Link
+                        to={`/assistant/${sessionId}/rx/${row.id}`}
+                        className="text-small px-2.5 h-8 min-h-[32px] rounded-btn border border-brand-200 text-brand-700 hover:bg-brand-50 active:bg-brand-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 inline-flex items-center"
+                      >
+                        {t.rxWritePrescription}
+                      </Link>
+                    )}
                   </div>
                 </li>
               );

@@ -9,6 +9,7 @@ import AssistantSessionsPage from "./pages/assistant/AssistantSessionsPage";
 import AssistantPage from "./pages/assistant/AssistantPage";
 import SmsOutboxPage from "./pages/assistant/SmsOutboxPage";
 import DemoStudioPage from "./pages/DemoStudioPage";
+import PrescriptionPage from "./pages/doctor/PrescriptionPage";
 import RequireAuth from "./components/RequireAuth";
 import PageShell from "./components/ui/PageShell";
 import ScrollToTop from "./components/layout/ScrollToTop";
@@ -65,6 +66,16 @@ export default function App() {
           element={
             <RequireAuth>
               <AssistantPage />
+            </RequireAuth>
+          }
+        />
+
+        {/* Prescription writing (requires auth) */}
+        <Route
+          path="/assistant/:sessionId/rx/:appointmentId"
+          element={
+            <RequireAuth>
+              <PrescriptionPage />
             </RequireAuth>
           }
         />
