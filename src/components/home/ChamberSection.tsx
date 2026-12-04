@@ -1,16 +1,19 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Clock, Users } from "lucide-react";
+import { MapPin, Phone, Clock, Users, CalendarDays } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { toBengaliDigits, formatTimeRange, formatWeekdays } from "../../domain/format";
 import { useReveal } from "../motion/useReveal";
 import WeekStrip from "./WeekStrip";
 import Button from "../ui/Button";
 import type { Chamber, ChamberSchedule } from "../../lib/db/doctors";
+import type { UpcomingSlot } from "../../lib/db/slots";
 
 interface ChamberData {
   chamber: Chamber;
   schedules: ChamberSchedule[];
   openSessionId: string | null;
+  /** Nearest upcoming bookable slot for this chamber (may be null if none in range). */
+  nextSlot?: UpcomingSlot | null;
 }
 
 interface Props {
@@ -51,12 +54,13 @@ export default function ChamberSection({ chambers }: Props) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {chambers.map(({ chamber, schedules, openSessionId }, i) => (
+          {chambers.map(({ chamber, schedules, openSessionId, nextSlot }, i) => (
             <ChamberCard
               key={chamber.id}
               chamber={chamber}
               schedules={schedules}
               openSessionId={openSessionId}
+              nextSlot={nextSlot}
               delay={i * 80}
             />
           ))}
@@ -70,6 +74,7 @@ function ChamberCard({
   chamber,
   schedules,
   openSessionId,
+  nextSlot,
   delay,
 }: ChamberData & { delay: number }) {
   const { lang, t } = useI18n();
@@ -82,6 +87,41 @@ function ChamberCard({
     return bn ? `${t.taka}${toBengaliDigits(String(amount))}` : `${t.taka}${amount}`;
   }
 
+  // Build the "Next:" label for the upcoming slot
+  const WEEKDAY_EN_SHORT: Record<number, string> = {
+    0: "Sun", 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat",
+  };
+  const WEEKDAY_BN_SHORT: Record<number, string> = {
+    0: "রবি", 1: "সোম", 2: "মঙ্গল", 3: "বুধ", 4: "বৃহ", 5: "শুক্র", 6: "শনি",
+  };
+
+  function nextSlotLabel(): string | null {
+    if (!nextSlot) return null;
+    const todayIso = new Date()
+      .toLocaleDateString("sv-SE", { timeZone: "Asia/Dhaka" });
+    const tomorrowDate = new Date();
+    tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+    const tomorrowIso = tomorrowDate.toLocaleDateString("sv-SE", { timeZone: "Asia/Dhaka" });
+
+    if (nextSlot.slot_date === todayIso) {
+      return bn ? "আজ" : "Today";
+    }
+    if (nextSlot.slot_date === tomorrowIso) {
+      return bn ? "আগামীকাল" : "Tomorrow";
+    }
+    const dow = new Date(nextSlot.slot_date + "T12:00:00+06:00").getDay();
+    const dayStr = bn ? WEEKDAY_BN_SHORT[dow] : WEEKDAY_EN_SHORT[dow];
+    // Format date portion: day month
+    const d = new Date(nextSlot.slot_date + "T12:00:00+06:00");
+    const monthsEn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const monthsBn = ["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"];
+    const dayNum = bn ? toBengaliDigits(String(d.getDate())) : String(d.getDate());
+    const mon = bn ? (monthsBn[d.getMonth()] ?? "") : (monthsEn[d.getMonth()] ?? "");
+    return `${dayStr ?? ""}, ${dayNum} ${mon}`;
+  }
+
+  const nextLabel = nextSlotLabel();
+
   return (
     <div
       ref={ref}
@@ -92,12 +132,18 @@ function ChamberCard({
       <div className="bg-gradient-to-r from-brand-700 to-brand-600 px-5 py-4 flex items-start justify-between gap-3">
         <div>
           <h3 className="text-h2 font-bold text-white">{chamber.name}</h3>
-          {openSessionId && (
+          {openSessionId ? (
             <span className="inline-flex items-center gap-1.5 mt-1 text-small font-semibold text-brand-100">
               <span className="w-1.5 h-1.5 rounded-full bg-green-300 animate-pulse-dot" aria-hidden="true" />
               {lang === "bn" ? "আজ খোলা" : "Open today"}
             </span>
-          )}
+          ) : nextLabel ? (
+            <span className="inline-flex items-center gap-1.5 mt-1 text-small text-brand-200">
+              <CalendarDays size={13} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+              {lang === "bn" ? "পরের: " : "Next: "}
+              {nextLabel}
+            </span>
+          ) : null}
         </div>
       </div>
 
@@ -178,7 +224,7 @@ function ChamberCard({
           </span>
         </div>
 
-        {/* Action buttons */}
+        {/* Action buttons — Book works for every chamber (slot picker handles no-session case) */}
         <div className="flex gap-3 pt-1">
           <Link to={`/book/${chamber.id}`} className="flex-1">
             <Button variant="primary" className="w-full">

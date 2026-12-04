@@ -17,7 +17,9 @@ import {
   getSchedulesByChamberId,
 } from '../../lib/db/doctors';
 import { getOpenSessionForChamber } from '../../lib/db/sessions';
+import { listUpcomingSlots } from '../../lib/db/slots';
 import type { Doctor, Chamber, ChamberSchedule } from '../../lib/db/doctors';
+import type { UpcomingSlot } from '../../lib/db/slots';
 import { useDemoLinks } from '../../lib/demoLinks';
 
 const DEMO_SLUG = 'demo-doctor';
@@ -26,6 +28,7 @@ interface ChamberData {
   chamber: Chamber;
   schedules: ChamberSchedule[];
   openSessionId: string | null;
+  nextSlot?: UpcomingSlot | null;
 }
 
 function LoadingSkeleton() {
@@ -63,19 +66,32 @@ export default function DoctorPage() {
         const chamberList = await getChambersByDoctor(doc.id);
         if (cancelled) return;
 
-        const chamberData = await Promise.all(
-          chamberList.map(async (ch) => {
-            const [schedules, session] = await Promise.all([
-              getSchedulesByChamberId(ch.id),
-              getOpenSessionForChamber(ch.id),
-            ]);
-            return {
-              chamber: ch,
-              schedules,
-              openSessionId: session?.id ?? null,
-            };
-          }),
-        );
+        // Fetch chamber data and upcoming slots in parallel
+        const [chamberDataRaw, allSlots] = await Promise.all([
+          Promise.all(
+            chamberList.map(async (ch) => {
+              const [schedules, session] = await Promise.all([
+                getSchedulesByChamberId(ch.id),
+                getOpenSessionForChamber(ch.id),
+              ]);
+              return {
+                chamber: ch,
+                schedules,
+                openSessionId: session?.id ?? null,
+              };
+            }),
+          ),
+          listUpcomingSlots(doc.id, 7).catch(() => [] as UpcomingSlot[]),
+        ]);
+
+        // Attach the nearest upcoming slot per chamber
+        const chamberData: ChamberData[] = chamberDataRaw.map((cd) => {
+          const slotForChamber = allSlots.filter(
+            (s) => s.chamber_id === cd.chamber.id,
+          );
+          const nextSlot = slotForChamber.length > 0 ? slotForChamber[0] : null;
+          return { ...cd, nextSlot };
+        });
 
         if (!cancelled) setChambers(chamberData);
       } catch (err) {

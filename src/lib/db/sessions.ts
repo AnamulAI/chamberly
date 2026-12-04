@@ -146,3 +146,54 @@ export async function getOpenSessionForChamber(
     status: data.status as SessionWithChamber['status'],
   };
 }
+
+// ---------------------------------------------------------------------------
+// 5. listScheduledSessions
+// ---------------------------------------------------------------------------
+
+/**
+ * Returns all upcoming sessions with status 'scheduled', enriched with
+ * the chamber name. Used by the assistant to surface sessions they can open.
+ */
+export async function listScheduledSessions(): Promise<SessionWithChamber[]> {
+  const { data, error } = await supabase
+    .from('sessions')
+    .select('id, chamber_id, session_date, start_time, status, chambers(name)')
+    .eq('status', 'scheduled')
+    .order('session_date', { ascending: true });
+
+  if (error) throw new Error(error.message);
+
+  return (data ?? []).map((row) => {
+    const chambers = (row.chambers as unknown) as { name: string } | { name: string }[] | null;
+    const chamberName = Array.isArray(chambers)
+      ? (chambers[0]?.name ?? 'Unknown chamber')
+      : (chambers?.name ?? 'Unknown chamber');
+    return {
+      id: row.id as string,
+      chamber_id: row.chamber_id as string,
+      chamber_name: chamberName,
+      session_date: row.session_date as string,
+      start_time: row.start_time as string,
+      status: row.status as SessionWithChamber['status'],
+    };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 6. openSession
+// ---------------------------------------------------------------------------
+
+/**
+ * Sets a session's status from 'scheduled' to 'open'.
+ * Requires the caller to be authenticated and to be a chamber member (RLS).
+ */
+export async function openSession(sessionId: string): Promise<void> {
+  const { error } = await supabase
+    .from('sessions')
+    .update({ status: 'open' })
+    .eq('id', sessionId)
+    .eq('status', 'scheduled');
+
+  if (error) throw new Error(error.message);
+}
