@@ -157,6 +157,12 @@ export default function DemoTourPage() {
           <p className="text-body text-ink-500 max-w-sm mx-auto leading-relaxed">
             {t.tourSubtitle}
           </p>
+          <Link
+            to="/for-doctors"
+            className="mt-4 inline-flex items-center gap-1.5 text-small font-medium text-ink-500 hover:text-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
+          >
+            {bn ? "Chamberly সম্পর্কে →" : "About Chamberly →"}
+          </Link>
         </div>
 
         {/* Step cards */}

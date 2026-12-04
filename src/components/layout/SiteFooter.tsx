@@ -204,7 +204,12 @@ export default function SiteFooter({ doctor = null, chambers = [] }: Props) {
 
             <span className="flex items-center gap-2">
               <ChamberlyMark size={16} />
-              <span className="text-brand-300">{t.footerPoweredBy}</span>
+              <Link
+                to="/for-doctors"
+                className="text-brand-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded"
+              >
+                {t.footerPoweredBy}
+              </Link>
               <span className="text-brand-600 select-none">·</span>
               <span className="tabular">{year}</span>
             </span>

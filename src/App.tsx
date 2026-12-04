@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import DoctorPage from "./pages/public/DoctorPage";
 import DemoTourPage from "./pages/DemoTourPage";
+import ForDoctorsPage from "./pages/ForDoctorsPage";
 import LoginPage from "./pages/LoginPage";
 import QueuePage from "./pages/public/QueuePage";
 import BookingPage from "./pages/public/BookingPage";
@@ -19,6 +20,9 @@ export default function App() {
       <Routes>
         {/* Doctor public page */}
         <Route path="/" element={<DoctorPage />} />
+
+        {/* Chamberly product landing page */}
+        <Route path="/for-doctors" element={<ForDoctorsPage />} />
 
         {/* /about redirects to the about section on the home page */}
         <Route path="/about" element={<Navigate to="/#about" replace />} />
