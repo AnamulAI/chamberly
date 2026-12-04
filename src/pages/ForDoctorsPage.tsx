@@ -213,7 +213,16 @@ function LandingHeader() {
         {/* Brand */}
         <Link
           to="/for-doctors"
-          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
+          onClick={(e) => {
+            // Already on Chamberly's home: go back to the top instead of doing nothing.
+            if (window.location.pathname === "/for-doctors") {
+              e.preventDefault();
+              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+              window.history.replaceState(null, "", "/for-doctors");
+            }
+          }}
+          className="flex items-center gap-2.5 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
           aria-label="Chamberly – for doctors"
         >
           <ChamberlyMark size={28} />
