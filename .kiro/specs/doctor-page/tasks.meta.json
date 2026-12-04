@@ -1,0 +1,104 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Implement `toBengaliDigits`, `formatWeekdays`, `formatTimeRange` in `src/domain/format/`": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376384339
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376392169
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376608896
+      }
+    ],
+    "1.2 Property tests P1 and P2 in `tests/domain/format.test.ts`": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376384382
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376612202
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376645418
+      }
+    ],
+    "2.1 i18n setup with `bn.json` and `en.json` and the language toggle": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376384408
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376649247
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376696571
+      }
+    ],
+    "2.2 `DoctorPage` with `DoctorHero` and `ChamberCard`, data from `src/lib/db/`": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376384442
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376702131
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376784174
+      }
+    ],
+    "2.3 Page title and description, phone-width layout check": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376384465
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376790935
+      },
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376836053
+      }
+    ],
+    "1. Formatting helpers": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376645447
+      }
+    ],
+    "2. Page": [
+      {
+        "executionId": "e8d94790-61ea-4a55-b74e-e63cf1ad83f0",
+        "chatSessionId": "sess_4df9db0c-42a7-4fdd-9541-4c023a7ea836",
+        "timestamp": 1796376836089
+      }
+    ]
+  }
+}

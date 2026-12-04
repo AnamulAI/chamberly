@@ -1,4 +1,5 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import DoctorPage from "./pages/public/DoctorPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import QueuePage from "./pages/public/QueuePage";
@@ -11,19 +12,22 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Home — open sessions overview */}
-        <Route path="/" element={<HomePage />} />
+        {/* Doctor public page */}
+        <Route path="/" element={<DoctorPage />} />
+
+        {/* Demo hub (moved from /) */}
+        <Route path="/demo" element={<HomePage />} />
 
         {/* Staff sign-in */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* Public live queue — R4 */}
+        {/* Public live queue */}
         <Route path="/q/:sessionId" element={<QueuePage />} />
 
-        {/* Booking — R1 */}
+        {/* Booking */}
         <Route path="/book/:chamberId" element={<BookingPage />} />
 
-        {/* Assistant: queue management — R2, R3 (requires auth) */}
+        {/* Assistant: queue management (requires auth) */}
         <Route
           path="/assistant/:sessionId"
           element={
@@ -33,7 +37,7 @@ export default function App() {
           }
         />
 
-        {/* Demo SMS outbox panel — R5.5 (requires auth) */}
+        {/* Demo SMS outbox panel (requires auth) */}
         <Route
           path="/demo/sms/:sessionId"
           element={
