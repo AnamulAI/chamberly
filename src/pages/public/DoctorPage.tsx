@@ -18,6 +18,7 @@ import {
 } from '../../lib/db/doctors';
 import { getOpenSessionForChamber } from '../../lib/db/sessions';
 import type { Doctor, Chamber, ChamberSchedule } from '../../lib/db/doctors';
+import { useDemoLinks } from '../../lib/demoLinks';
 
 const DEMO_SLUG = 'demo-doctor';
 
@@ -39,6 +40,7 @@ function LoadingSkeleton() {
 
 export default function DoctorPage() {
   const { lang, t } = useI18n();
+  const links = useDemoLinks();
 
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [chambers, setChambers] = useState<ChamberData[]>([]);
@@ -103,7 +105,7 @@ export default function DoctorPage() {
     { label: lang === 'bn' ? 'মূল পাতা' : 'Home', to: '/' },
     { label: lang === 'bn' ? 'পরিচিতি' : 'About', to: '/#about' },
     { label: lang === 'bn' ? 'চেম্বার' : 'Chambers', to: '/#chambers' },
-    { label: lang === 'bn' ? 'লাইভ কিউ' : 'Live Queue', to: '/demo' },
+    { label: lang === 'bn' ? 'লাইভ কিউ' : 'Live Queue', to: links.queue },
   ];
 
   const firstChamberId = chambers[0]?.chamber.id;

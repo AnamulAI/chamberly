@@ -17,6 +17,7 @@ import PageShell from "../components/ui/PageShell";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import StaffHeader from "../components/layout/StaffHeader";
+import { useDemoLinks } from "../lib/demoLinks";
 
 const DEMO_EMAIL = "demo.assistant@chamberly.example";
 const DEMO_PASSWORD = "ChamberlyDemo-7Qk4x";
@@ -54,11 +55,19 @@ export default function DemoTourPage() {
   const bn = lang === "bn";
   const navigate = useNavigate();
 
+  // Direct links into the open demo session.
+  const links = useDemoLinks();
+  const bookTo = links.book;
+  const queueTo = links.queue;
+  const assistantTo = links.assistant;
+  const smsTo = links.sms;
+  const studioTo = links.studio;
+
   function handleSignInAsDemo() {
     const params = new URLSearchParams({
       email: DEMO_EMAIL,
       password: DEMO_PASSWORD,
-      next: "/assistant",
+      next: links.assistant,
     });
     navigate(`/login?${params.toString()}`);
   }
@@ -77,7 +86,7 @@ export default function DemoTourPage() {
       icon: <CalendarDays size={22} strokeWidth={1.75} />,
       title: t.tourStep2Title,
       desc: t.tourStep2Desc,
-      to: "/demo/book",
+      to: bookTo,
       link: t.tourStep2Link,
     },
     {
@@ -85,7 +94,7 @@ export default function DemoTourPage() {
       icon: <Users size={22} strokeWidth={1.75} />,
       title: t.tourStep3Title,
       desc: t.tourStep3Desc,
-      to: "/demo/queue",
+      to: queueTo,
       link: t.tourStep3Link,
     },
     {
@@ -93,7 +102,7 @@ export default function DemoTourPage() {
       icon: <LogIn size={22} strokeWidth={1.75} />,
       title: t.tourStep4Title,
       desc: t.tourStep4Desc,
-      to: `/login?email=${encodeURIComponent(DEMO_EMAIL)}&next=/assistant`,
+      to: `/login?email=${encodeURIComponent(DEMO_EMAIL)}&next=${encodeURIComponent(assistantTo)}`,
       link: t.tourStep4Link,
     },
     {
@@ -101,7 +110,7 @@ export default function DemoTourPage() {
       icon: <ArrowUpDown size={22} strokeWidth={1.75} />,
       title: t.tourStep5Title,
       desc: t.tourStep5Desc,
-      to: "/assistant",
+      to: assistantTo,
       link: t.tourStep5Link,
     },
     {
@@ -109,7 +118,7 @@ export default function DemoTourPage() {
       icon: <Smartphone size={22} strokeWidth={1.75} />,
       title: t.tourStep6Title,
       desc: t.tourStep6Desc,
-      to: "/demo/sms",
+      to: smsTo,
       link: t.tourStep6Link,
     },
     {
@@ -117,7 +126,7 @@ export default function DemoTourPage() {
       icon: <MonitorPlay size={22} strokeWidth={1.75} />,
       title: t.tourStep7Title,
       desc: t.tourStep7Desc,
-      to: "/demo/studio",
+      to: studioTo,
       link: t.tourStep7Link,
     },
   ];

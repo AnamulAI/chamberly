@@ -4,6 +4,8 @@ import DoctorMark from "../brand/DoctorMark";
 import { Phone, ChevronRight, ExternalLink } from "lucide-react";
 import { useI18n } from "../../i18n";
 import type { Doctor, Chamber } from "../../lib/db/doctors";
+import { isEmbedded } from "../../lib/embed";
+import { useDemoLinks } from "../../lib/demoLinks";
 
 interface Props {
   doctor?: Doctor | null;
@@ -32,6 +34,9 @@ export default function SiteFooter({ doctor = null, chambers = [] }: Props) {
     : t.footerTaglineDefault;
 
   const year = new Date().getFullYear();
+
+  const links = useDemoLinks();
+  if (isEmbedded) return null;
 
   return (
     <footer className="relative mt-16 overflow-hidden" aria-label="Site footer">
@@ -116,8 +121,8 @@ export default function SiteFooter({ doctor = null, chambers = [] }: Props) {
                   { label: bn ? "মূল পাতা" : "Home", to: "/" },
                   { label: bn ? "পরিচিতি" : "About", to: "/#about" },
                   { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
-                  { label: t.footerLiveQueue, to: "/demo" },
-                  { label: t.bookSerialButton, to: "/demo" },
+                  { label: t.footerLiveQueue, to: links.queue },
+                  { label: t.bookSerialButton, to: links.book },
                 ].map((item) => (
                   <li key={item.label}>
                     <Link
@@ -159,7 +164,7 @@ export default function SiteFooter({ doctor = null, chambers = [] }: Props) {
                 </li>
                 <li>
                   <Link
-                    to="/demo/studio"
+                    to={links.studio}
                     className="inline-flex items-center gap-1.5 text-small text-brand-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded"
                   >
                     <ChevronRight

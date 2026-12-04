@@ -44,10 +44,10 @@ The `.kiro/` folder is part of this repository.
 
 - **Steering** (`.kiro/steering/`): `product`, `tech`, `structure`, `medical-safety` and `design`. They apply to every session. For example, `design.md` defines the colour tokens, fonts, motion rules and quality bar, and `medical-safety.md` keeps the app away from clinical decisions.
 - **Specs** (`.kiro/specs/`): `fair-queue` and `doctor-page` were built task by task from requirements, design and tasks (the Start task workflow). `prescription` is specified but not built yet (see roadmap).
-- **Hooks** (`.kiro/hooks/`): run the domain tests on every save, review database migrations, and check medical-safety rules.
+- **Hooks** (`.kiro/hooks/`): run the domain tests on every save, review database migrations, check medical-safety rules, and check that every translation key exists in both Bengali and English. The last hook was added after a real bug: the demo phone once showed raw keys like `smsKindBooked`.
 - **Property-based tests** (fast-check): the queue rules (ordering, masking, reasoned moves, ETA) and the formatting helpers have properties that hold for any input. 39 tests pass.
 
-Honesty note: the steering files and specs were drafted with help from Claude (Anthropic's assistant) and then used in Kiro. The application code was written and tested inside Kiro. The database schema and seed SQL were drafted outside Kiro and run in Supabase.
+Honesty note: the steering files and specs were drafted with help from Claude (Anthropic's assistant) and then used in Kiro. The application code was written and tested inside Kiro. After the Kiro credits ran out on the last evening, a few small fixes (judge-tour links, the embedded mode of the demo studio panes, the staff header layout) were made with Claude's help; they are in the final commits and marked as such. The database schema and seed SQL were drafted outside Kiro and run in Supabase.
 
 ## Tech
 

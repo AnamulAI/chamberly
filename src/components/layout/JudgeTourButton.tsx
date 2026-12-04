@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Map, X, ArrowRight } from "lucide-react";
+import { isEmbedded } from "../../lib/embed";
+import { useDemoLinks } from "../../lib/demoLinks";
 
 /**
  * JudgeTourButton – a floating button that opens a small panel with judge-tour
@@ -8,16 +10,19 @@ import { Map, X, ArrowRight } from "lucide-react";
  */
 export default function JudgeTourButton() {
   const [open, setOpen] = useState(false);
+  const links = useDemoLinks();
 
   const steps = [
     { label: "Doctor website", to: "/" },
-    { label: "Book a serial", to: "/demo" },
-    { label: "Live queue", to: "/demo" },
-    { label: "Staff login", to: "/login?next=/assistant" },
-    { label: "Move with reason", to: "/assistant" },
-    { label: "Demo phone", to: "/demo/studio" },
-    { label: "Demo studio", to: "/demo/studio" },
+    { label: "Book a serial", to: links.book },
+    { label: "Live queue", to: links.queue },
+    { label: "Staff login", to: `/login?next=${encodeURIComponent(links.assistant)}` },
+    { label: "Move with reason", to: links.assistant },
+    { label: "Demo phone", to: links.sms },
+    { label: "Demo studio", to: links.studio },
   ];
+
+  if (isEmbedded) return null;
 
   return (
     <>

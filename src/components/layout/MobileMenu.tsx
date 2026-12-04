@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import LanguageToggle from "../LanguageToggle";
+import { useDemoLinks } from "../../lib/demoLinks";
 
 interface NavItem {
   label: string;
@@ -28,6 +29,7 @@ export default function MobileMenu({
   doctorName,
 }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const links = useDemoLinks();
 
   useEffect(() => {
     if (!open) return;
@@ -101,7 +103,7 @@ export default function MobileMenu({
 
           <div className="pt-4">
             <Link
-              to="/book"
+              to={links.book}
               onClick={onClose}
               className="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold text-body py-3 px-4 rounded-btn transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
             >

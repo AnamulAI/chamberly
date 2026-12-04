@@ -5,6 +5,7 @@ import DoctorMark from "../brand/DoctorMark";
 import LanguageToggle from "../LanguageToggle";
 import MobileMenu from "./MobileMenu";
 import { useI18n } from "../../i18n";
+import { isEmbedded } from "../../lib/embed";
 
 interface NavItem {
   label: string;
@@ -44,6 +45,8 @@ export default function SiteHeader({
   }, []);
 
   const bookTo = firstChamberId ? `/book/${firstChamberId}` : "/demo";
+
+  if (isEmbedded) return null;
 
   return (
     <>

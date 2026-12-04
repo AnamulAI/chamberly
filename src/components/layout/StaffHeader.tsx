@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { isEmbedded } from "../../lib/embed";
 import ChamberlyMark from "../brand/ChamberlyMark";
 import { useI18n } from "../../i18n";
 
@@ -35,38 +37,42 @@ export default function StaffHeader({ variant, right }: Props) {
       ? "bg-brand-50 text-brand-700 border border-brand-200"
       : "bg-warn-50 text-warn-700 border border-warn-200";
 
+  if (isEmbedded) return null;
+
   return (
     <header className="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-md border-b border-ink-100 shadow-[0_1px_0_0_rgb(0_0_0/0.05)]">
-      <div className="max-w-content mx-auto px-4 h-14 flex items-center justify-between gap-3">
-        {/* Left: Chamberly mark + name + pill */}
+      <div className="max-w-content mx-auto px-4 h-14 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+        {/* Left: back to the doctor's website */}
+        <Link
+          to="/"
+          className="justify-self-start inline-flex items-center gap-1.5 text-small font-medium text-ink-500 hover:text-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
+        >
+          <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
+          <span className="hidden sm:inline">{t.staffDoctorWebsite}</span>
+        </Link>
+
+        {/* Centre: Chamberly mark + wordmark, links home */}
         <Link
           to="/"
           className="flex items-center gap-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
           aria-label={bn ? "মূল পাতায় যান" : "Go to doctor website"}
         >
-          <ChamberlyMark size={22} />
+          <ChamberlyMark size={24} />
           <span className="text-body font-bold text-brand-700 group-hover:text-brand-900 transition-colors tracking-tight leading-none">
             Chamberly
           </span>
+        </Link>
+
+        {/* Right: Staff / Demo pill, then the optional custom slot */}
+        <div className="justify-self-end flex items-center gap-3">
           <span
-            className={`ml-1 text-small font-semibold rounded-full px-2.5 py-0.5 leading-none ${pillClass}`}
+            className={`text-small font-semibold rounded-full px-2.5 py-0.5 leading-none ${pillClass}`}
             aria-label={pillLabel}
           >
             {pillLabel}
           </span>
-        </Link>
-
-        {/* Right: custom slot or default "Doctor's website" link */}
-        {right !== undefined ? (
-          right
-        ) : (
-          <Link
-            to="/"
-            className="text-small font-medium text-ink-500 hover:text-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
-          >
-            {t.staffDoctorWebsite}
-          </Link>
-        )}
+          {right}
+        </div>
       </div>
     </header>
   );

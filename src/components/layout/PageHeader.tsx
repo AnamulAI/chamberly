@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ChevronRight, Home } from "lucide-react";
 import { useI18n } from "../../i18n";
+import { isEmbedded } from "../../lib/embed";
 
 export interface Crumb {
   label: string;
@@ -65,6 +66,8 @@ export default function PageHeader({
         {children}
       </button>
     );
+
+  if (isEmbedded) return null;
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-brand-50/60 to-surface border-b border-brand-100 animate-fade-in">

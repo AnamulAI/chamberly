@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import JudgeTourButton from "../layout/JudgeTourButton";
+import { isEmbedded } from "../../lib/embed";
 
 interface Props {
   children: ReactNode;
@@ -31,6 +32,9 @@ export default function PageShell({
   footer,
   showJudgeTour = true,
 }: Props) {
+  if (isEmbedded) {
+    return <div className={`min-h-screen bg-surface ${className}`}>{children}</div>;
+  }
   return (
     <div className={`min-h-screen flex flex-col bg-surface ${className}`}>
       {/* Header: always render when a custom header is provided;
