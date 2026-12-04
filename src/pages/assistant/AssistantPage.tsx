@@ -306,6 +306,9 @@ export default function AssistantPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Reason <span className="text-red-500">*</span>
                 </label>
+                <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-2">
+                  Everyone in the queue can see this reason. Do not write medical details or full names.
+                </p>
                 <textarea
                   required
                   rows={3}
