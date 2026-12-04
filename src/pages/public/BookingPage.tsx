@@ -286,7 +286,7 @@ export default function BookingPage() {
             {/* Three actions */}
             <div className="flex flex-col gap-3">
               {sessionId && (
-                <Link to={`/q/${sessionId}`}>
+                <Link to={`/q/${sessionId}?token=${result.token}`}>
                   <Button variant="primary" className="w-full">
                     {bn ? "লাইভ কিউ ট্র্যাক করুন" : "Track the live queue"}
                   </Button>

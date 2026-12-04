@@ -172,16 +172,22 @@ export default function AssistantPage() {
     }
   }
 
+  const DEFAULT_DELAY_NOTE_BN = "ডাক্তার আসতে দেরি হচ্ছে";
+  const DEFAULT_DELAY_NOTE_EN = "The doctor is running late";
+
   async function handleNotifyDelay(e: React.FormEvent) {
     e.preventDefault();
     if (!sessionId) return;
     setDelaySending(true);
     setDelayResult(null);
     try {
-      const noteText = delayNote.trim();
+      const typed = delayNote.trim();
+      // Fall back to the default note when the field is left empty so the
+      // public queue banner always shows a meaningful delay message.
+      const noteText = typed || (bn ? DEFAULT_DELAY_NOTE_BN : DEFAULT_DELAY_NOTE_EN);
       // Save note to the session so patients can see it on the queue page
-      await updateSessionNote(sessionId, noteText || null);
-      setCurrentSessionNote(noteText || null);
+      await updateSessionNote(sessionId, noteText);
+      setCurrentSessionNote(noteText);
       // Send SMS to all waiting patients
       await notifySessionDelayed(sessionId, noteText);
       setDelayResult({ ok: true, message: t.assistantDelaySent });

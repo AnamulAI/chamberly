@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { CalendarDays, Users } from "lucide-react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { CalendarDays, Search, Users } from "lucide-react";
 import { listPublicQueue } from "../../lib/db/queue";
 import { listOpenSessions, getSessionStatus } from "../../lib/db/sessions";
 import { getChamberById, getSchedulesByChamberId } from "../../lib/db/doctors";
@@ -22,6 +22,26 @@ import type { SessionWithChamber, SessionStatus } from "../../lib/db/sessions";
 const POLL_INTERVAL_MS = 5_000;
 const AVG_MIN_FALLBACK = 15;
 
+// ---------------------------------------------------------------------------
+// localStorage helpers (safe — never throw)
+// ---------------------------------------------------------------------------
+
+function lsGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function lsSet(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // ignore
+  }
+}
+
 function useSeconds() {
   const [secs, setSecs] = useState(0);
   const ref = useRef(0);
@@ -37,6 +57,214 @@ function useSeconds() {
     return () => clearInterval(id);
   }, []);
   return { secs, reset };
+}
+
+// ---------------------------------------------------------------------------
+// Find My Serial
+// ---------------------------------------------------------------------------
+
+interface FindMySerialProps {
+  entries: PublicQueueEntry[];
+  waiting: PublicQueueEntry[];
+  sessionId: string;
+  lang: "bn" | "en";
+  t: {
+    findMySerialLabel: string;
+    findMySerialPlaceholder: string;
+    findMySerialButton: string;
+    findMySerialYouAre: string;
+    findMySerialNumber: string;
+    findMySerialAhead: string;
+    findMySerialOneAhead: string;
+    findMySerialNoneAhead: string;
+    findMySerialEta: string;
+    findMySerialInRoom: string;
+    findMySerialDone: string;
+    findMySerialAbsent: string;
+    findMySerialNotFound: string;
+  };
+  getEtaStr: (position: number) => string | null;
+  /** If non-null, pre-fill the input with this token and immediately search. */
+  initialToken: number | null;
+  onTokenChange: (token: number | null) => void;
+}
+
+function FindMySerial({
+  entries,
+  waiting,
+  sessionId,
+  lang,
+  t,
+  getEtaStr,
+  initialToken,
+  onTokenChange,
+}: FindMySerialProps) {
+  const bn = lang === "bn";
+  const lsKey = `chamberly_token_${sessionId}`;
+
+  const [inputValue, setInputValue] = useState<string>(() => {
+    if (initialToken !== null) return String(initialToken);
+    const stored = lsGet(lsKey);
+    return stored ?? "";
+  });
+  const [searched, setSearched] = useState<number | null>(() => {
+    if (initialToken !== null) return initialToken;
+    const stored = lsGet(lsKey);
+    return stored ? Number(stored) : null;
+  });
+  const resultRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLElement | null>(null);
+
+  // When entries update, scroll to the highlighted row
+  useEffect(() => {
+    if (searched === null) return;
+    // Let the DOM settle then scroll
+    const id = setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`[data-token="${searched}"]`);
+      if (el) {
+        rowRef.current = el;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 50);
+    return () => clearTimeout(id);
+  }, [searched, entries]);
+
+  function doSearch(raw: string) {
+    const num = parseInt(raw, 10);
+    if (isNaN(num) || num < 1) return;
+    setSearched(num);
+    lsSet(lsKey, String(num));
+    onTokenChange(num);
+    // Scroll result card into view after a tick
+    setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 80);
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    doSearch(inputValue);
+  }
+
+  // Resolve what we know about the searched token
+  const foundEntry = searched !== null ? entries.find((e) => e.token === searched) : null;
+
+  // Position in waiting list (0-indexed)
+  const waitingIdx = foundEntry?.status === "waiting"
+    ? waiting.findIndex((e) => e.token === searched)
+    : -1;
+  const ahead = waitingIdx >= 0 ? waitingIdx : 0;
+  const etaStr = waitingIdx >= 0 ? getEtaStr(waitingIdx) : null;
+
+  // Format token number
+  const tokenDisplay = searched !== null
+    ? (bn ? `#${toBengaliDigits(String(searched))}` : `#${searched}`)
+    : null;
+
+  // Ahead count display
+  function aheadDisplay(n: number): string {
+    return bn ? toBengaliDigits(String(n)) : String(n);
+  }
+
+  return (
+    <div className="mb-5">
+      {/* Input */}
+      <form
+        onSubmit={handleSubmit}
+        className="bg-surface-card rounded-card border border-ink-100 shadow-card px-4 py-4"
+        aria-label={t.findMySerialLabel}
+      >
+        <label
+          htmlFor="find-serial-input"
+          className="block text-small font-semibold text-ink-700 mb-2"
+        >
+          {t.findMySerialLabel}
+        </label>
+        <div className="flex gap-2">
+          <input
+            id="find-serial-input"
+            type="number"
+            min="1"
+            inputMode="numeric"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            placeholder={t.findMySerialPlaceholder}
+            className="flex-1 border border-ink-200 rounded-btn px-3 h-11 text-body text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition tabular"
+          />
+          <button
+            type="submit"
+            className="inline-flex items-center gap-1.5 h-11 px-4 rounded-btn bg-brand-600 text-white text-small font-semibold hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 active:scale-95 transition-all shrink-0"
+          >
+            <Search size={16} strokeWidth={1.75} aria-hidden="true" />
+            {t.findMySerialButton}
+          </button>
+        </div>
+      </form>
+
+      {/* Result card */}
+      {searched !== null && (
+        <div ref={resultRef} className="mt-2 animate-fade-in">
+          {!foundEntry ? (
+            <div
+              role="status"
+              className="bg-warn-50 border border-warn-200 rounded-card px-4 py-3 text-small text-ink-700"
+            >
+              {t.findMySerialNotFound}
+            </div>
+          ) : foundEntry.status === "in_room" ? (
+            <div
+              role="status"
+              className="bg-green-50 border border-green-200 rounded-card px-4 py-3 text-small text-ink-700 font-semibold"
+            >
+              <span className="text-brand-700">{tokenDisplay}</span>{" "}
+              {t.findMySerialInRoom}
+            </div>
+          ) : foundEntry.status === "done" ? (
+            <div
+              role="status"
+              className="bg-ink-50 border border-ink-200 rounded-card px-4 py-3 text-small text-ink-500"
+            >
+              <span className="font-semibold">{tokenDisplay}</span>{" "}
+              {t.findMySerialDone}
+            </div>
+          ) : foundEntry.status === "absent" ? (
+            <div
+              role="status"
+              className="bg-red-50 border border-red-200 rounded-card px-4 py-3 text-small text-red-700"
+            >
+              <span className="font-semibold">{tokenDisplay}</span>{" "}
+              {t.findMySerialAbsent}
+            </div>
+          ) : (
+            /* waiting (and report_only treated as waiting for display) */
+            <div
+              role="status"
+              className="bg-brand-50 border border-brand-200 rounded-card px-4 py-4 text-small text-ink-700 space-y-1"
+            >
+              <p className="font-semibold text-brand-700 text-body">
+                {t.findMySerialYouAre}{" "}
+                <span className="tabular">{tokenDisplay}</span>.
+              </p>
+              {ahead === 0 ? (
+                <p className="font-semibold text-green-700">{t.findMySerialNoneAhead}</p>
+              ) : (
+                <p>
+                  <span className="font-bold tabular text-ink-900">{aheadDisplay(ahead)}</span>{" "}
+                  {ahead === 1 ? t.findMySerialOneAhead : t.findMySerialAhead}
+                </p>
+              )}
+              {etaStr && (
+                <p className="text-ink-500">
+                  {t.findMySerialEta}:{" "}
+                  <span className="font-semibold text-brand-700 tabular">{etaStr}</span>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -105,9 +333,10 @@ interface RowProps {
   etaStr: string | null;
   lang: "bn" | "en";
   t: { movedAheadBadge: string };
+  highlighted: boolean;
 }
 
-function QueueRow({ entry, isNew, etaStr, lang, t }: RowProps) {
+function QueueRow({ entry, isNew, etaStr, lang, t, highlighted }: RowProps) {
   const bn = lang === "bn";
   const tokenStr = bn
     ? `#${toBengaliDigits(String(entry.token))}`
@@ -117,7 +346,7 @@ function QueueRow({ entry, isNew, etaStr, lang, t }: RowProps) {
     <>
       <li
         data-token={entry.token}
-        className={`flex items-center gap-3 px-5 py-3.5 ${isNew ? "animate-slide-up" : ""}`}
+        className={`flex items-center gap-3 px-5 py-3.5 transition-colors duration-300 ${isNew ? "animate-slide-up" : ""} ${highlighted ? "bg-brand-50 ring-1 ring-brand-200 ring-inset" : ""}`}
       >
         <span className="text-body font-bold text-brand-600 w-14 tabular shrink-0">
           {tokenStr}
@@ -203,6 +432,7 @@ function ChamberHeader({
 
 export default function QueuePage() {
   const { sessionId } = useParams<{ sessionId: string }>();
+  const [searchParams] = useSearchParams();
   const { lang, t } = useI18n();
   const { secs, reset } = useSeconds();
   const bn = lang === "bn";
@@ -211,6 +441,16 @@ export default function QueuePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [newTokens, setNewTokens] = useState<Set<number>>(new Set());
+
+  // "Find my serial" tracked token
+  const urlToken = searchParams.get("token");
+  const [trackedToken, setTrackedToken] = useState<number | null>(() => {
+    if (urlToken) {
+      const n = parseInt(urlToken, 10);
+      return isNaN(n) ? null : n;
+    }
+    return null;
+  });
 
   // Session metadata
   const [session, setSession] = useState<SessionWithChamber | null>(null);
@@ -404,6 +644,20 @@ export default function QueuePage() {
           </div>
         )}
 
+        {/* Find my serial */}
+        {!loading && (
+          <FindMySerial
+            entries={entries}
+            waiting={waiting}
+            sessionId={sessionId ?? ""}
+            lang={lang}
+            t={t}
+            getEtaStr={getEtaStr}
+            initialToken={trackedToken}
+            onTokenChange={setTrackedToken}
+          />
+        )}
+
         {/* Now serving */}
         <NowServing
           token={inRoom?.token ?? null}
@@ -454,6 +708,7 @@ export default function QueuePage() {
                   etaStr={getEtaStr(idx)}
                   lang={lang}
                   t={{ movedAheadBadge: t.movedAheadBadge }}
+                  highlighted={trackedToken === entry.token}
                 />
               ))}
             </ul>
