@@ -33,7 +33,7 @@ Everything is fictional. No sign-up is needed for steps 1 to 3.
 6. In the Assistant view:
    - Press **Move up** on a waiting patient, choose who they go before, and try an **empty reason**: it is refused. Enter a reason and confirm.
    - Open **Live queue** in another tab: the row moves and shows "Moved ahead" with the reason.
-   - Mark the person "In room" as **Done**, then check **Demo phone** (`/demo/sms/...`): "Turn approaching" messages appear for the next patients. These are simulated.
+   - Mark the patient who is currently "In room" as **Done**, then check **Demo phone** (`/demo/sms/...`): "Turn approaching" messages appear for the next patients. These are simulated.
 7. The demo data can be changed by other testers. If it looks odd, it is reset regularly.
 
 The demo accounts only have access to the fictional demo chambers.
