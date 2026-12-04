@@ -252,7 +252,7 @@
   "fdProblemTitle": "রোগীরা আজ যা সমস্যায় পড়েন",
   "fdProblemP1": "রোগীরা জানেন না আজ ডাক্তার কোন চেম্বারে আছেন, ফি কত, বা তাদের আগে কতজন আছেন।",
   "fdProblemP2": "সহকারীর ফোনে কাগজে সিরিয়াল লেখা হয়। কিউর ক্রম অদৃশ্য — তাই সিরিয়াল এগিয়ে নেওয়া দেখা বা চ্যালেঞ্জ করা যায় না।",
-  "fdProblemP3": "বাংলাদেশের গ্রামীণ এলাকার বেশিরভাগ রোগী স্মার্টফোন নয়, সাধারণ ফিচার ফোন ব্যবহার করেন। যেকোনো সমাধান অবশ্যই সাধারণ SMS-এ কাজ করতে হবে।",
+  "fdProblemP3": "অনেক রোগী, বিশেষ করে গ্রামের রোগীরা, স্মার্টফোন নয়, সাধারণ ফোন ব্যবহার করেন। তাই রোগীর দিকটি সাধারণ SMS-এও কাজ করতে হবে।",
 
   "fdWhatDoctorGetsEyebrow": "ডাক্তার কী পাবেন",
   "fdWhatDoctorGetsTitle": "একটি জায়গায় সব কিছু",
@@ -286,7 +286,7 @@
 
   "fdOpenSourceEyebrow": "ওপেন সোর্স",
   "fdOpenSourceTitle": "Kiro দিয়ে তৈরি, MIT লাইসেন্সে ওপেন সোর্স",
-  "fdOpenSourceBody": "সম্পূর্ণ সোর্স কোড GitHub-এ আছে। Kiroween 2025-এ তৈরি।",
+  "fdOpenSourceBody": "সম্পূর্ণ সোর্স কোড GitHub-এ আছে। Kiroween 2026-এর জন্য তৈরি।",
   "fdOpenSourceLink": "GitHub-এ দেখুন",
 
   "fdFounderEyebrow": "প্রতিষ্ঠাতা",
@@ -299,5 +299,7 @@
   "fdFooterLinks": "দ্রুত লিঙ্ক",
   "fdFooterForDoctors": "ডাক্তারদের জন্য",
   "fdFooterDemoProduct": "ডেমো প্রোডাক্ট",
-  "fdFooterLandingPage": "ডাক্তারদের জন্য"
+  "fdFooterLandingPage": "ডাক্তারদের জন্য",
+  "fdCompanyLine": "Chamberly হলো Lcino-র একটি product। Lcino হলো SaaS product ও ফ্রি AI tools-এর একটি AI-first ecosystem, যার প্রতিষ্ঠাতা Mohammad Anamul Hoque।",
+  "fdCompanyLink": "Lcino দেখুন"
 }

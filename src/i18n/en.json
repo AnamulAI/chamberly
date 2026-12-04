@@ -252,7 +252,7 @@
   "fdProblemTitle": "What patients face today",
   "fdProblemP1": "Patients do not know which chamber the doctor is in today, what the fee is, or how many people are ahead of them.",
   "fdProblemP2": "Serials are taken by phone through an assistant and written on paper. The queue order is invisible — so queue-jumping cannot be seen or challenged.",
-  "fdProblemP3": "Most patients in rural Bangladesh use a basic feature phone, not a smartphone. Any solution must work over plain SMS.",
+  "fdProblemP3": "Many patients, especially in villages, use a basic phone, not a smartphone. So the patient side must also work over plain SMS.",
 
   "fdWhatDoctorGetsEyebrow": "What a doctor gets",
   "fdWhatDoctorGetsTitle": "Everything in one place",
@@ -286,7 +286,7 @@
 
   "fdOpenSourceEyebrow": "Open source",
   "fdOpenSourceTitle": "Built with Kiro, open source under MIT",
-  "fdOpenSourceBody": "The full source code is on GitHub. Built during Kiroween 2025.",
+  "fdOpenSourceBody": "The full source code is on GitHub. Built for Kiroween 2026.",
   "fdOpenSourceLink": "View on GitHub",
 
   "fdFounderEyebrow": "Founder",
@@ -299,5 +299,7 @@
   "fdFooterLinks": "Quick links",
   "fdFooterForDoctors": "For doctors",
   "fdFooterDemoProduct": "Demo product",
-  "fdFooterLandingPage": "For doctors"
+  "fdFooterLandingPage": "For doctors",
+  "fdCompanyLine": "Chamberly is a product of Lcino, an AI-first ecosystem of SaaS products and free AI tools founded by Mohammad Anamul Hoque.",
+  "fdCompanyLink": "Visit Lcino"
 }
