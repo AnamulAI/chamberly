@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Clock, Users } from "lucide-react";
 import { useI18n } from "../../i18n";
-import { toBengaliDigits, formatTimeRange } from "../../domain/format";
+import { toBengaliDigits, formatTimeRange, formatWeekdays } from "../../domain/format";
 import { useReveal } from "../motion/useReveal";
 import WeekStrip from "./WeekStrip";
 import Button from "../ui/Button";
@@ -17,6 +17,23 @@ interface Props {
   chambers: ChamberData[];
 }
 
+/** Group schedules that share the same start+end time into one slot. */
+function groupSchedulesByTime(
+  schedules: ChamberSchedule[],
+): Array<{ days: number[]; start: string; end: string }> {
+  const map = new Map<string, number[]>();
+  for (const s of schedules) {
+    const key = `${s.start_time.slice(0, 5)}|${s.end_time.slice(0, 5)}`;
+    const arr = map.get(key) ?? [];
+    arr.push(s.weekday);
+    map.set(key, arr);
+  }
+  return [...map.entries()].map(([key, days]) => {
+    const [start, end] = key.split("|") as [string, string];
+    return { days, start, end };
+  });
+}
+
 export default function ChamberSection({ chambers }: Props) {
   const { t } = useI18n();
   const headerRef = useReveal();
@@ -24,7 +41,7 @@ export default function ChamberSection({ chambers }: Props) {
   if (chambers.length === 0) return null;
 
   return (
-    <section id="chambers" className="bg-brand-50 py-16 md:py-24">
+    <section id="chambers" className="bg-brand-50 py-16 md:py-24 scroll-mt-16">
       <div className="max-w-content mx-auto px-4">
         <div ref={headerRef} className="reveal text-center mb-12">
           <p className="text-small font-bold text-brand-600 uppercase tracking-widest mb-2">
@@ -110,14 +127,18 @@ function ChamberCard({
         {/* Week strip */}
         <WeekStrip scheduledDays={scheduledDays} />
 
-        {/* Schedule rows */}
+        {/* Schedule rows — group days that share the same hours */}
         {schedules.length > 0 && (
           <div className="space-y-1.5">
-            {schedules.map((s) => (
-              <div key={s.id} className="flex items-center gap-2 text-small text-ink-600">
-                <Clock size={14} strokeWidth={1.75} className="text-ink-400 shrink-0" aria-hidden="true" />
+            {groupSchedulesByTime(schedules).map(({ days, start, end }, idx) => (
+              <div key={idx} className="flex items-start gap-2 text-small text-ink-600">
+                <Clock size={14} strokeWidth={1.75} className="text-ink-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  {formatTimeRange(s.start_time.slice(0, 5), s.end_time.slice(0, 5), lang)}
+                  <span className="font-medium text-ink-700">
+                    {formatWeekdays(days, lang)}
+                  </span>
+                  {" · "}
+                  {formatTimeRange(start, end, lang)}
                 </span>
               </div>
             ))}

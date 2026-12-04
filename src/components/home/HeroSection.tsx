@@ -114,16 +114,21 @@ export default function HeroSection({ doctor, isDemo, chamberIds, firstChamberId
 
           {/* ── RIGHT COLUMN ── */}
           <div className="order-1 md:order-2 flex justify-center md:justify-end">
-            <div className="relative" style={{ animationDelay: "80ms" }}>
+            {/*
+              Outer wrapper provides space for the floating cards.
+              Padding-bottom makes room for the TodayCard below the circle.
+              Padding-top / padding-right give the fees badge room top-right.
+            */}
+            <div className="relative pt-10 pb-36 sm:pb-40 px-6 md:px-8" style={{ animationDelay: "80ms" }}>
               {/* Teal blob behind avatar */}
               <div
                 aria-hidden="true"
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] rounded-full bg-gradient-to-br from-brand-200 to-brand-100 opacity-70 blur-xl"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[55%] w-[280px] h-[280px] rounded-full bg-gradient-to-br from-brand-200 to-brand-100 opacity-70 blur-xl"
               />
               {/* Subtle ring */}
               <div
                 aria-hidden="true"
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full border-2 border-brand-200 opacity-40"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[55%] w-[300px] h-[300px] rounded-full border-2 border-brand-200 opacity-40"
               />
 
               {/* Avatar */}
@@ -131,17 +136,17 @@ export default function HeroSection({ doctor, isDemo, chamberIds, firstChamberId
                 <DoctorAvatar size={280} />
               </div>
 
-              {/* Floating TodayCard — glass */}
+              {/* Floating TodayCard — sits below the avatar circle, left-aligned */}
               <div
-                className="absolute -bottom-6 -left-12 z-20 w-60 animate-slide-up shadow-card-hover"
+                className="absolute bottom-0 left-0 z-20 w-56 sm:w-60 animate-slide-up shadow-card-hover"
                 style={{ animationDelay: "250ms" }}
               >
                 <TodayCard chamberIds={chamberIds} />
               </div>
 
-              {/* Floating "Fees shown upfront" glass badge */}
+              {/* Floating "Fees shown upfront" badge — top-right, outside the face */}
               <div
-                className="absolute top-4 -right-8 z-20 bg-white/85 backdrop-blur-md rounded-2xl border border-brand-100 shadow-card px-3.5 py-2.5 flex items-center gap-2 animate-slide-up"
+                className="absolute top-0 right-0 z-20 bg-white/85 backdrop-blur-md rounded-2xl border border-brand-100 shadow-card px-3.5 py-2.5 flex items-center gap-2 animate-slide-up"
                 style={{ animationDelay: "300ms" }}
                 aria-label={t.feesUpfront}
               >

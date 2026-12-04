@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { useReveal } from "../motion/useReveal";
 import DoctorAvatar from "../illustrations/DoctorAvatar";
@@ -45,7 +44,6 @@ export default function AboutTeaser({ doctor }: Props) {
               className="inline-flex items-center gap-1.5 text-body font-bold text-brand-600 hover:text-brand-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded"
             >
               {t.aboutTeaserLink}
-              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -111,20 +111,13 @@ export default function DoctorPage() {
   const chamberIds = chambers.map(({ chamber }) => chamber.id);
   const monogram = doctor?.profile?.brand?.monogram ?? 'DR';
 
-  const siteHeader = doctor ? (
+  const siteHeader = (
     <SiteHeader
       doctorName={doctorName}
       monogram={monogram}
       navItems={navItems}
       firstChamberId={firstChamberId}
     />
-  ) : (
-    // Minimal header while loading
-    <header className="sticky top-0 z-30 bg-surface-card border-b border-ink-100">
-      <div className="max-w-content mx-auto px-4 h-16 flex items-center">
-        <span className="text-h2 font-bold text-brand-600">Chamberly</span>
-      </div>
-    </header>
   );
 
   const siteFooter = (

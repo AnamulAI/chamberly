@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { CalendarDays, Users } from "lucide-react";
 import { listPublicQueue } from "../../lib/db/queue";
+import { listOpenSessions } from "../../lib/db/sessions";
+import { getChamberById, getSchedulesByChamberId } from "../../lib/db/doctors";
+import { estimateEta } from "../../domain/queue/eta";
 import { useI18n } from "../../i18n";
-import { toBengaliDigits } from "../../domain/format";
+import { toBengaliDigits, formatTimeRange } from "../../domain/format";
 import PageShell from "../../components/ui/PageShell";
+import SiteHeader from "../../components/layout/SiteHeader";
+import SiteFooter from "../../components/layout/SiteFooter";
 import LiveDot from "../../components/ui/LiveDot";
 import Badge from "../../components/ui/Badge";
 import BackLink from "../../components/layout/BackLink";
 import Breadcrumbs from "../../components/layout/Breadcrumbs";
+import Button from "../../components/ui/Button";
 import type { PublicQueueEntry } from "../../lib/db/queue";
+import type { Chamber } from "../../lib/db/doctors";
+import type { SessionWithChamber } from "../../lib/db/sessions";
 
 const POLL_INTERVAL_MS = 5_000;
+const AVG_MIN_FALLBACK = 15;
 
 function useSeconds() {
   const [secs, setSecs] = useState(0);
@@ -30,44 +40,7 @@ function useSeconds() {
 }
 
 // ---------------------------------------------------------------------------
-// Animated queue list (FLIP)
-// ---------------------------------------------------------------------------
-
-interface RowProps {
-  entry: PublicQueueEntry;
-  isNew: boolean;
-  lang: "bn" | "en";
-  t: { movedAheadBadge: string; tokenLabel: string };
-}
-
-function QueueRow({ entry, isNew, lang, t }: RowProps) {
-  const bn = lang === "bn";
-  const tokenStr = bn
-    ? `#${toBengaliDigits(String(entry.token))}`
-    : `#${entry.token}`;
-
-  return (
-    <li
-      data-token={entry.token}
-      className={`flex items-center gap-3 px-5 py-3.5 ${isNew ? "animate-slide-up" : ""}`}
-    >
-      <span className="text-body font-bold text-brand-600 w-14 tabular shrink-0">
-        {tokenStr}
-      </span>
-      <span className="text-small text-ink-700 flex-1 min-w-0 truncate">
-        {entry.maskedName}
-      </span>
-      {entry.moveReason !== null && (
-        <Badge variant="moved" className="shrink-0">
-          {t.movedAheadBadge}
-        </Badge>
-      )}
-    </li>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Now Serving animation
+// Now Serving
 // ---------------------------------------------------------------------------
 
 function NowServing({
@@ -86,7 +59,6 @@ function NowServing({
 
   useEffect(() => {
     if (token === displayed) return;
-    // Fade out → update → fade in (matches 200 ms animation)
     setVisible(false);
     const id = setTimeout(() => {
       setDisplayed(token);
@@ -124,6 +96,108 @@ function NowServing({
 }
 
 // ---------------------------------------------------------------------------
+// Queue row (with inline move-reason below)
+// ---------------------------------------------------------------------------
+
+interface RowProps {
+  entry: PublicQueueEntry;
+  isNew: boolean;
+  etaStr: string | null;
+  lang: "bn" | "en";
+  t: { movedAheadBadge: string };
+}
+
+function QueueRow({ entry, isNew, etaStr, lang, t }: RowProps) {
+  const bn = lang === "bn";
+  const tokenStr = bn
+    ? `#${toBengaliDigits(String(entry.token))}`
+    : `#${entry.token}`;
+
+  return (
+    <>
+      <li
+        data-token={entry.token}
+        className={`flex items-center gap-3 px-5 py-3.5 ${isNew ? "animate-slide-up" : ""}`}
+      >
+        <span className="text-body font-bold text-brand-600 w-14 tabular shrink-0">
+          {tokenStr}
+        </span>
+        <span className="text-small text-ink-700 flex-1 min-w-0 truncate">
+          {entry.maskedName}
+        </span>
+        {etaStr && (
+          <span className="text-small text-ink-400 tabular shrink-0">{etaStr}</span>
+        )}
+        {entry.moveReason !== null && (
+          <Badge variant="moved" className="shrink-0">
+            {t.movedAheadBadge}
+          </Badge>
+        )}
+      </li>
+      {/* Inline move reason directly beneath this row */}
+      {entry.moveReason !== null && (
+        <li
+          aria-hidden="false"
+          className="px-5 pb-2.5 -mt-1 border-b border-ink-50 last:border-0"
+        >
+          <p className="text-small text-moved-600 leading-snug pl-14">
+            {entry.moveReason}
+          </p>
+        </li>
+      )}
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Chamber header card
+// ---------------------------------------------------------------------------
+
+function ChamberHeader({
+  session,
+  chamber,
+  lang,
+}: {
+  session: SessionWithChamber;
+  chamber: Chamber | null;
+  lang: "bn" | "en";
+}) {
+  const bn = lang === "bn";
+
+  const dateStr = session.session_date
+    ? new Date(session.session_date).toLocaleDateString(bn ? "bn-BD" : "en-GB", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "Asia/Dhaka",
+      })
+    : "";
+
+  return (
+    <div className="bg-gradient-to-r from-brand-700 to-brand-600 rounded-card px-5 py-4 mb-5 text-white">
+      <h1 className="text-h1 font-bold mb-0.5">{session.chamber_name}</h1>
+      {dateStr && (
+        <div className="flex items-center gap-1.5 text-small text-brand-100">
+          <CalendarDays size={14} strokeWidth={1.75} aria-hidden="true" />
+          <span>{dateStr}</span>
+        </div>
+      )}
+      {chamber && session.start_time && (
+        <div className="flex items-center gap-1.5 text-small text-brand-100 mt-0.5">
+          <Users size={14} strokeWidth={1.75} aria-hidden="true" />
+          <span>
+            {bn
+              ? `প্রতিদিন ${toBengaliDigits(String(chamber.daily_cap))} জন পর্যন্ত`
+              : `Up to ${chamber.daily_cap} patients/day`}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Main page
 // ---------------------------------------------------------------------------
 
@@ -131,18 +205,40 @@ export default function QueuePage() {
   const { sessionId } = useParams<{ sessionId: string }>();
   const { lang, t } = useI18n();
   const { secs, reset } = useSeconds();
+  const bn = lang === "bn";
 
   const [entries, setEntries] = useState<PublicQueueEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [newTokens, setNewTokens] = useState<Set<number>>(new Set());
 
-  // FLIP refs — keyed by token
+  // Session metadata
+  const [session, setSession] = useState<SessionWithChamber | null>(null);
+  const [chamber, setChamber] = useState<Chamber | null>(null);
+
+  // FLIP refs
   const positionsRef = useRef<Map<number, number>>(new Map());
   const listRef = useRef<HTMLUListElement>(null);
-
-  // Track prev tokens to detect new additions
   const prevTokensRef = useRef<Set<number>>(new Set());
+
+  // Load session metadata once
+  useEffect(() => {
+    if (!sessionId) return;
+    listOpenSessions()
+      .then((sessions) => {
+        const found = sessions.find((s) => s.id === sessionId) ?? null;
+        setSession(found);
+        if (found?.chamber_id) {
+          Promise.all([
+            getChamberById(found.chamber_id),
+            getSchedulesByChamberId(found.chamber_id),
+          ])
+            .then(([ch]) => setChamber(ch))
+            .catch(() => {});
+        }
+      })
+      .catch(() => {});
+  }, [sessionId]);
 
   function applyFlip() {
     if (!listRef.current) return;
@@ -181,14 +277,9 @@ export default function QueuePage() {
       [...incoming].filter((tk) => !prevTokensRef.current.has(tk)),
     );
     prevTokensRef.current = incoming;
-
     setNewTokens(added);
     setEntries(data);
-
-    // After DOM update, run FLIP
     requestAnimationFrame(applyFlip);
-
-    // Clear "new" flag after animation completes
     if (added.size > 0) {
       setTimeout(() => setNewTokens(new Set()), 400);
     }
@@ -227,10 +318,42 @@ export default function QueuePage() {
   const inRoom = entries.find((e) => e.status === "in_room");
   const waiting = entries.filter((e) => e.status === "waiting");
 
-  const bn = lang === "bn";
+  // ETA per waiting row
+  const avgMin = chamber?.avg_minutes ?? AVG_MIN_FALLBACK;
+  const sessionStartStr = session?.start_time
+    ? `${session.session_date}T${session.start_time}`
+    : null;
+
+  function getEtaStr(position: number): string | null {
+    if (!sessionStartStr) return null;
+    const sessionStart = new Date(sessionStartStr);
+    const eta = estimateEta(new Date(), sessionStart, position, avgMin);
+    return eta.toLocaleTimeString(bn ? "bn-BD" : "en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Dhaka",
+    });
+  }
+
+  const navItems = [
+    { label: bn ? "মূল পাতা" : "Home", to: "/" },
+    { label: bn ? "পরিচিতি" : "About", to: "/about" },
+    { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
+  ];
+
+  const siteHeader = (
+    <SiteHeader
+      doctorName="Chamberly"
+      monogram="DR"
+      navItems={navItems}
+      firstChamberId={session?.chamber_id}
+    />
+  );
+
+  const siteFooter = <SiteFooter chambers={chamber ? [chamber] : []} />;
 
   return (
-    <PageShell showLangToggle>
+    <PageShell header={siteHeader} footer={siteFooter}>
       <div className="max-w-md mx-auto px-4 py-8 animate-fade-in">
         {/* Breadcrumb + back */}
         <div className="flex flex-col gap-1 mb-5">
@@ -243,19 +366,28 @@ export default function QueuePage() {
           />
         </div>
 
-        {/* Title row */}
-        <div className="flex items-center justify-between mb-5 gap-3">
-          <h1 className="text-h1 font-bold text-ink-900">
-            {t.liveQueueTitle}
-          </h1>
-          {!loading && (
+        {/* Chamber header */}
+        {session ? (
+          <ChamberHeader session={session} chamber={chamber} lang={lang} />
+        ) : (
+          <div className="flex items-center justify-between mb-5 gap-3">
+            <h1 className="text-h1 font-bold text-ink-900">{t.liveQueueTitle}</h1>
+          </div>
+        )}
+
+        {/* Live dot */}
+        {!loading && (
+          <div className="flex items-center justify-between mb-5">
+            <span className="text-small font-semibold text-ink-600 uppercase tracking-wide">
+              {t.liveQueueTitle}
+            </span>
             <LiveDot
               secondsAgo={secs}
               label={bn ? "লাইভ" : "Live"}
               agoSuffix={bn ? "আগে আপডেট" : "ago"}
             />
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Now serving */}
         <NowServing
@@ -273,9 +405,7 @@ export default function QueuePage() {
             </h2>
             {!loading && waiting.length > 0 && (
               <span className="text-small font-semibold text-ink-400 tabular">
-                {bn
-                  ? toBengaliDigits(String(waiting.length))
-                  : waiting.length}
+                {bn ? toBengaliDigits(String(waiting.length)) : waiting.length}
               </span>
             )}
           </div>
@@ -301,41 +431,39 @@ export default function QueuePage() {
               className="divide-y divide-ink-100"
               aria-label={t.waitingLabel}
             >
-              {waiting.map((entry) => (
+              {waiting.map((entry, idx) => (
                 <QueueRow
                   key={entry.token}
                   entry={entry}
                   isNew={newTokens.has(entry.token)}
+                  etaStr={getEtaStr(idx)}
                   lang={lang}
-                  t={{ movedAheadBadge: t.movedAheadBadge, tokenLabel: t.tokenLabel }}
+                  t={{ movedAheadBadge: t.movedAheadBadge }}
                 />
               ))}
             </ul>
           )}
         </div>
 
-        {/* Move reason detail — shown below any moved row */}
-        {waiting.some((e) => e.moveReason !== null) && (
-          <div className="mt-3 space-y-1">
-            {waiting
-              .filter((e) => e.moveReason !== null)
-              .map((e) => (
-                <p
-                  key={e.token}
-                  className="text-small text-moved-600 leading-snug px-1"
-                >
-                  <span className="font-semibold tabular">
-                    #{bn ? toBengaliDigits(String(e.token)) : e.token}
-                  </span>{" "}
-                  — {e.moveReason}
-                </p>
-              ))}
-          </div>
-        )}
-
         <p className="text-small text-ink-400 text-center mt-4">
           {t.autoRefreshNote}
         </p>
+
+        {/* Book and back-to-doctor links */}
+        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+          {session?.chamber_id && (
+            <Link to={`/book/${session.chamber_id}`} className="flex-1">
+              <Button variant="primary" className="w-full">
+                {t.bookSerialButton}
+              </Button>
+            </Link>
+          )}
+          <Link to="/" className="flex-1">
+            <Button variant="secondary" className="w-full">
+              {bn ? "ডাক্তারের পাতায় যান" : "Back to doctor"}
+            </Button>
+          </Link>
+        </div>
       </div>
     </PageShell>
   );

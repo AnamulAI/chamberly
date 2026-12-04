@@ -19,6 +19,23 @@ function FeeRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Group schedules that share the same start+end time into one row. */
+function groupSchedulesByTime(
+  schedules: ChamberSchedule[],
+): Array<{ days: number[]; start: string; end: string }> {
+  const map = new Map<string, number[]>();
+  for (const s of schedules) {
+    const key = `${s.start_time.slice(0, 5)}|${s.end_time.slice(0, 5)}`;
+    const arr = map.get(key) ?? [];
+    arr.push(s.weekday);
+    map.set(key, arr);
+  }
+  return [...map.entries()].map(([key, days]) => {
+    const [start, end] = key.split('|') as [string, string];
+    return { days, start, end };
+  });
+}
+
 export default function ChamberCard({ chamber, schedules, openSessionId }: Props) {
   const { lang, t } = useI18n();
 
@@ -73,13 +90,13 @@ export default function ChamberCard({ chamber, schedules, openSessionId }: Props
             {t.scheduleLabel}
           </p>
           <div className="space-y-2">
-            {schedules.map((s) => (
-              <div key={s.id} className="flex items-center justify-between gap-4">
-                <span className="text-small font-medium text-ink-600 w-20 shrink-0">
-                  {formatWeekdays([s.weekday], lang)}
+            {groupSchedulesByTime(schedules).map(({ days, start, end }, idx) => (
+              <div key={idx} className="flex items-start justify-between gap-4">
+                <span className="text-small font-medium text-ink-700">
+                  {formatWeekdays(days, lang)}
                 </span>
-                <span className="text-small text-ink-700 tabular">
-                  {formatTimeRange(s.start_time.slice(0, 5), s.end_time.slice(0, 5), lang)}
+                <span className="text-small text-ink-600 tabular">
+                  {formatTimeRange(start, end, lang)}
                 </span>
               </div>
             ))}

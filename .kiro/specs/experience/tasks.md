@@ -17,9 +17,9 @@
     - _Requirements: R3_
 
 - [ ] 3. Patient journey
-  - [ ] 3.1 Booking page with chamber summary; confirmation screen with token, ETA from `estimateEta` and the three next actions
+  - [x] 3.1 Booking page with chamber summary; confirmation screen with token, ETA from `estimateEta` and the three next actions
     - _Requirements: R4.1, R4.2_
-  - [ ] 3.2 Live queue page: chamber header, per-row ETA, inline move reason, Book and back links
+  - [x] 3.2 Live queue page: chamber header, per-row ETA, inline move reason, Book and back links
     - _Requirements: R4.3_
 
 - [ ] 4. Staff and judge journeys

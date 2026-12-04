@@ -263,14 +263,6 @@ function AboutContent({
               </div>
             )}
 
-            {/* Degrees (from the degrees column) */}
-            {doctor.degrees.length > 0 && (
-              <div>
-                <h2 className="text-h2 font-bold text-ink-900 mb-3">{t.degreesLabel}</h2>
-                <p className="text-body text-ink-600">{doctor.degrees.join(", ")}</p>
-              </div>
-            )}
-
           </div>
         </div>
       </section>

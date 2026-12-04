@@ -159,6 +159,38 @@ export async function getDoctorBySlug(slug: string): Promise<Doctor | null> {
 }
 
 // ---------------------------------------------------------------------------
+// 1b. getChamberById
+// ---------------------------------------------------------------------------
+
+export async function getChamberById(chamberId: string): Promise<Chamber | null> {
+  const { data, error } = await supabase
+    .from('chambers')
+    .select(
+      'id, doctor_id, name, address, room, phone, new_fee, followup_fee, followup_days, report_fee, daily_cap, avg_minutes',
+    )
+    .eq('id', chamberId)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!data) return null;
+
+  return {
+    id: data.id as string,
+    doctor_id: data.doctor_id as string,
+    name: data.name as string,
+    address: data.address as string,
+    room: (data.room as string | null) ?? null,
+    phone: (data.phone as string | null) ?? null,
+    new_fee: data.new_fee as number,
+    followup_fee: data.followup_fee as number,
+    followup_days: data.followup_days as number,
+    report_fee: (data.report_fee as number | null) ?? null,
+    daily_cap: data.daily_cap as number,
+    avg_minutes: data.avg_minutes as number,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // 2. getChambersByDoctor
 // ---------------------------------------------------------------------------
 
