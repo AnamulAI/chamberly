@@ -12,7 +12,6 @@ import {
   ExternalLink,
   CheckCircle2,
   Code2,
-  User,
 } from "lucide-react";
 import ChamberlyMark from "../components/brand/ChamberlyMark";
 import LanguageToggle from "../components/LanguageToggle";
@@ -20,7 +19,7 @@ import Card from "../components/ui/Card";
 import Badge from "../components/ui/Badge";
 import { useReveal } from "../components/motion/useReveal";
 import { useI18n } from "../i18n";
-import { FOUNDER_LINKEDIN_URL, COMPANY_URL } from "../config/founder";
+import { FOUNDER_LINKEDIN_URL, COMPANY_URL, FOUNDER_PHOTO_URL } from "../config/founder";
 
 /* ------------------------------------------------------------------ */
 /* Sub-components                                                       */
@@ -679,15 +678,15 @@ export default function ForDoctorsPage() {
           >
             <Eyebrow>{t.fdFounderEyebrow}</Eyebrow>
             <Card padding="lg">
-              <div className="flex items-start gap-4">
-                <div className="shrink-0 w-14 h-14 rounded-full bg-brand-100 border-2 border-brand-200 flex items-center justify-center">
-                  <User
-                    size={26}
-                    strokeWidth={1.75}
-                    className="text-brand-600"
-                    aria-hidden="true"
-                  />
-                </div>
+              <div className="flex flex-col sm:flex-row items-start gap-5">
+                <img
+                  src={FOUNDER_PHOTO_URL}
+                  alt="Mohammad Anamul Hoque, founder of Chamberly and Lcino"
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  className="shrink-0 w-24 h-24 rounded-full object-cover ring-4 ring-brand-100 shadow-card"
+                />
                 <div className="flex-1 min-w-0">
                   <h2
                     id="founder-heading"

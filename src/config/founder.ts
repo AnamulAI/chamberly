@@ -8,3 +8,6 @@ export const FOUNDER_LINKEDIN_URL =
 /** The startup behind Chamberly. */
 export const COMPANY_NAME = "Lcino";
 export const COMPANY_URL = "https://lcino.com/";
+
+/** Founder photo (the founder's own picture). */
+export const FOUNDER_PHOTO_URL = "/images/founder.webp";
