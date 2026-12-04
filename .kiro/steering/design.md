@@ -29,7 +29,16 @@ Calm, trustworthy, modern. Generous white space, soft depth, one strong brand co
 - Every page has a header with the Chamberly wordmark (plain text logo, no external logo) and a footer line: "Demo with fictional data. SMS messages are simulated."
 - Doctor page: hero with name, title, expertise chips, a clear "Book a serial" button, chamber cards with day and time rows. Use an initials avatar, no photos of real people, no stock photos, no reviews or ratings.
 
-## Motion (purposeful, 150–300 ms, ease-out, no libraries)
+## Navigation (the product must feel connected)
+- The doctor owns the brand: the public header shows the doctor's monogram mark and name; Chamberly appears only as "Powered by Chamberly" in the footer.
+- Nobody should need to type a URL. Every page has a back link to its logical parent and a breadcrumb; every end state (booking done, move saved, SMS sent) offers the next useful action as a button.
+- A floating "Judge tour" button on every page links the judge journey together.
+
+## Icons and illustration
+- Icons: `lucide-react` only, 20–24 px, stroke 1.75, brand or ink colours. Medical icons for services (ear, wind, mic, stethoscope, file-text).
+- Illustrations are original inline SVG in brand colours (doctor avatar, empty states). No photos of real people, no stock photos, no third-party logos.
+
+## Motion (purposeful, 150–300 ms, ease-out, no motion libraries)
 - Live queue: rows slide smoothly to their new position when the order changes; a newly moved row shows a one-time highlight on its "Moved ahead" badge.
 - "Now serving" number fades and slides when it changes.
 - A small pulsing `LiveDot` with "Live, updated Ns ago" next to the queue title.
