@@ -8,6 +8,12 @@ Built with [Kiro](https://kiro.dev) for the Kiroween 2026 hackathon (Frankenstei
 
 Chamberly is a product of [Lcino](https://lcino.com/), founded by Mohammad Anamul Hoque.
 
+## Demo video (under 3 minutes)
+
+[![Watch the Chamberly demo video](https://img.youtube.com/vi/z5pO5NmvfqY/maxresdefault.jpg)](https://youtu.be/z5pO5NmvfqY)
+
+Devpost: Kiroween 2026 submission. The opening footage and the doctor's photo are AI-generated; the voiceover is an AI clone of the creator's voice.
+
 ## The problem
 
 In a doctor's chamber a patient takes a paper serial and waits, not knowing their place. Nobody can tell if someone was let in ahead of them, or why. Patients with basic phones get no updates at all.
