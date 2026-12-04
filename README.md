@@ -2,7 +2,7 @@
 
 A doctor's own website plus a **fair, transparent patient queue** for specialist doctors in Bangladesh.
 
-Built with [Kiro](https://kiro.dev) for the Kiroween 2026 hackathon (Frankenstein category). MIT licensed. All data in this project is fictional.
+Built with [Kiro](https://kiro.dev) for the Kiroween 2026 hackathon (Frankenstein category). MIT licensed. All data in this project is fictional. The demo doctor's photo is AI-generated and does not show a real person.
 
 **Live demo:** https://chamberly.lcino.com (judge tour at `/demo`, product page at `/for-doctors`). Backup URL: https://chamberly.ahdev.workers.dev
 
