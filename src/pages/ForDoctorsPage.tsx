@@ -45,19 +45,19 @@ function HeroVisual() {
       <div className="bg-white border border-ink-100 rounded-card shadow-card p-4 mb-3 animate-fade-in">
         <div className="flex items-center gap-3 mb-3">
           <div className="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
-            <span className="text-small font-bold text-brand-700">RA</span>
+            <span className="text-small font-bold text-brand-700">NA</span>
           </div>
           <div>
             <p className="text-small font-bold text-ink-900 leading-tight">
-              Dr Rahela Ahmed
+              Dr. Nomuna Ahmed (Demo)
             </p>
             <p className="text-small text-ink-400 leading-tight">
-              ENT Specialist · Chittagong
+              ENT Specialist · Chattogram
             </p>
           </div>
         </div>
         <div className="flex gap-1.5 flex-wrap">
-          {["Mon Dhaka", "Thu–Fri Ctg"].map((chip) => (
+          {["Sun · Tue · Thu", "Mon · Wed"].map((chip) => (
             <span
               key={chip}
               className="text-small bg-brand-50 text-brand-700 border border-brand-200 rounded-full px-2.5 py-0.5"

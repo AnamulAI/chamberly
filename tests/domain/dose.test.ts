@@ -248,3 +248,11 @@ describe('P4 – doseText is not ok for all-zero or empty input', () => {
     );
   });
 });
+
+describe('doseText duration guard', () => {
+  it('rejects a missing, zero, negative or fractional duration instead of guessing', () => {
+    for (const days of [0, -3, 2.5, Number.NaN, 400]) {
+      expect(doseText('1+0+1', 'after', days).ok).toBe(false);
+    }
+  });
+});

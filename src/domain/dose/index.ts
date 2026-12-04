@@ -107,6 +107,11 @@ export function doseText(
   const parsed = parseDose(input);
   if (!parsed.ok) return { ok: false, original: input };
 
+  // Duration must be a whole number of days between 1 and 365; never guess.
+  if (!Number.isInteger(days) || days < 1 || days > 365) {
+    return { ok: false, original: input };
+  }
+
   const { slots } = parsed;
 
   // All-zero is structurally valid to parse but semantically invalid
