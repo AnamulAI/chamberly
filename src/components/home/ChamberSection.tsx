@@ -1,0 +1,187 @@
+import { Link } from "react-router-dom";
+import { MapPin, Phone, Clock, Users } from "lucide-react";
+import { useI18n } from "../../i18n";
+import { toBengaliDigits, formatTimeRange } from "../../domain/format";
+import { useReveal } from "../motion/useReveal";
+import WeekStrip from "./WeekStrip";
+import Button from "../ui/Button";
+import type { Chamber, ChamberSchedule } from "../../lib/db/doctors";
+
+interface ChamberData {
+  chamber: Chamber;
+  schedules: ChamberSchedule[];
+  openSessionId: string | null;
+}
+
+interface Props {
+  chambers: ChamberData[];
+}
+
+export default function ChamberSection({ chambers }: Props) {
+  const { t } = useI18n();
+  const headerRef = useReveal();
+
+  if (chambers.length === 0) return null;
+
+  return (
+    <section id="chambers" className="bg-brand-50 py-16 md:py-24">
+      <div className="max-w-content mx-auto px-4">
+        <div ref={headerRef} className="reveal text-center mb-12">
+          <p className="text-small font-bold text-brand-600 uppercase tracking-widest mb-2">
+            {t.chambersEyebrow}
+          </p>
+          <h2 className="text-h1 font-bold text-ink-900">{t.chamberSectionTitle}</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {chambers.map(({ chamber, schedules, openSessionId }, i) => (
+            <ChamberCard
+              key={chamber.id}
+              chamber={chamber}
+              schedules={schedules}
+              openSessionId={openSessionId}
+              delay={i * 80}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ChamberCard({
+  chamber,
+  schedules,
+  openSessionId,
+  delay,
+}: ChamberData & { delay: number }) {
+  const { lang, t } = useI18n();
+  const ref = useReveal();
+  const bn = lang === "bn";
+
+  const scheduledDays = new Set(schedules.map((s) => s.weekday));
+
+  function fmtFee(amount: number) {
+    return bn ? `${t.taka}${toBengaliDigits(String(amount))}` : `${t.taka}${amount}`;
+  }
+
+  return (
+    <div
+      ref={ref}
+      className="reveal bg-white rounded-card border border-ink-100 shadow-card overflow-hidden hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200"
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {/* Header band */}
+      <div className="bg-gradient-to-r from-brand-700 to-brand-600 px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-h2 font-bold text-white">{chamber.name}</h3>
+          {openSessionId && (
+            <span className="inline-flex items-center gap-1.5 mt-1 text-small font-semibold text-brand-100">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-300 animate-pulse-dot" aria-hidden="true" />
+              {lang === "bn" ? "আজ খোলা" : "Open today"}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="px-5 py-5 space-y-5">
+        {/* Address + phone */}
+        <div className="space-y-1.5">
+          <div className="flex gap-2 items-start text-small text-ink-600">
+            <MapPin size={15} strokeWidth={1.75} className="text-ink-400 mt-0.5 shrink-0" aria-hidden="true" />
+            <span>
+              {chamber.address}
+              {chamber.room && `, ${chamber.room}`}
+            </span>
+          </div>
+          {chamber.phone && (
+            <div className="flex gap-2 items-center text-small">
+              <Phone size={15} strokeWidth={1.75} className="text-ink-400 shrink-0" aria-hidden="true" />
+              <a
+                href={`tel:${chamber.phone}`}
+                className="text-brand-600 font-semibold hover:underline tabular"
+              >
+                {bn ? toBengaliDigits(chamber.phone) : chamber.phone}
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* Week strip */}
+        <WeekStrip scheduledDays={scheduledDays} />
+
+        {/* Schedule rows */}
+        {schedules.length > 0 && (
+          <div className="space-y-1.5">
+            {schedules.map((s) => (
+              <div key={s.id} className="flex items-center gap-2 text-small text-ink-600">
+                <Clock size={14} strokeWidth={1.75} className="text-ink-400 shrink-0" aria-hidden="true" />
+                <span>
+                  {formatTimeRange(s.start_time.slice(0, 5), s.end_time.slice(0, 5), lang)}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Fees table */}
+        <div className="border border-ink-100 rounded-btn overflow-hidden">
+          <table className="w-full text-small">
+            <tbody>
+              <FeeRow label={t.newFeeLabel} value={fmtFee(chamber.new_fee)} />
+              <FeeRow label={t.followupFeeLabel} value={fmtFee(chamber.followup_fee)} shade />
+              {chamber.report_fee !== null && (
+                <FeeRow label={t.reportFeeLabel} value={fmtFee(chamber.report_fee)} />
+              )}
+              <FeeRow
+                label={t.followupValidityLabel}
+                value={bn
+                  ? `${toBengaliDigits(String(chamber.followup_days))} ${t.followupValidityDays}`
+                  : `${chamber.followup_days} ${t.followupValidityDays}`}
+                shade={chamber.report_fee === null}
+              />
+            </tbody>
+          </table>
+        </div>
+
+        {/* Capacity */}
+        <div className="flex gap-2 items-center text-small text-ink-500">
+          <Users size={14} strokeWidth={1.75} className="text-ink-400 shrink-0" aria-hidden="true" />
+          <span>
+            {t.dailyCapLabel}:{" "}
+            <span className="font-bold text-ink-700 tabular">
+              {bn
+                ? `${toBengaliDigits(String(chamber.daily_cap))} ${t.dailyCapUnit}`
+                : `${chamber.daily_cap} ${t.dailyCapUnit}`}
+            </span>
+          </span>
+        </div>
+
+        {/* Action buttons */}
+        <div className="flex gap-3 pt-1">
+          <Link to={`/book/${chamber.id}`} className="flex-1">
+            <Button variant="primary" className="w-full">
+              {t.chamberBookAction}
+            </Button>
+          </Link>
+          {openSessionId && (
+            <Link to={`/q/${openSessionId}`} className="flex-1">
+              <Button variant="secondary" className="w-full">
+                {t.chamberQueueAction}
+              </Button>
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FeeRow({ label, value, shade = false }: { label: string; value: string; shade?: boolean }) {
+  return (
+    <tr className={shade ? "bg-ink-50/60" : "bg-white"}>
+      <td className="px-3 py-2 text-ink-500 border-b border-ink-100 last:border-0">{label}</td>
+      <td className="px-3 py-2 text-ink-800 font-bold tabular border-b border-ink-100 last:border-0 text-right">{value}</td>
+    </tr>
+  );
+}

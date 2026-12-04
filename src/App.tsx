@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import DoctorPage from "./pages/public/DoctorPage";
+import AboutPage from "./pages/public/AboutPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import QueuePage from "./pages/public/QueuePage";
@@ -15,6 +16,9 @@ export default function App() {
       <Routes>
         {/* Doctor public page */}
         <Route path="/" element={<DoctorPage />} />
+
+        {/* About page */}
+        <Route path="/about" element={<AboutPage />} />
 
         {/* Demo hub */}
         <Route path="/demo" element={<HomePage />} />

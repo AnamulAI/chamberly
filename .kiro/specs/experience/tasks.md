@@ -10,10 +10,10 @@
   - [x] 1.4 `scripts/check-i18n.mjs`, `check:i18n` script and the `check-i18n` Kiro hook; fix any missing keys it finds
     - _Requirements: R7.3_
 
-- [ ] 2. Doctor website
-  - [ ] 2.1 Doctor home `/`: HeroSection with avatar and TodayCard (live, 5 s), TrustRow, HowItWorks, ServicesGrid, Chambers with WeekStrip, Faq, About teaser; scroll reveal and hover lift
+- [x] 2. Doctor website
+  - [x] 2.1 Doctor home `/`: HeroSection with avatar and TodayCard (live, 5 s), TrustRow, HowItWorks, ServicesGrid, Chambers with WeekStrip, Faq, About teaser; scroll reveal and hover lift
     - _Requirements: R2, R7.1_
-  - [ ] 2.2 About page `/about` with avatar, about text, education timeline, expertise, languages, BMDC, sample label and call to action
+  - [x] 2.2 About page `/about` with avatar, about text, education timeline, expertise, languages, BMDC, sample label and call to action
     - _Requirements: R3_
 
 - [ ] 3. Patient journey

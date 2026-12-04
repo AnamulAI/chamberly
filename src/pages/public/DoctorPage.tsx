@@ -2,11 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n';
 import PageShell from '../../components/ui/PageShell';
-import DoctorHero from '../../components/DoctorHero';
-import ChamberCard from '../../components/ChamberCard';
 import DocumentHead from '../../components/DocumentHead';
 import SiteHeader from '../../components/layout/SiteHeader';
 import SiteFooter from '../../components/layout/SiteFooter';
+import HeroSection from '../../components/home/HeroSection';
+import TrustRow from '../../components/home/TrustRow';
+import HowItWorks from '../../components/home/HowItWorks';
+import ServicesGrid from '../../components/home/ServicesGrid';
+import ChamberSection from '../../components/home/ChamberSection';
+import FaqAccordion from '../../components/home/FaqAccordion';
+import AboutTeaser from '../../components/home/AboutTeaser';
 import {
   getDoctorBySlug,
   getChambersByDoctor,
@@ -25,10 +30,10 @@ interface ChamberData {
 
 function LoadingSkeleton() {
   return (
-    <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading">
+    <div className="max-w-content mx-auto px-4 py-16 space-y-8 animate-pulse" aria-busy="true" aria-label="Loading">
+      <div className="bg-surface-card rounded-card border border-ink-100 h-72" />
+      <div className="bg-surface-card rounded-card border border-ink-100 h-24" />
       <div className="bg-surface-card rounded-card border border-ink-100 h-48" />
-      <div className="bg-surface-card rounded-card border border-ink-100 h-64" />
-      <div className="bg-surface-card rounded-card border border-ink-100 h-64" />
     </div>
   );
 }
@@ -103,6 +108,7 @@ export default function DoctorPage() {
   ];
 
   const firstChamberId = chambers[0]?.chamber.id;
+  const chamberIds = chambers.map(({ chamber }) => chamber.id);
   const monogram = doctor?.profile?.brand?.monogram ?? 'DR';
 
   const siteHeader = doctor ? (
@@ -112,7 +118,14 @@ export default function DoctorPage() {
       navItems={navItems}
       firstChamberId={firstChamberId}
     />
-  ) : undefined;
+  ) : (
+    // Minimal header while loading
+    <header className="sticky top-0 z-30 bg-surface-card border-b border-ink-100">
+      <div className="max-w-content mx-auto px-4 h-16 flex items-center">
+        <span className="text-h2 font-bold text-brand-600">Chamberly</span>
+      </div>
+    </header>
+  );
 
   const siteFooter = (
     <SiteFooter chambers={chambers.map(({ chamber }) => chamber)} />
@@ -122,51 +135,44 @@ export default function DoctorPage() {
     <PageShell bare header={siteHeader} footer={siteFooter}>
       <DocumentHead title={pageTitle} description={pageDescription} />
 
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        {loading ? (
-          <LoadingSkeleton />
-        ) : error ? (
+      {loading ? (
+        <LoadingSkeleton />
+      ) : error ? (
+        <div className="max-w-content mx-auto px-4 py-16">
           <div
             role="alert"
             className="bg-red-50 border border-red-200 text-red-700 rounded-card px-5 py-4 text-small text-center"
           >
             {error}
           </div>
-        ) : doctor ? (
-          <div>
-            <DoctorHero doctor={doctor} isDemo={doctor.slug === DEMO_SLUG} />
+        </div>
+      ) : doctor ? (
+        <>
+          <HeroSection
+            doctor={doctor}
+            isDemo={doctor.slug === DEMO_SLUG}
+            chamberIds={chamberIds}
+            firstChamberId={firstChamberId}
+            openSessionId={chambers.find((c) => c.openSessionId !== null)?.openSessionId ?? null}
+          />
+          <TrustRow />
+          <HowItWorks />
+          <ServicesGrid services={doctor.profile.services} />
+          <ChamberSection chambers={chambers} />
+          <FaqAccordion items={doctor.profile.faq} />
+          <AboutTeaser doctor={doctor} />
 
-            <h2 id="chambers" className="text-h2 font-bold text-ink-800 mb-4 mt-2">
-              {t.chamberSectionTitle}
-            </h2>
-
-            <div className="space-y-4">
-              {chambers.map(({ chamber, schedules, openSessionId }, i) => (
-                <div
-                  key={chamber.id}
-                  style={{ animationDelay: `${i * 60}ms` }}
-                >
-                  <ChamberCard
-                    chamber={chamber}
-                    schedules={schedules}
-                    openSessionId={openSessionId}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Demo hub link */}
-            <div className="mt-8 text-center">
-              <Link
-                to="/demo"
-                className="text-small text-ink-400 hover:text-brand-600 underline underline-offset-2 transition-colors"
-              >
-                {t.demoHubLink}
-              </Link>
-            </div>
+          {/* Demo hub link – small, unobtrusive */}
+          <div className="bg-surface py-6 text-center border-t border-ink-100">
+            <Link
+              to="/demo"
+              className="text-small text-ink-400 hover:text-brand-600 underline underline-offset-2 transition-colors"
+            >
+              {t.demoHubLink}
+            </Link>
           </div>
-        ) : null}
-      </div>
+        </>
+      ) : null}
     </PageShell>
   );
 }

@@ -24,7 +24,8 @@ export interface FaqItem {
 
 export interface EducationItem {
   degree: string;
-  institution: string;
+  /** Bilingual institute name from the profile jsonb */
+  institute: { bn: string; en: string };
   year?: number | string;
 }
 
@@ -37,7 +38,8 @@ export interface DoctorProfile {
   about: { bn: string; en: string };
   education: EducationItem[];
   services: ServiceItem[];
-  languages: string[];
+  /** Bilingual languages string, e.g. { bn: "বাংলা, ইংরেজি", en: "Bangla, English" } */
+  languages: { bn: string; en: string };
   faq: FaqItem[];
 }
 
@@ -72,7 +74,9 @@ export function parseDoctorProfile(raw: unknown): DoctorProfile {
     about: { bn: aboutRaw.bn ?? "", en: aboutRaw.en ?? "" },
     education: Array.isArray(p.education) ? (p.education as EducationItem[]) : [],
     services: Array.isArray(p.services) ? (p.services as ServiceItem[]) : [],
-    languages: Array.isArray(p.languages) ? (p.languages as string[]) : [],
+    languages: (typeof p.languages === "object" && p.languages !== null && !Array.isArray(p.languages))
+      ? (p.languages as { bn: string; en: string })
+      : { bn: "", en: "" },
     faq: Array.isArray(p.faq) ? (p.faq as FaqItem[]) : [],
   };
 }

@@ -106,5 +106,57 @@
   "statusInRoom": "In room",
   "statusDone": "Done",
   "statusAbsent": "Absent",
-  "statusReportOnly": "Report only"
+  "statusReportOnly": "Report only",
+
+  "heroBookButton": "Book a serial",
+  "heroQueueButton": "See today's live queue",
+  "todayCardTitle": "Today's chamber",
+  "todayCardNowServing": "Now serving",
+  "todayCardWaiting": "waiting",
+  "todayCardNoSession": "No chamber today",
+  "todayCardNextSession": "Next session",
+  "todayCardViewQueue": "View live queue",
+  "feesUpfront": "Fees shown upfront",
+
+  "trustTitle": "Why a fair serial?",
+  "trustFairQueue": "Fair queue",
+  "trustFairQueueDesc": "No one can go ahead without a written reason, visible to everyone.",
+  "trustSms": "SMS for any phone",
+  "trustSmsDesc": "No smartphone needed. You get a plain SMS when your turn is near.",
+  "trustFees": "Fees known upfront",
+  "trustFeesDesc": "New patient, follow-up and report fees are always visible on each chamber card.",
+
+  "howItWorksEyebrow": "How it works",
+  "howItWorksTitle": "How the serial works",
+  "howStep1Title": "Book your serial",
+  "howStep1Desc": "Book online or by phone. You get a token number right away.",
+  "howStep2Title": "Get an SMS",
+  "howStep2Desc": "An SMS confirms your booking. Another one arrives when your turn is close.",
+  "howStep3Title": "Watch the live queue",
+  "howStep3Desc": "See which number is being served now. You'll know when to leave home.",
+  "howStep4Title": "Every reorder shows a reason",
+  "howStep4Desc": "If a patient is called earlier, the written reason is shown to everyone.",
+
+  "servicesTitle": "Services",
+  "servicesEyebrow": "What we treat",
+
+  "chambersEyebrow": "Chambers",
+  "weekStripToday": "Today",
+  "chamberBookAction": "Book a serial",
+  "chamberQueueAction": "Live queue",
+  "chamberHoursLabel": "Hours",
+
+  "faqTitle": "Common questions",
+  "faqEyebrow": "FAQ",
+
+  "aboutTeaserEyebrow": "About",
+  "aboutTeaserTitle": "About the doctor",
+  "aboutTeaserLink": "Read full profile →",
+
+  "aboutPageTitle": "About",
+  "aboutPageEyebrow": "About the doctor",
+  "educationTitle": "Education",
+  "languagesLabel": "Languages",
+  "aboutBookCta": "Book a serial",
+  "aboutBackLink": "Back to home"
 }

@@ -106,5 +106,57 @@
   "statusInRoom": "কক্ষে",
   "statusDone": "শেষ",
   "statusAbsent": "অনুপস্থিত",
-  "statusReportOnly": "শুধু রিপোর্ট"
+  "statusReportOnly": "শুধু রিপোর্ট",
+
+  "heroBookButton": "সিরিয়াল নিন",
+  "heroQueueButton": "আজকের লাইভ সিরিয়াল",
+  "todayCardTitle": "আজকের চেম্বার",
+  "todayCardNowServing": "এখন সেবা",
+  "todayCardWaiting": "অপেক্ষারত",
+  "todayCardNoSession": "আজ চেম্বার নেই",
+  "todayCardNextSession": "পরের দিন",
+  "todayCardViewQueue": "লাইভ সিরিয়াল দেখুন",
+  "feesUpfront": "ফি আগেই জানানো হয়",
+
+  "trustTitle": "কেন স্বচ্ছ সিরিয়াল?",
+  "trustFairQueue": "ন্যায্য সিরিয়াল",
+  "trustFairQueueDesc": "কারণ ছাড়া কেউ আগে যেতে পারে না। প্রতিটি পরিবর্তনের কারণ সবাই দেখতে পায়।",
+  "trustSms": "যেকোনো ফোনে SMS",
+  "trustSmsDesc": "স্মার্টফোন লাগবে না। পালা কাছে এলে সাধারণ SMS আসবে।",
+  "trustFees": "ফি আগে থেকেই জানা",
+  "trustFeesDesc": "নতুন রোগী, ফলো-আপ ও রিপোর্টের ফি চেম্বার কার্ডে সবসময় দেখা যায়।",
+
+  "howItWorksEyebrow": "কীভাবে কাজ করে",
+  "howItWorksTitle": "সিরিয়াল কীভাবে চলে",
+  "howStep1Title": "সিরিয়াল নিন",
+  "howStep1Desc": "অনলাইনে বা ফোনে সিরিয়াল নিন। সাথে সাথে টোকেন নম্বর পাবেন।",
+  "howStep2Title": "SMS পান",
+  "howStep2Desc": "বুকিং নিশ্চিত হওয়ার পর SMS আসবে। পালা কাছে এলে আবার SMS পাবেন।",
+  "howStep3Title": "লাইভ সিরিয়াল দেখুন",
+  "howStep3Desc": "লাইভ পেজে দেখুন এখন কত নম্বর চলছে। ঘরে বসেই বোঝা যাবে কখন যেতে হবে।",
+  "howStep4Title": "কারণ সহ পরিবর্তন",
+  "howStep4Desc": "যদি কোনো রোগীকে আগে ডাকা হয়, লিখিত কারণ সবাই দেখতে পাবে।",
+
+  "servicesTitle": "সেবাসমূহ",
+  "servicesEyebrow": "আমরা যা দেখি",
+
+  "chambersEyebrow": "চেম্বার",
+  "weekStripToday": "আজ",
+  "chamberBookAction": "সিরিয়াল নিন",
+  "chamberQueueAction": "লাইভ সিরিয়াল",
+  "chamberHoursLabel": "সময়",
+
+  "faqTitle": "সাধারণ প্রশ্ন",
+  "faqEyebrow": "FAQ",
+
+  "aboutTeaserEyebrow": "পরিচিতি",
+  "aboutTeaserTitle": "ডাক্তার সম্পর্কে",
+  "aboutTeaserLink": "বিস্তারিত দেখুন →",
+
+  "aboutPageTitle": "পরিচিতি",
+  "aboutPageEyebrow": "আমার সম্পর্কে",
+  "educationTitle": "শিক্ষাগত যোগ্যতা",
+  "languagesLabel": "ভাষা",
+  "aboutBookCta": "সিরিয়াল নিন",
+  "aboutBackLink": "মূল পাতায় ফিরুন"
 }
