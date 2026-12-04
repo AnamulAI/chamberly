@@ -32,7 +32,7 @@ begin
   end if;
 
   insert into doctors (owner_id, slug, name_bn, name_en, title, bmdc_no, bio, degrees, expertise, experience_years, assistant_phone)
-  values (v_doc_user, 'demo-doctor', 'ডা. নমুনা আহমেদ', 'Dr. Nomuna Ahmed (Demo)',
+  values (v_doc_user, 'demo-doctor', 'ডা. নমুন আহমেদ', 'Dr. Nomun Ahmed (Demo)',
           'ENT Specialist (fictional demo profile)', 'DEMO-00000',
           'This is a fictional profile used to demonstrate Chamberly. It is not a real doctor.',
           '["MBBS (demo)", "FCPS ENT (demo)"]'::jsonb,

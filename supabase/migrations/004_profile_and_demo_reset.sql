@@ -11,8 +11,8 @@ update doctors set profile = $json$
   },
   "title": { "bn": "নাক, কান ও গলা রোগ বিশেষজ্ঞ (নমুনা প্রোফাইল)", "en": "ENT Specialist (sample profile)" },
   "about": {
-    "bn": "ডা. নমুনা আহমেদ একজন কাল্পনিক নাক, কান ও গলা রোগ বিশেষজ্ঞ, যাঁকে দিয়ে Chamberly কীভাবে কাজ করে তা দেখানো হয়েছে। তিনি চট্টগ্রামের দুটি চেম্বারে রোগী দেখেন। তাঁর চেম্বারে সিরিয়াল চলে বুকিংয়ের ক্রমে, আর কোনো রোগীকে আগে ডাকলে তার কারণ সবাই দেখতে পায়।",
-    "en": "Dr. Nomuna Ahmed is a fictional ENT specialist used to show how Chamberly works. She sees patients in two chambers in Chattogram. Her serial follows booking order, and if a patient is called earlier, everyone can see the reason."
+    "bn": "ডা. নমুন আহমেদ একজন কাল্পনিক নাক, কান ও গলা রোগ বিশেষজ্ঞ, যাঁকে দিয়ে Chamberly কীভাবে কাজ করে তা দেখানো হয়েছে। তিনি চট্টগ্রামের দুটি চেম্বারে রোগী দেখেন। তাঁর চেম্বারে সিরিয়াল চলে বুকিংয়ের ক্রমে, আর কোনো রোগীকে আগে ডাকলে তার কারণ সবাই দেখতে পায়।",
+    "en": "Dr. Nomun Ahmed is a fictional ENT specialist used to show how Chamberly works. He sees patients in two chambers in Chattogram. His serial follows booking order, and if a patient is called earlier, everyone can see the reason."
   },
   "education": [
     { "degree": "MBBS", "institute": { "bn": "নমুনা মেডিকেল কলেজ", "en": "Sample Medical College" }, "year": 2012 },

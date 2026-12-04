@@ -49,7 +49,7 @@ function HeroVisual() {
           </div>
           <div>
             <p className="text-small font-bold text-ink-900 leading-tight">
-              Dr. Nomuna Ahmed (Demo)
+              Dr. Nomun Ahmed (Demo)
             </p>
             <p className="text-small text-ink-400 leading-tight">
               ENT Specialist · Chattogram
