@@ -1,40 +1,82 @@
 # Chamberly
 
-A doctor-owned personal-brand website plus a transparent "fair queue" digital chamber for specialist doctors in Bangladesh.
+A doctor's own website plus a **fair, transparent patient queue** for specialist doctors in Bangladesh.
 
-Built with [Kiro](https://kiro.dev) for the Kiroween 2026 hackathon. Licensed under the MIT License.
+Built with [Kiro](https://kiro.dev) for the Kiroween 2026 hackathon (Frankenstein category). MIT licensed. All data in this project is fictional.
 
-> Status: work in progress. This README will be completed before submission.
+**Live demo:** https://chamberly.ahdev.workers.dev (start at `/demo`)
 
-## The idea
+## The problem
 
-A patient in a chamber takes a paper serial and waits without knowing their place in the line. Chamberly makes the queue visible:
+In a doctor's chamber a patient takes a paper serial and waits, not knowing their place. Nobody can tell if someone was let in ahead of them, or why. Patients with basic phones get no updates at all.
 
-- Public live queue with masked names (no phone numbers shown).
-- Fair queue: any reordering needs a written reason, kept in an append-only log.
-- Simulated SMS "push" for patients with basic phones (demo only: messages appear in a demo phone panel; no real SMS is sent).
-- Assistant mobile view and a prescription page that prints on a pre-printed pad.
+## What Chamberly does
 
-All data in this project is fictional.
+- **Doctor's own page** (`/`): profile, chambers, schedule and fees. Bengali by default, English toggle. No reviews or ratings.
+- **Book a serial** (`/book/:chamberId`): name and phone, instant token number.
+- **Public live queue** (`/q/:sessionId`): token numbers and **masked names only** (no phone numbers), refreshed every 5 seconds.
+- **Fair queue:** any change of order needs a written reason. The reason is shown publicly as "Moved ahead", and every change is kept in an **append-only log** (the database refuses edits and deletes).
+- **Assistant view** (`/assistant/:sessionId`, login required): move patients through the states (waiting, in room, done, absent, report only), move a patient up with a reason, send a delay notice.
+- **Simulated SMS "push"** for patients with basic phones: when a turn is near, a message is written to an outbox and shown on a **demo phone panel** (`/demo/sms/:sessionId`). **No real SMS is sent.** It is always labelled "Simulated".
 
-## How Kiro is used
+## Testing instructions for judges (about 5 minutes)
 
-The `.kiro/` folder at the root of this repository holds the Kiro work:
+Everything is fictional. No sign-up is needed for steps 1 to 3.
 
-- `.kiro/steering/` — product, tech, structure and medical-safety rules that guide every Kiro session.
-- `.kiro/specs/` — requirements, design and tasks for each feature (starting with `fair-queue`).
-- `.kiro/hooks/` — agent hooks (added during the build).
+1. Open https://chamberly.ahdev.workers.dev. This is the doctor's page. Try the English / Bengali toggle.
+2. Open the **Demo hub** link at the bottom (or go to `/demo`). It lists the open demo session with four buttons.
+3. Click **Book a slot**, enter any fictional name and a phone like `01700000999`, confirm. You get a token number.
+4. Click **Live queue**. You see the token, masked names, and the patient who was moved ahead with the public reason.
+5. Click **Staff login** and sign in with the demo account:
+   - Email: `demo.assistant@chamberly.example`
+   - Password: `ChamberlyDemo-7Qk4x`
+6. In the Assistant view:
+   - Press **Move up** on a waiting patient, choose who they go before, and try an **empty reason**: it is refused. Enter a reason and confirm.
+   - Open **Live queue** in another tab: the row moves and shows "Moved ahead" with the reason.
+   - Mark the person "In room" as **Done**, then check **Demo phone** (`/demo/sms/...`): "Turn approaching" messages appear for the next patients. These are simulated.
+7. The demo data can be changed by other testers. If it looks odd, it is reset regularly.
 
-## Database
+The demo accounts only have access to the fictional demo chambers.
 
-`supabase/migrations/001_schema.sql` creates the schema, row level security and the booking function.
+## How Kiro was used
 
-`supabase/seed.sql` adds fictional demo data. Before running it, create two users in Supabase Authentication: `demo.doctor@chamberly.example` and `demo.assistant@chamberly.example`.
+The `.kiro/` folder is part of this repository.
 
-## Testing instructions for judges
+- **Steering** (`.kiro/steering/`): `product`, `tech`, `structure`, `medical-safety` and `design`. They apply to every session. For example, `design.md` defines the colour tokens, fonts, motion rules and quality bar, and `medical-safety.md` keeps the app away from clinical decisions.
+- **Specs** (`.kiro/specs/`): `fair-queue` and `doctor-page` were built task by task from requirements, design and tasks (the Start task workflow). `prescription` is specified but not built yet (see roadmap).
+- **Hooks** (`.kiro/hooks/`): run the domain tests on every save, review database migrations, and check medical-safety rules.
+- **Property-based tests** (fast-check): the queue rules (ordering, masking, reasoned moves, ETA) and the formatting helpers have properties that hold for any input. 39 tests pass.
 
-To be added before submission: live URL, demo login, and steps to try the queue (in English).
+Honesty note: the steering files and specs were drafted with help from Claude (Anthropic's assistant) and then used in Kiro. The application code was written and tested inside Kiro. The database schema and seed SQL were drafted outside Kiro and run in Supabase.
+
+## Tech
+
+React 18, Vite, TypeScript (strict), Tailwind CSS. Supabase (Postgres, row level security, Auth). Deployed on Cloudflare Workers (static assets).
+
+- Domain rules are pure functions in `src/domain/` with tests in `tests/`.
+- All database access is in `src/lib/db/`. The browser uses only the **publishable** key. No secret key is used anywhere.
+- The public queue reads a database view with masked names. Reordering is an atomic, logged action.
+- SMS goes through a `SmsProvider` interface. The only provider is a simulated one, so a real gateway can be added later without changing the app.
+
+## Run it yourself
+
+```bash
+git clone https://github.com/AnamulAI/chamberly
+cd chamberly
+npm install
+cp .env.example .env.local   # then fill in your Supabase URL and publishable key
+npm run dev
+npm test
+```
+
+Database: create a Supabase project, run `supabase/migrations/001`, `002`, `003` in the SQL editor, create the two demo users in Authentication (`demo.doctor@...` and `demo.assistant@...`), then run `supabase/seed.sql`. To reset the demo queue at any time, run `supabase/reset_demo.sql`.
+
+## Roadmap
+
+- Prescription page for ENT with deterministic Bengali dose text, printed on a pre-printed pad (specified in `.kiro/specs/prescription`, not built in this version).
+- A real SMS gateway behind the existing `SmsProvider` interface.
+- Per-doctor sign-up and custom domains.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
