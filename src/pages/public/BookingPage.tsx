@@ -504,7 +504,10 @@ export default function BookingPage() {
     const dateDisplay = formatIsoDateDisplay(selectedSession.session_date, lang);
     const timeDisplay = formatStartTime(selectedSession.start_time.slice(0, 5), lang);
     const futureDateNote = t.bookingFutureNote
-      .replace("{date}", bn ? toBengaliDigits(selectedSession.session_date) : selectedSession.session_date)
+      .replace(
+        "{date}",
+        `${slotDayLabel(selectedSession.session_date, lang, t as Record<string, string>)}, ${formatIsoDateDisplay(selectedSession.session_date, lang)}`,
+      )
       .replace("{time}", timeDisplay);
 
     return (
@@ -882,7 +885,8 @@ export default function BookingPage() {
                 <div className="bg-gradient-to-r from-brand-700 to-brand-600 px-5 py-4">
                   <h2 className="text-h2 font-bold text-white">{selectedSession.chamber_name}</h2>
                   <p className="text-small text-brand-100 mt-0.5">
-                    {selectedSession.session_date}
+                    {slotDayLabel(selectedSession.session_date, lang, t as Record<string, string>)},{" "}
+                    {formatIsoDateDisplay(selectedSession.session_date, lang)}
                   </p>
                 </div>
                 <div className="px-5 py-4 space-y-3">

@@ -16,6 +16,25 @@ begin
    where d.slug = 'demo-doctor' and c.name = 'Demo Chamber One';
   if v_ch1 is null then raise exception 'demo_not_found'; end if;
 
+  -- Clear testers' bookings in on-demand (scheduled) sessions of the demo doctor's chambers.
+  delete from sms_outbox where session_id in (
+    select s.id from sessions s join chambers c on c.id = s.chamber_id
+    join doctors d on d.id = c.doctor_id
+    where d.slug = 'demo-doctor' and s.status = 'scheduled');
+  alter table queue_events disable trigger queue_events_append_only;
+  delete from queue_events where session_id in (
+    select s.id from sessions s join chambers c on c.id = s.chamber_id
+    join doctors d on d.id = c.doctor_id
+    where d.slug = 'demo-doctor' and s.status = 'scheduled');
+  alter table queue_events enable trigger queue_events_append_only;
+  delete from appointments where session_id in (
+    select s.id from sessions s join chambers c on c.id = s.chamber_id
+    join doctors d on d.id = c.doctor_id
+    where d.slug = 'demo-doctor' and s.status = 'scheduled');
+  delete from sessions s using chambers c, doctors d
+   where c.id = s.chamber_id and d.id = c.doctor_id
+     and d.slug = 'demo-doctor' and s.status = 'scheduled';
+
   select id into v_sess from sessions
    where chamber_id = v_ch1 and status in ('open', 'closed')
    order by session_date desc limit 1;
