@@ -133,7 +133,7 @@ export default function HeroSection({ doctor, isDemo, chamberIds, firstChamberId
 
               {/* Avatar */}
               <div className="relative z-10 drop-shadow-xl animate-fade-in" style={{ animationDelay: "120ms" }}>
-                <DoctorAvatar size={280} />
+                <DoctorAvatar size={280} photoUrl={doctor.photo_url} />
               </div>
 
               {/* TodayCard — in normal flow just below the avatar, so a taller card

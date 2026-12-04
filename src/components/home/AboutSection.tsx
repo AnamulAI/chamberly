@@ -63,7 +63,7 @@ export default function AboutSection({ doctor, firstChamberId }: Props) {
             />
 
             <div className="relative">
-              <DoctorAvatar size={220} />
+              <DoctorAvatar size={220} photoUrl={doctor.photo_url} />
 
               {/* Badge: experience */}
               {doctor.experience_years !== null && (

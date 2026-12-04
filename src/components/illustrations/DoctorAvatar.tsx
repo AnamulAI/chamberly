@@ -4,12 +4,33 @@
  * No real person. No photo.
  */
 
+import { useState } from "react";
+
 interface Props {
   size?: number;
   className?: string;
+  /** Optional photo (doctors.photo_url). Falls back to the illustration if missing or broken. */
+  photoUrl?: string | null;
 }
 
-export default function DoctorAvatar({ size = 200, className = "" }: Props) {
+export default function DoctorAvatar({ size = 200, className = "", photoUrl = null }: Props) {
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  if (photoUrl && !photoFailed) {
+    return (
+      <img
+        src={photoUrl}
+        alt="AI-generated sample photo of the fictional demo doctor"
+        width={size}
+        height={size}
+        loading="eager"
+        onError={() => setPhotoFailed(true)}
+        className={`rounded-full object-cover object-top ring-4 ring-white shadow-card-hover bg-brand-50 ${className}`}
+        style={{ width: size, height: size }}
+      />
+    );
+  }
+
   return (
     <svg
       width={size}
