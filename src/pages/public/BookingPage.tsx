@@ -23,6 +23,8 @@ import type { BookingResult } from "../../lib/db/queue";
 import type { SessionWithChamber } from "../../lib/db/sessions";
 import type { Chamber, ChamberSchedule } from "../../lib/db/doctors";
 import type { UpcomingSlot } from "../../lib/db/slots";
+import { useDoctorBrand } from "../../lib/useDoctorBrand";
+import { useDemoLinks } from "../../lib/demoLinks";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -299,9 +301,9 @@ export default function BookingPage() {
   const [resolvingSession, setResolvingSession] = useState(false);
   const [resolveError, setResolveError] = useState<string | null>(null);
 
-  // Doctor name/monogram for the header
-  const [doctorName] = useState("Chamberly");
-  const [monogram] = useState("DR");
+  // Doctor brand for the header and footer (same as the doctor home page)
+  const brand = useDoctorBrand();
+  const demoLinks = useDemoLinks();
   const [doctorId, setDoctorId] = useState<string | null>(null);
 
   // ── Load chamber + slots ───────────────────────────────────────────────
@@ -462,18 +464,23 @@ export default function BookingPage() {
     { label: bn ? "মূল পাতা" : "Home", to: "/" },
     { label: bn ? "পরিচিতি" : "About", to: "/#about" },
     { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
+    { label: bn ? "লাইভ কিউ" : "Live Queue", to: demoLinks.queue },
   ];
+  const brandName = brand ? (bn ? brand.doctor.name_bn : brand.doctor.name_en) : "";
+  const brandMonogram = brand?.doctor.profile?.brand?.monogram ?? "";
 
   const siteHeader = (
     <SiteHeader
-      doctorName={doctorName}
-      monogram={monogram}
+      doctorName={brandName}
+      monogram={brandMonogram}
       navItems={navItems}
       firstChamberId={chamberId}
     />
   );
 
-  const siteFooter = <SiteFooter chambers={chamber ? [chamber] : []} />;
+  const siteFooter = (
+    <SiteFooter doctor={brand?.doctor ?? null} chambers={brand?.chambers ?? (chamber ? [chamber] : [])} />
+  );
 
   // ── Success confirmation ───────────────────────────────────────────────
 

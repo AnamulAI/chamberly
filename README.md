@@ -36,7 +36,9 @@ Everything is fictional. No sign-up is needed for steps 1 to 3.
    - Press **Move up** on a waiting patient, choose who they go before, and try an **empty reason**: it is refused. Enter a reason and confirm.
    - Open **Live queue** in another tab: the row moves and shows "Moved ahead" with the reason.
    - Mark the patient who is currently "In room" as **Done**, then check **Demo phone** (`/demo/sms/...`): "Turn approaching" messages appear for the next patients. These are simulated.
-7. The demo data can be changed by other testers. If it looks odd, it is reset regularly.
+7. The demo data can be changed by other testers. It resets automatically every night at 00:00 Bangladesh time (a database job), and staff can press **Reset demo** in the assistant view at any time.
+8. Advance booking: on the doctor page, press **Book a serial** on Demo Chamber Two. You can pick its next day, or a slot at the doctor's other chamber.
+9. On the live queue, type your token in **Find my serial** to see how many patients are ahead and your estimated time. The banner at the top shows whether the doctor is in the chamber or running late.
 
 The demo accounts only have access to the fictional demo chambers.
 
@@ -71,7 +73,7 @@ npm run dev
 npm test
 ```
 
-Database: create a Supabase project, run `supabase/migrations/001`, `002`, `003` in the SQL editor, create the two demo users in Authentication (`demo.doctor@...` and `demo.assistant@...`), then run `supabase/seed.sql`. To reset the demo queue at any time, run `supabase/reset_demo.sql`.
+Database: create a Supabase project, run `supabase/migrations/001` to `006` in order in the SQL editor, create the two demo users in Authentication (`demo.doctor@...` and `demo.assistant@...`), then run `supabase/seed.sql`. To reset the demo queue at any time, run `supabase/reset_demo.sql`.
 
 ## Roadmap
 

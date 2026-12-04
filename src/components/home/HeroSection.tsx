@@ -119,7 +119,7 @@ export default function HeroSection({ doctor, isDemo, chamberIds, firstChamberId
               Padding-bottom makes room for the TodayCard below the circle.
               Padding-top / padding-right give the fees badge room top-right.
             */}
-            <div className="relative pt-10 pb-36 sm:pb-40 px-6 md:px-8" style={{ animationDelay: "80ms" }}>
+            <div className="relative pt-10 pb-2 px-6 md:px-8" style={{ animationDelay: "80ms" }}>
               {/* Teal blob behind avatar */}
               <div
                 aria-hidden="true"
@@ -136,9 +136,10 @@ export default function HeroSection({ doctor, isDemo, chamberIds, firstChamberId
                 <DoctorAvatar size={280} />
               </div>
 
-              {/* Floating TodayCard — sits below the avatar circle, left-aligned */}
+              {/* TodayCard — in normal flow just below the avatar, so a taller card
+                  (status banner) never covers the avatar */}
               <div
-                className="absolute bottom-0 left-0 z-20 w-56 sm:w-60 animate-slide-up shadow-card-hover"
+                className="relative z-20 -mt-4 mx-auto md:ml-0 md:-ml-2 w-64 animate-slide-up shadow-card-hover rounded-card"
                 style={{ animationDelay: "250ms" }}
               >
                 <TodayCard chamberIds={chamberIds} />

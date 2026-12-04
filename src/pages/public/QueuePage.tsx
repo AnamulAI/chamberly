@@ -18,6 +18,8 @@ import SessionStatusBanner from "../../components/ui/SessionStatusBanner";
 import type { PublicQueueEntry } from "../../lib/db/queue";
 import type { Chamber } from "../../lib/db/doctors";
 import type { SessionWithChamber, SessionStatus } from "../../lib/db/sessions";
+import { useDoctorBrand } from "../../lib/useDoctorBrand";
+import { useDemoLinks } from "../../lib/demoLinks";
 
 const POLL_INTERVAL_MS = 5_000;
 const AVG_MIN_FALLBACK = 15;
@@ -435,6 +437,8 @@ export default function QueuePage() {
   const [searchParams] = useSearchParams();
   const { lang, t } = useI18n();
   const { secs, reset } = useSeconds();
+  const brand = useDoctorBrand();
+  const demoLinks = useDemoLinks();
   const bn = lang === "bn";
 
   const [entries, setEntries] = useState<PublicQueueEntry[]>([]);
@@ -584,18 +588,23 @@ export default function QueuePage() {
     { label: bn ? "মূল পাতা" : "Home", to: "/" },
     { label: bn ? "পরিচিতি" : "About", to: "/#about" },
     { label: bn ? "চেম্বার" : "Chambers", to: "/#chambers" },
+    { label: bn ? "লাইভ কিউ" : "Live Queue", to: demoLinks.queue },
   ];
+  const brandName = brand ? (bn ? brand.doctor.name_bn : brand.doctor.name_en) : "";
+  const brandMonogram = brand?.doctor.profile?.brand?.monogram ?? "";
 
   const siteHeader = (
     <SiteHeader
-      doctorName="Chamberly"
-      monogram="DR"
+      doctorName={brandName}
+      monogram={brandMonogram}
       navItems={navItems}
       firstChamberId={session?.chamber_id}
     />
   );
 
-  const siteFooter = <SiteFooter chambers={chamber ? [chamber] : []} />;
+  const siteFooter = (
+    <SiteFooter doctor={brand?.doctor ?? null} chambers={brand?.chambers ?? (chamber ? [chamber] : [])} />
+  );
 
   return (
     <PageShell header={siteHeader} footer={siteFooter}>
