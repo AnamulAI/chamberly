@@ -19,6 +19,7 @@ In a doctor's chamber a patient takes a paper serial and waits, not knowing thei
 - **Public live queue** (`/q/:sessionId`): token numbers and **masked names only** (no phone numbers), refreshed every 5 seconds.
 - **Fair queue:** any change of order needs a written reason. The reason is shown publicly as "Moved ahead", and every change is kept in an **append-only log** (the database refuses edits and deletes).
 - **Assistant view** (`/assistant/:sessionId`, login required): move patients through the states (waiting, in room, done, absent, report only), move a patient up with a reason, send a delay notice.
+- **Readable prescription** (`/assistant/:sessionId/rx/:appointmentId`, staff only): the doctor types dose shorthand such as `1+0+1`, and Chamberly prints it in plain Bengali, for example "সকালে ১টি, রাতে ১টি · খাবারের পরে · ৭ দিন", so a pharmacy in the patient's village can read it. The text is produced by a fixed rule, never by AI, and anything it does not recognise is shown as typed with a warning. It prints on the doctor's pre-printed pad or on a full A5 page. No medicine list, no suggestions, nothing stored.
 - **Simulated SMS "push"** for patients with basic phones: when a turn is near, a message is written to an outbox and shown on a **demo phone panel** (`/demo/sms/:sessionId`). **No real SMS is sent.** It is always labelled "Simulated".
 
 ## Testing instructions for judges (about 5 minutes)
@@ -47,9 +48,9 @@ The demo accounts only have access to the fictional demo chambers.
 The `.kiro/` folder is part of this repository.
 
 - **Steering** (`.kiro/steering/`): `product`, `tech`, `structure`, `medical-safety` and `design`. They apply to every session. For example, `design.md` defines the colour tokens, fonts, motion rules and quality bar, and `medical-safety.md` keeps the app away from clinical decisions.
-- **Specs** (`.kiro/specs/`): `fair-queue` and `doctor-page` were built task by task from requirements, design and tasks (the Start task workflow). `prescription` is specified but not built yet (see roadmap).
+- **Specs** (`.kiro/specs/`): `fair-queue`, `doctor-page`, `experience` and `prescription` were built task by task from requirements, design and tasks.
 - **Hooks** (`.kiro/hooks/`): run the domain tests on every save, review database migrations, check medical-safety rules, and check that every translation key exists in both Bengali and English. The last hook was added after a real bug: the demo phone once showed raw keys like `smsKindBooked`.
-- **Property-based tests** (fast-check): the queue rules (ordering, masking, reasoned moves, ETA) and the formatting helpers have properties that hold for any input. 39 tests pass.
+- **Property-based tests** (fast-check): the queue rules (ordering, masking, reasoned moves, ETA) and the formatting helpers have properties that hold for any input. 60 tests pass.
 
 Honesty note: the steering files and specs were drafted with help from Claude (Anthropic's assistant) and then used in Kiro. The application code was written and tested inside Kiro. After the Kiro credits ran out on the last evening, a few small fixes (judge-tour and navigation links, the embedded mode of the demo studio panes, the staff header layout, footer spacing, and factual corrections on the product page) were made with Claude's help; they are in the final commits and marked as such. The database schema and seed SQL were drafted outside Kiro and run in Supabase.
 
@@ -77,7 +78,8 @@ Database: create a Supabase project, run `supabase/migrations/001` to `006` in o
 
 ## Roadmap
 
-- Prescription page for ENT with deterministic Bengali dose text, printed on a pre-printed pad (specified in `.kiro/specs/prescription`, not built in this version).
+- Follow-up tracking: remind patients when their follow-up window is ending.
+- Saving prescriptions to the patient's record (this version prints only).
 - A real SMS gateway behind the existing `SmsProvider` interface.
 - Per-doctor sign-up and custom domains.
 
